@@ -8,7 +8,7 @@
       "modVersion": "1.0.4",
       "parentId": null,
       "timestamp": 1792342368,
-      "votes": 1
+      "votes": 2
     },
     {
       "authorName": "mahdi.v0",
@@ -17,6 +17,42 @@
       "modVersion": "1.0.4",
       "parentId": null,
       "timestamp": 1793007647,
+      "votes": 2
+    },
+    {
+      "authorName": "dirg3music",
+      "content": "Honestly my favorite windhawk mod, close second being taskbar auto-hide instant show. Ever since Rectify11 stopped development after the 24h2 release of Windows i've been looking for a solid replacement for it's modernization, mainly system-wide dark mode, of win32 elements. This fits that usecase perfectly and if you, the dev, are reading this: please don't stop improving on this. It's damn near perfect for me and I know i'm not the only one who has wanted something like this for years. You're doing a great job with this and i hope you don't get discouraged by negative reviews because you really do have something special here.",
+      "id": 150,
+      "modVersion": "1.0.4",
+      "parentId": null,
+      "timestamp": 1795448501,
+      "votes": 2
+    },
+    {
+      "authorName": "HeyOkay",
+      "content": "Great mod, I love the design! but honestly, it needs more testing and debugging. it's plagued with bugs and performance issues. selecting desktop icons is lag so hard when you select a lot of them",
+      "id": 200,
+      "modVersion": "1.0.4",
+      "parentId": null,
+      "timestamp": 1796532823,
+      "votes": 1
+    },
+    {
+      "authorName": "3DDinosaur",
+      "content": "Also having issues with wizards and some dialogs (e.g. excel find/replace). Hard to read black text and background.",
+      "id": 210,
+      "modVersion": "1.0.5",
+      "parentId": null,
+      "timestamp": 1796643761,
+      "votes": 0
+    },
+    {
+      "authorName": "IMiloDev",
+      "content": "Sincerly, I love your work.\n\nGreat Mod, crazyboyybs.",
+      "id": 217,
+      "modVersion": "1.0.5",
+      "parentId": null,
+      "timestamp": 1796751947,
       "votes": 0
     }
   ]

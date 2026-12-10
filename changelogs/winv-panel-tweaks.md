@@ -1,3 +1,21 @@
+## 1.3.0 ([Dec 6, 2026](https://github.com/ramensoftware/windhawk-mods/blob/b67a6d7403b58bcaadf3bd2c613ac19d08953b80/mods/winv-panel-tweaks.wh.cpp))
+
+* Added custom preview labels for pinned text items, with actions to set, edit, clear, and show the original preview while keeping the original content for paste.
+* Labels persist per history item and are cleared when the item is unpinned or deleted.
+* Kept native clipboard actions and the "..." toggle accessible alongside the new preview actions across panel widths and item sizes.
+
+## 1.2.0 ([Dec 2, 2026](https://github.com/ramensoftware/windhawk-mods/blob/f033d1434637681ca3a77fed8d9f47ce5b722ba5/mods/winv-panel-tweaks.wh.cpp))
+
+* Added configurable scaling for clipboard item text, actions, and height while keeping item width fixed.
+* Added an opt-in Chrome/Edge setting for copies excluded from local clipboard history, without changing cloud-sync or confidential-content exclusions.
+
+## 1.1.0 ([Nov 25, 2026](https://github.com/ramensoftware/windhawk-mods/blob/ae0ed6f714070b28fc188653813e667190c0fccf/mods/winv-panel-tweaks.wh.cpp))
+
+* Adds a "Pinned" button next to "Clear all" that shows only your pinned clipboard items. Click it again to show everything. "Clear all" is hidden while only pinned items are shown.
+* Adds a Win+Alt+V shortcut that opens the panel showing only pinned items.
+* The button and the shortcut can be turned off or changed in the new "Pinned items" settings group.
+* The shortcut runs in a small separate Windhawk process.
+
 ## 1.0.1 ([Oct 21, 2026](https://github.com/ramensoftware/windhawk-mods/blob/fa237ad2838057507501b6cb820b423eeda333ad/mods/winv-panel-tweaks.wh.cpp))
 
 * Fixes the panel size setting having no effect above 100%: the limit Windows reports for the panel is now raised to the requested size.

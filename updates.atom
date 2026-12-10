@@ -2,409 +2,628 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://windhawk.net/</id>
     <title>Windhawk Mod Updates</title>
-    <updated>2026-11-23T09:03:31.000Z</updated>
+    <updated>2026-12-09T15:00:45.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://windhawk.net/"/>
     <subtitle>Updates in the official collection of Windhawk mods</subtitle>
     <icon>https://windhawk.net/favicon.ico</icon>
     <rights>Ramen Software</rights>
     <entry>
-        <title type="html"><![CDATA[Remove Shortcut Arrow Icons 2.0.1]]></title>
-        <id>https://windhawk.net/mods/remove-shortcut-arrows#7a68f9db4ab7ce1f00951688c7381b9b3cc99de3</id>
-        <link href="https://windhawk.net/mods/remove-shortcut-arrows"/>
-        <updated>2026-11-23T09:03:31.000Z</updated>
-        <content type="html"><![CDATA[<ul>
-<li><strong>Fix Desktop Startup Crash:</strong> Defer icon refresh until desktop view initialization completes to prevent startup crashes on certain Windows 11 builds (thanks to @DavidHiFi).</li>
-<li><strong>Non-blocking Shell Notification:</strong> Switch to asynchronous shell flush notifications to eliminate UI thread stalls.</li>
-</ul>
-]]></content>
-        <author>
-            <name>Dev-StudioCode</name>
-            <uri>https://github.com/Dev-StudioCode</uri>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Explorer Tab Router 1.1.4]]></title>
-        <id>https://windhawk.net/mods/explorer-tab-router#5aba357fee3c0842e0bcb73d5ce770268466b8cb</id>
-        <link href="https://windhawk.net/mods/explorer-tab-router"/>
-        <updated>2026-11-23T06:03:01.000Z</updated>
-        <content type="html"><![CDATA[<ul>
-<li>Fix mouse and keyboard selection in merged Explorer tabs, including folders opened with no selected items.</li>
-<li>Prevent selection restore failures and hidden destination windows from leaving duplicate folder tabs or reopening the temporary source after a successful merge.</li>
-</ul>
-]]></content>
-        <author>
-            <name>afate123</name>
-            <uri>https://github.com/afate123</uri>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Modern Run Dialog UI For Windows 10 & 11 6.0.1.0]]></title>
-        <id>https://windhawk.net/mods/modern-run-dialog-ui#31ff71005f20ca3ced58d46d59953891913280e3</id>
-        <link href="https://windhawk.net/mods/modern-run-dialog-ui"/>
-        <updated>2026-11-23T06:02:56.000Z</updated>
-        <content type="html"><![CDATA[<ul>
-<li><strong>Dedicated WinUI 3 Settings App (Hosted in <code>windhawk.exe</code>):</strong> Replaced the in-process settings popup with a standalone Windows 11 Settings–style window hosted in <code>windhawk.exe -tool-mod</code> (zero overlap with the Run dialog), featuring Direct2D SettingsExpander cards, ComboBox flyouts, and a 2D Hue-Saturation ColorPicker with 16 Fluent swatches.</li>
-<li><strong>13 Built-In Themes &amp; Full Visual Customization (#7693):</strong> Switched the default theme to <strong>Windows 11 Blur</strong> (frosted Fluent Acrylic, <code>14px</code> corners, hairline border) for clean readability, while keeping <strong>Liquid Glass</strong> and adding 11 new presets (<strong>Windows 11 Mica</strong>, <strong>Fluent Solid</strong>, <strong>Classic Win11</strong>, <strong>Midnight OLED</strong>, <strong>Nord Frost</strong>, <strong>Catppuccin Mocha</strong>, <strong>Dracula Velvet</strong>, <strong>Rosé Pine</strong>, <strong>Emerald Slate</strong>, <strong>Warm Paper</strong>, and <strong>Custom</strong>). Added custom <strong>Background Color</strong>, <strong>Border Color</strong>, <strong>Corner Radius (<code>0–28 px</code>)</strong>, <strong>Dialog Position</strong> (Auto, Corners, Edges, or Screen Center), and <strong>Custom Static Image / Animated GIF Background</strong> support (up to 25 MB, auto-scaled, adjustable opacity).</li>
-<li><strong>Classic-Friendly Default &amp; Optional Compact Mini-Pill (<code>360px</code>):</strong> Enabled <strong>Classic-Friendly Mode</strong> by default to preserve <code>Win + R</code> → <code>Enter</code> muscle memory (pre-filled last command, full Browse/Run/Exit/Settings buttons, and 20-item history), with a one-click toggle to switch to <strong>Compact Mini-Pill Mode (<code>360px</code>)</strong>.</li>
-<li><strong>Task Manager Support, Pinning, Aliases &amp; Safe Elevation:</strong> Extended the modern UI to <strong>Task Manager → &quot;Run new task&quot;</strong> (<code>Taskmgr.exe</code>) while respecting Task Manager's own elevation checkbox (including for <code>google:</code> and <code>Shift + Enter</code> terminal launches). Added <strong>Pinned Commands</strong>, <strong>Custom Command Aliases</strong> (e.g., <code>hosts</code>), <strong><code>Ctrl + Shift + Enter</code></strong> one-time Administrator elevation, <strong><code>Shift + Enter</code></strong> terminal execution, and <strong>Remember Last Window Position</strong> (#7612).</li>
-<li><strong>Visual &amp; Z-Order Bug Fixes (#7600):</strong> Fixed the black bar glitch when opening/closing via <code>Win + R</code> (DWM cloak/transition handling) and resolved taskbar overlap via taskbar-aware work-area clamping.</li>
-<li><strong>Streamlined UX, Security &amp; Stability Improvements:</strong> Added percentage (<code>%</code>) support to the instant calculator, capped stored history at 20 items for lower memory usage, removed the built-in Google Translate (<code>文A</code>) mode to keep the launcher focused, removed <code>-ExecutionPolicy Bypass</code> for elevated <code>.ps1</code> execution, dropped shared <code>#32770</code> class icon overrides, and hardened uninit/cleanup paths.</li>
-</ul>
-]]></content>
-        <author>
-            <name>caotu2005</name>
-            <uri>https://github.com/caotu2005</uri>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Language Cursor 1.0.0]]></title>
-        <id>https://windhawk.net/mods/language-cursor#c2a5b795c4f2a875ee16d53da32a57a761bbf54d</id>
-        <link href="https://windhawk.net/mods/language-cursor"/>
-        <updated>2026-11-23T02:01:07.000Z</updated>
-        <content type="html"><![CDATA[<h1>Language Cursor</h1>
-<p>Shows the current keyboard layout as a small badge next to the mouse pointer,
-so you know which language you are about to type in before you press a key. It
-follows the layout of the app you are working in.</p>
-<p><img src="https://i.imgur.com/tph9cXo.png" alt="Badge next to the text caret, with the Caps Lock and Num Lock marks">
-<img src="https://i.imgur.com/YMY9W4X.png" alt="Badge for the Ukrainian layout with the Caps Lock mark">
-<img src="https://i.imgur.com/vFnIUrc.png" alt="Badge with the Caps Lock and Num Lock marks"></p>
-<h2>Indicator modes</h2>
-<ul>
-<li><strong>Label next to pointer</strong>: a floating badge that follows the mouse pointer.</li>
-<li><strong>Label inside text cursor</strong>: the label is drawn into the I-beam pointer that
-Windows shows over text fields. This replaces the system I-beam pointer while
-the mod is running.</li>
-<li><strong>Off</strong>: no badge. Custom pointers per language still apply.</li>
-</ul>
-<h2>When the badge is shown</h2>
-<ul>
-<li><strong>Always</strong>.</li>
-<li><strong>Only over text fields</strong>: while the pointer is an I-beam.</li>
-<li><strong>Briefly after switching language</strong>: for a duration you choose.</li>
-</ul>
-<p>With <strong>Show at the text caret while typing</strong> turned on, the badge moves next to
-the text caret when you start typing, and goes back to the mouse pointer when
-you move the mouse. This works in apps that report where their caret is.</p>
-<p>It can also hide when the pointer is hidden and in full-screen apps. You can
-set its position around the pointer, distance, font size, opacity, corner
-roundness and drop shadow.</p>
-<h2>Caps Lock and Num Lock</h2>
-<p>The label can also show a mark while a lock key is on: <code>⇪</code> for Caps Lock and
-<code>#</code> for Num Lock. Each one has its own setting. The marks are part of the text
-label, so they aren't shown on badges that use an image.</p>
-<h2>Per-language styles</h2>
-<p>Add one entry per keyboard layout under <strong>Languages</strong>. Each entry can set:</p>
-<ul>
-<li>a label of up to 6 characters (by default the language code, such as <code>EN</code>);</li>
-<li>a background color as hex RGB, such as <code>#FFB900</code>;</li>
-<li>an image shown in place of the label (PNG, JPG, BMP or GIF, first frame);</li>
-<li>a custom mouse pointer (CUR or ANI) used while that layout is active.</li>
-</ul>
-<p>The layout is identified by its locale, such as <code>uk-UA</code>, <code>en-US</code>, <code>en-GB</code> or
-<code>pl-PL</code>, or by its HKL value as 8 or 16 hex digits. Layouts without an entry
-get an automatic label and color. Paths may contain environment variables such
-as <code>%USERPROFILE%</code>, and the files must stay available.</p>
-<h2>Custom pointers and safety</h2>
-<p>Custom pointers and the text-cursor mode change the Windows system pointers.
-The mod restores the Windows pointer scheme when it is disabled or unloaded,
-and on its next start if it was closed unexpectedly while pointers were
-changed. To restore them by hand, open Windows Mouse settings &gt; Pointers and
-click Apply.</p>
-<p>Restoring reloads the whole Windows pointer scheme, so pointers that another
-mod or app changed at run time are reset too.</p>
-<h2>Performance</h2>
-<p>The mod runs in its own <code>windhawk.exe</code> process, not inside Explorer or other
-apps, and installs no hooks. It checks
-the pointer 60 times a second only while the badge is visible and the pointer
-is moving, and slows down to about 8 checks a second when nothing is happening.
-While the badge sits at the text caret, the mod also asks the app you are typing
-in for its caret position 8 to 20 times a second.</p>
-<h2>Limitations</h2>
-<ul>
-<li>The badge isn't shown over the secure desktop (UAC prompts, lock screen), and
-may not appear over some full-screen games.</li>
-<li>Animated GIF images show only their first frame.</li>
-<li>Showing the badge at the text caret depends on the app. Some apps don't
-report the caret position, and there the badge stays with the mouse pointer.</li>
-<li><strong>Only over text fields</strong> and the text-cursor mode work with the standard
-Windows I-beam pointer. Apps that draw their own text pointer are not
-detected.</li>
-<li>The label I-beam in text-cursor mode is always black and white. It does not
-follow a custom pointer color or scheme.</li>
-</ul>
-]]></content>
-        <author>
-            <name>Sanekx Arcs</name>
-            <uri>https://github.com/SanekxArcs</uri>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Taskbar Mini Folders 1.1.0]]></title>
-        <id>https://windhawk.net/mods/taskbar-mini-folders#65b2be5786e0ca955b406c5a8bd74ddd0fa7e897</id>
-        <link href="https://windhawk.net/mods/taskbar-mini-folders"/>
-        <updated>2026-11-23T01:04:38.000Z</updated>
-        <content type="html"><![CDATA[<ul>
-<li>Works with a vertical taskbar (on the left or right side of the screen): the mini folders form a column and the panel opens beside the taskbar.</li>
-<li>New position: after a chosen number of taskbar icons.</li>
-<li>New &quot;Hide this mini folder&quot; switch for each mini folder, to hide it for a while without deleting it.</li>
-</ul>
-]]></content>
-        <author>
-            <name>Sanekx Arcs</name>
-            <uri>https://github.com/SanekxArcs</uri>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Mac-style Text Navigation 0.1]]></title>
-        <id>https://windhawk.net/mods/mac-text-keys#e09e6faca14d07424add55f33cb197ab1fa5ea43</id>
-        <link href="https://windhawk.net/mods/mac-text-keys"/>
-        <updated>2026-11-23T01:04:33.000Z</updated>
-        <content type="html"><![CDATA[<h1>Mac-style Text Navigation</h1>
-<p>Makes the modifier keys behave like on macOS when moving the text cursor:
-<strong>Ctrl acts like Cmd</strong> and <strong>Alt acts like Option</strong>.</p>
-<table>
-<thead>
-<tr>
-<th>Shortcut</th>
-<th>Does the same as (Windows)</th>
-<th>macOS equivalent</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Ctrl + ←</td>
-<td>Home (start of line)</td>
-<td>Cmd + ←</td>
-</tr>
-<tr>
-<td>Ctrl + →</td>
-<td>End (end of line)</td>
-<td>Cmd + →</td>
-</tr>
-<tr>
-<td>Alt + ←</td>
-<td>Ctrl + ← (previous word)</td>
-<td>Option + ←</td>
-</tr>
-<tr>
-<td>Alt + →</td>
-<td>Ctrl + → (next word)</td>
-<td>Option + →</td>
-</tr>
-</tbody>
-</table>
-<p>Holding <strong>Shift</strong> as well extends the selection, as expected.</p>
-<h2>Notes</h2>
-<ul>
-<li>The mod runs in a dedicated background <code>windhawk.exe</code> process and uses a
-global low-level keyboard hook, so it works in every application.</li>
-<li>The remapping applies everywhere, not only in text fields. For example,
-Alt+Left/Right no longer go Back/Forward in browsers, File Explorer and
-Settings, and Ctrl+Left/Right lose app-specific meanings (such as jumping to
-the edge of a data region in Excel). Use the &quot;Excluded programs&quot; setting for
-apps where you want the original behavior.</li>
-<li>Windows running as administrator are not affected unless Windhawk itself
-runs elevated (a Windows security restriction).</li>
-<li>Ctrl+Alt combinations (including AltGr) and combinations with the Win key
-are left untouched.</li>
-<li>Modifiers produced by remapping tools that inject input (e.g. PowerToys
-Keyboard Manager, AutoHotkey) are not recognized. Remaps done through the
-scancode map (e.g. SharpKeys) work.</li>
-</ul>
-]]></content>
-        <author>
-            <name>Caio Lemos</name>
-            <uri>https://github.com/lemoscaio</uri>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Ookla Speed Test for Network Menu 1.0]]></title>
-        <id>https://windhawk.net/mods/system-tray-network-speedtest#a27c37d29fd6e31d56bd6ecbd78138b0429c98d6</id>
-        <link href="https://windhawk.net/mods/system-tray-network-speedtest"/>
-        <updated>2026-11-23T01:04:28.000Z</updated>
-        <content type="html"><![CDATA[<h1>Ookla Speed Test for Network Menu</h1>
-<p>Right-clicking the network icon in the Windows 11 taskbar and choosing
-<strong>Run internet speed test</strong> normally opens a web page in your browser. This mod
-replaces it with a native flyout above the taskbar that runs the official
-<strong>Ookla Speedtest CLI</strong> in the background and shows the test live.</p>
-<h2>Screenshots</h2>
-<table>
-<thead>
-<tr>
-<th>Download</th>
-<th>Upload</th>
-<th>History</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img src="https://raw.githubusercontent.com/joaomgabaldi/windhawk-mods/assets/system-tray-network-speedtest/download.png" alt="Download"></td>
-<td><img src="https://raw.githubusercontent.com/joaomgabaldi/windhawk-mods/assets/system-tray-network-speedtest/upload.png" alt="Upload"></td>
-<td><img src="https://raw.githubusercontent.com/joaomgabaldi/windhawk-mods/assets/system-tray-network-speedtest/history.png" alt="History"></td>
-</tr>
-</tbody>
-</table>
+        <title type="html"><![CDATA[Explorer New Look 1.0.0]]></title>
+        <id>https://windhawk.net/mods/explorer-new-look#a13a4fe2d56b770ddc71168aff9cdd29208092e0</id>
+        <link href="https://windhawk.net/mods/explorer-new-look"/>
+        <updated>2026-12-09T15:00:45.000Z</updated>
+        <content type="html"><![CDATA[<h1>Explorer New Look</h1>
+<p>Give the <strong>Windows 11 File Explorer</strong> a modern two-part layout: a <strong>Mica sidebar</strong> with your Home page, favorites, drives and a shelf, and a <strong>rounded content panel</strong> with the address bar, the command bar and a roomier file list.</p>
+<p><img src="https://raw.githubusercontent.com/DanRotaru/windhawk-mods/master/explorer-new-look/screenshots/main.webp" alt="Explorer New Look"></p>
+<p>Designed for Windows 11 24H2 / 25H2 / 26H2 with the WinAppSDK (WinUI 3) File Explorer.</p>
+<hr>
 <h2>Features</h2>
 <ul>
-<li>Live gauge (0 to 2,000+ Mbps) drawn as a soft light bar with smooth motion:
-blue for download, purple for upload.</li>
-<li>Ping, jitter, download and upload measured by Ookla. The server is always
-picked automatically.</li>
-<li><strong>Test history</strong>: when a test finishes, the flyout moves to a list of the last
-100 tests (date and time, IP, server, download, upload, ping) with the new
-test on top. Click a row to open its result page on speedtest.net.</li>
-<li><strong>Copy</strong> puts the result, including the speedtest.net link, on the clipboard.</li>
-<li>Follows the Windows light/dark theme, transparency, DPI and the
-&quot;Animation effects&quot; setting. Keyboard (Tab, arrows, Enter, Esc) and screen
-reader accessible.</li>
-<li>Interface in English or Portuguese, following the Windows display language.</li>
+<li><strong>Mica sidebar</strong> - replaces the navigation pane with Home, your Quick access <strong>favorites</strong> as a grid of tiles, your <strong>drives</strong>, a <strong>shelf</strong> and a Settings button. Collapse it to an icon rail with the button left of the tabs or <strong>Ctrl+B</strong>, or hide every section to keep only the panel.</li>
+<li><strong>Your own Home page</strong> - pin folders, files, apps, commands and websites, optionally grouped by type, with custom names, icons, arguments and <em>Run as administrator</em>.</li>
+<li><strong>Rounded content panel</strong> - holds the address bar, the command bar and the file list, with the backdrop showing through it and around it.</li>
+<li><strong>Themes</strong> - 20 accent and tint themes (Windows, Arke orange, Blue, Ocean, Midnight, Mocha, Onyx, Slate, …) on top of Mica, Mica Alt or Acrylic.</li>
+<li><strong>Shelf</strong> - drop files on it from any window and drag them out again into another folder later.</li>
+<li><strong>Custom context menu</strong> - <strong>Alt+right-click</strong> in the file list for your own menu of programs, folders, URLs and built-in actions, with placeholders for the selection and the current folder.</li>
+<li><strong>Git branch</strong> - the branch of the current folder at the bottom left of the panel. Click it to search, switch, create or fetch branches.</li>
+<li><strong>Item count bar</strong> - <code>14 items   5 selected · 5.6 KB</code> at the bottom of the panel, with Details and Large icons view buttons.</li>
+<li><strong>Roomier rows &amp; rounded selections</strong> - extra row padding in the Details, List and Content views, and rounded hover, selection and drag-selection rectangles in the accent color.</li>
+<li><strong>Home-style drag image</strong> - dragged files follow the pointer as a rounded tile with their icon and name instead of File Explorer's white box.</li>
+<li><strong>Modern drive usage bars</strong> - thin rounded bars in the accent color in This PC, red when a drive is nearly full.</li>
+<li><strong>Double-click empty space to go up</strong> - opens the parent folder.</li>
+<li><strong>Default folder &amp; single window</strong> - open new windows on Home, This PC or a folder of your choice, and optionally open folders as tabs of the existing window.</li>
+<li><strong>Split view (beta)</strong> - two panes side by side in one window.</li>
+<li><strong>Settings window</strong> - a Windows 11 (WinUI 3) style settings window, opened from the sidebar, with import / export of your settings.</li>
 </ul>
-<h2>Requirements</h2>
-<ol>
-<li>Download the <strong>Speedtest CLI for Windows</strong> from
-<a href="https://www.speedtest.net/apps/cli">speedtest.net/apps/cli</a> and extract
-<code>speedtest.exe</code>.</li>
-<li>Put it at <code>%LOCALAPPDATA%\Programs\speedtest\speedtest.exe</code> (the default),
-or set its path in the mod settings.</li>
-</ol>
-<h2>Ookla license and privacy</h2>
-<p>Before the first test, the flyout explains what Ookla receives and links
-Ookla's <a href="https://www.speedtest.net/about/eula">EULA</a>,
-<a href="https://www.speedtest.net/about/terms">Terms of Use</a> and
-<a href="https://www.speedtest.net/about/privacy">Privacy Policy</a>. No test runs until
-you click <strong>Accept and test</strong>. Only then does the mod start <code>speedtest.exe</code>
-with <code>--accept-license --accept-gdpr</code>. The acceptance is stored separately for
-each Windows user.</p>
-<p>The Speedtest CLI also records the acceptance in its own file,
-<code>%APPDATA%\Ookla\Speedtest CLI\speedtest-cli.ini</code>, which stays after the mod
-is removed. Delete that folder to reset it.</p>
-<h2>Network access</h2>
-<p>The mod opens no connections itself. It runs <code>speedtest.exe</code>, which:</p>
+<hr>
+<h2>Home page</h2>
+<p><strong>Home</strong> in the sidebar opens the mod's own Home page in the panel. Use <strong>Add</strong> or right-click empty space to add folders, files, apps, commands or websites, or drop folders and files on the page or on the Home button in the sidebar. A new install starts with a few examples (C:\Program Files, Notepad, a Command Prompt in C:\ and two websites: example.com and the author's site, dan13.me), which can be removed.</p>
+<p><img src="https://raw.githubusercontent.com/DanRotaru/windhawk-mods/master/explorer-new-look/screenshots/home.gif" alt="Home page"></p>
 <ul>
-<li>contacts Ookla's servers to pick a test server, then downloads from and
-uploads to that Speedtest server;</li>
-<li>uploads the result to speedtest.net, where Ookla stores it (the result link
-in the history points there).</li>
+<li>Items are grouped into Folders, Apps, Files, Commands and Websites, or shown all together (choose with the dropdown next to <strong>Add</strong>).</li>
+<li>Double-click an item to open or start it. Select items with a click, Ctrl+click or by dragging a rectangle over them, and drag items to reorder them.</li>
+<li>Right-click an item for <em>Run as administrator</em>, <em>Remove</em> and <em>Properties</em>: target, arguments, start folder, a custom label, a custom icon, <em>Run as administrator</em> and how the window starts (normal, minimized, maximized or hidden).</li>
+<li>A custom icon can be an image, app or <code>.ico</code> file, <code>favicon:https://example.com</code> for a website's icon (on any item), or <code>glyph:E734</code> from Segoe Fluent Icons. Favicons are downloaded from the website itself: its page is fetched, then the icon it links to (only <code>http</code>/<code>https</code> links, possibly on another host) or <code>/favicon.ico</code>. Websites added with <strong>Add a website</strong> use their favicon by default. The icons are cached in the mod's storage folder, which Windhawk removes together with the mod.</li>
 </ul>
-<p>Ookla receives your public IP address, your internet provider and the test
-results, under its privacy policy.</p>
-<p>A test runs every time the flyout opens, and on Start, Repeat or Retry. Set
-<strong>Start the test automatically</strong> to <strong>Never</strong> to make tests click-only (<em>Auto</em>
-already waits for a click on metered connections). Clicking a history row or
-a terms link opens speedtest.net in your browser.</p>
-<h2>Data usage</h2>
-<p>Ookla does not cap a test: on a 2 Gbps line one test moves about 4-5 GB. With
-<strong>Start the test automatically</strong> set to <em>Auto</em>, the flyout waits for a click
-when Windows reports the connection as metered.</p>
+<hr>
+<h2>Sidebar</h2>
+<ul>
+<li><strong>Favorites</strong> are the folders pinned to Quick access. Click one to open it in the current tab, middle-click to open it in a new window, and right-click for its shell context menu (including <em>Unpin from Quick access</em>). Drop folders on the favorites to pin them, and drag a favorite to move it; the order is kept by the mod (newly pinned folders go last). Show them as a grid or a list, with or without names.</li>
+<li><strong>This PC</strong> lists your drives (collapsible), and optionally your user name above them, which opens your profile folder.</li>
+<li><strong>Shelf</strong> - see below.</li>
+<li><strong>Settings</strong> opens the mod's settings window.</li>
+<li>Right-click empty space in the sidebar, or Home, to show or hide Home, the favorites, This PC, the shelf and the Settings button. With all sections turned off, the sidebar is only as wide as the rail, and collapsing it hides it completely.</li>
+<li>The current folder is highlighted, and the mouse wheel scrolls the sidebar when it doesn't fit.</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/DanRotaru/windhawk-mods/master/explorer-new-look/screenshots/sidebar-customization.gif" alt="Sidebar customization"></p>
+<hr>
+<h2>Themes</h2>
+<p>Pick a theme from the gallery of tiles at the top of the <strong>Appearance</strong> page. A theme sets the accent color (selection, highlights) and the tint of the sidebar, the top bar and the file list: Windows (system accent, neutral backdrop), Arke orange, Blue, Indigo, Purple, Pink, Red, Amber, Green, Teal, Graphite, Ocean, Forest, Sunset, Midnight, Mocha and Darken. The solid File Explorer, Onyx and Slate themes cover the backdrop instead of tinting it.</p>
+<p>The window backdrop can be Mica, Mica Alt, Acrylic or File Explorer's own, and the backdrop darkness, panel style (dark or light), panel darkness, spacing, corner radius and color are all adjustable.</p>
+<p><img src="https://raw.githubusercontent.com/DanRotaru/windhawk-mods/master/explorer-new-look/screenshots/themes.gif" alt="Themes"></p>
+<hr>
+<h2>Shelf</h2>
+<p>The shelf is a temporary holding area: drop files on it from any window, then drag them out again into another folder. Double-click a shelf item to open it, right-click for more options. The shelf is shared by all File Explorer windows and is cleared when File Explorer restarts.</p>
+<p><img src="https://raw.githubusercontent.com/DanRotaru/windhawk-mods/master/explorer-new-look/screenshots/shelf.gif" alt="Shelf"></p>
+<hr>
+<h2>Custom context menu</h2>
+<p>Hold <strong>Alt</strong> and right-click (or middle-click, when turned on) in the file list to show your own menu instead of File Explorer's. The click selects items the same way a normal right-click does, and the menu works on the selection (or on the current folder when nothing is selected).</p>
+<p>Hold <strong>Ctrl+Alt</strong> and right-click to show File Explorer's own context menu, even when a menu-replacing extension such as Nilesoft Shell is installed (can be turned off at the end of the <strong>Custom Context Menu</strong> page).</p>
+<p><img src="https://raw.githubusercontent.com/DanRotaru/windhawk-mods/master/explorer-new-look/screenshots/custom-context-menu.gif" alt="Custom context menu"></p>
+<p>Edit the items on the <strong>Custom Context Menu</strong> page of the settings window: select an item in the list to edit it below, drag items to reorder them, use the buttons above the list to add, move, duplicate or delete items, or restore the defaults, and <strong>Save</strong>. The same list is also in Windhawk's settings for the mod (<strong>Custom context menu items</strong>). Each item has an action:</p>
+<ul>
+<li><strong>Run a program</strong> with arguments, started in the current folder, optionally as administrator.</li>
+<li><strong>Open</strong> a folder (in the current tab), a file or a URL.</li>
+<li><strong>Copy path</strong>, <strong>Copy name</strong>, <strong>New folder</strong>, <strong>New text document</strong>, <strong>Show hidden items</strong>, <strong>Show file name extensions</strong>, <strong>Refresh</strong>, <strong>Properties</strong>, and <strong>Separator</strong>.</li>
+</ul>
+<p>Items can be shown always or only for a selection, no selection, only files or
+only folders, and grouped into submenus by giving them the same submenu name.</p>
+<h3>Placeholders</h3>
+<p>The program, path and arguments can use:</p>
+<ul>
+<li><code>%folder%</code> - the current folder.</li>
+<li><code>%selected%</code> - all selected items, each in quotes.</li>
+<li><code>%first%</code> - the first selected item.</li>
+<li><code>%name%</code> - its name.</li>
+<li><code>%path%</code> - the first selected item, or the current folder when nothing is selected.</li>
+<li><code>%count%</code> - the number of selected items.</li>
+<li>Environment variables such as <code>%USERPROFILE%</code>.</li>
+</ul>
+<hr>
+<h2>Git branch</h2>
+<p>When Git is installed and the current folder is in a Git repository (local drives only), the Git icon and the branch are shown at the bottom left of the panel. Click it for a popover listing the local and remote branches: search, switch to a branch, create a new one or fetch.</p>
+<p><img src="https://raw.githubusercontent.com/DanRotaru/windhawk-mods/master/explorer-new-look/screenshots/git-branches.gif" alt="Git branches"></p>
+<hr>
+<h2>Split view (beta)</h2>
+<p>Off by default: turn on <strong>Show the split view button (beta)</strong>. The button in the bottom right corner of the panel, after the view buttons, shows the current folder in two panes side by side. The right pane is a new tab opened to the same folder (both tabs show in the tab row), with an address row of its own (back, forward, up, refresh and the path); the left pane keeps File Explorer's address bar and command bar. Keyboard shortcuts and the mouse's back and forward buttons work in either pane. Drag the gap between the panes to resize them, or double-click it to make them the same width again. Click the button again to close the right pane. This feature is still being tested and may not work well in every case.</p>
+<hr>
+<h2>Settings window</h2>
+<p><strong>Settings</strong> in the sidebar opens a Windows 11 (WinUI 3) style settings window with the settings grouped into pages: <strong>Layout</strong>, <strong>Appearance</strong>, <strong>Sidebar</strong>, <strong>File list</strong> and <strong>Custom Context Menu</strong>. Its left pane also has <strong>Import</strong> and <strong>Export</strong> (YAML or JSON files) and <strong>Donate</strong>.</p>
+<p>The window edits the same settings as Windhawk, so both always show the same configuration. Windhawk stores mod settings in a protected registry key, so <strong>Save</strong> shows an administrator (UAC) prompt, and File Explorer applies the new settings right after. The portable version of Windhawk isn't supported by the window.</p>
+<hr>
+<h2>How it works</h2>
+<ul>
+<li>The File Explorer window's frame is extended into the client area (<code>DwmExtendFrameIntoClientArea</code>) and the system backdrop is set to Mica. With a translucent panel, the file list is drawn as a translucent layer over the backdrop; at 100% opacity only the area around the panel is glass.</li>
+<li>A child window drawn with Direct2D covers the sidebar and the panel's bottom edge. The tab windows (<code>ShellTabWindowClass</code>) are shifted so that the native navigation pane and status bar end up under it.</li>
+<li>The address bar and the command bar get a margin and the panel's background in File Explorer's XAML. The XAML root is found through the same <code>FileExplorerExtensions.dll</code> symbols as <a href="https://windhawk.net/mods/explorer-command-bar">Explorer Command Bar</a>, not XAML Diagnostics, so it coexists with Windows 11 File Explorer Styler.</li>
+<li>Rounded selections replace the <code>ListView</code> list-item theme parts drawn by DirectUI, and the drag-selection rectangle is drawn instead of DirectUI's <code>UIMarqueeSelector</code>.</li>
+<li>Rows get extra padding just before <code>ItemRowLayout</code> measures them (<code>ExplorerFrame.dll</code> symbols).</li>
+</ul>
+<hr>
 <h2>Notes</h2>
 <ul>
-<li>Stop, Esc, closing the flyout or disabling the mod ends <code>speedtest.exe</code>
-immediately (it runs inside a kill-on-close job object).</li>
-<li>The history lives in the mod's own Windhawk storage, separately for each
-Windows user, and is removed with the mod.</li>
-<li><a href="https://windhawk.net/mods/network-speedtest-native">Network Menu Speed Test</a>
-intercepts the same link. If both are installed, disable one of them.</li>
-</ul>
-<h2>Credits</h2>
-<p>Based on <a href="https://windhawk.net/mods/network-speedtest-native">Network Menu Speed Test</a>
-by Alessandro-Vecchio, which provides the hooks and the original flyout. This
-mod swaps its Cloudflare engine for the Ookla Speedtest CLI and adds the light
-bar, the smooth motion and the test history.</p>
-]]></content>
-        <author>
-            <name>joaomgabaldi</name>
-            <uri>https://github.com/joaomgabaldi</uri>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Volu - macOS Volume HUD 1.0.0]]></title>
-        <id>https://windhawk.net/mods/volu-macos-volume-hud#227d2e545520edddb70a93346d9a4028e9995db1</id>
-        <link href="https://windhawk.net/mods/volu-macos-volume-hud"/>
-        <updated>2026-11-23T01:04:23.000Z</updated>
-        <content type="html"><![CDATA[<h1>Volu - macOS Volume HUD</h1>
-<p><img src="https://raw.githubusercontent.com/Kouqqu/Volu/main/preview.png" alt="Volu - macOS Volume HUD"></p>
-<p>Authentic macOS-style translucent volume HUD for Windows with classic step click sounds.</p>
-<h3>Features</h3>
+<li>If the address bar and command bar can't be found (for example on a different File Explorer version), the sidebar starts below them instead and the rest of the mod keeps working.</li>
+<li>Extra row padding applies to rows laid out after the mod is enabled. When the mod is disabled, open folders are refreshed so their rows get their normal height back.</li>
+<li>Some commands of the mod do the same as File Explorer's own commands, and like them, their effect stays after the mod is disabled or removed:
 <ul>
-<li><strong>Pixel-perfect design</strong>: Authentic macOS frosted glass HUD overlay with clean 16-step volume bar and soft drop shadow.</li>
-<li><strong>Audio feedback</strong>: Classic wooden and modern tactile volume step clicks. Silent on mute.</li>
-<li><strong>Smooth animations</strong>: Smooth fade-out transition with configurable on-screen duration.</li>
-<li><strong>Flexible positioning</strong>: Place the HUD at the center, top, or bottom of your screen.</li>
-<li><strong>Optional hotkeys</strong>: Global shortcuts (<code>Ctrl + Alt + Up</code>, <code>Ctrl + Alt + Down</code>, <code>Ctrl + Alt + V</code>), disabled by default to avoid shortcut conflicts.</li>
-<li><strong>Native flyout suppression</strong>: Intercepts physical media keys (<code>Volume Up</code>, <code>Volume Down</code>, <code>Mute</code>) system-wide using <code>RegisterHotKey</code>, suppressing the default Windows flyouts.</li>
-<li><strong>1/16 Quantization</strong>: Each key press changes volume by 1/16 (6.25%) matching macOS, instead of Windows' default 2%.</li>
-<li><strong>Dynamic device switching</strong>: Automatically follows the default audio output device when headphones, speakers, or Bluetooth devices are connected.</li>
+<li><strong>Show hidden items</strong> and <strong>Show file name extensions</strong> in the custom context menu change File Explorer's own settings.</li>
+<li>The <strong>view buttons</strong> in the status bar change the folder's saved view (Details or Large icons).</li>
+<li>Folders dropped on the <strong>favorites</strong> are pinned to Quick access.</li>
 </ul>
-<h3>Key Capture &amp; Shortcuts</h3>
-<p>The mod captures physical volume keys system-wide via <code>RegisterHotKey</code>, so other apps no longer receive the volume keys:</p>
-<ul>
-<li><code>Volume Up</code> — Increase volume by 6.25% (1 step)</li>
-<li><code>Volume Down</code> — Decrease volume by 6.25% (1 step)</li>
-<li><code>Volume Mute</code> — Toggle mute</li>
+</li>
+<li><strong>Windows 11 File Explorer Styler</strong>: themes or a translucent background effect on the <em>entire window</em> change the same parts of the window. Turn the Styler's translucent background effect off (or limit it to the File Explorer frame) while using this mod.</li>
 </ul>
-<p>Optional shortcuts (if enabled in settings):</p>
+<hr>
+<h3>Author</h3>
 <ul>
-<li><code>Ctrl + Alt + Up</code> — Volume Up</li>
-<li><code>Ctrl + Alt + Down</code> — Volume Down</li>
-<li><code>Ctrl + Alt + V</code> — Mute / Unmute</li>
-</ul>
-<h3>Comparison with Other OSD Mods</h3>
-<p>Unlike <code>win10-volume-brightness-osd</code> (which restores Windows 8/10 flyouts with brightness controls) or <code>osd-custom-pill</code> (which provides modern animated pills), Volu is focused exclusively on authentic macOS volume HUD fidelity:</p>
-<ul>
-<li>Classic square frosted glass aesthetics with multi-pass soft drop shadow.</li>
-<li>Authentic wooden and tactile step clicks.</li>
-<li>16-step quantization (6.25% per step) strictly synchronizing with the 16-segment bar.</li>
-<li>Lightweight tool mod architecture dedicated solely to volume control.</li>
+<li><strong>Created and maintained by DanRotaru (<a href="https://github.com/DanRotaru">GitHub</a>).</strong></li>
 </ul>
 ]]></content>
         <author>
-            <name>Kouqqu</name>
-            <uri>https://github.com/Kouqqu</uri>
+            <name>DanRotaru</name>
+            <uri>https://github.com/DanRotaru</uri>
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Sharp Taskbar Icons After Remote Desktop 1.0]]></title>
-        <id>https://windhawk.net/mods/rdp-icon-refresh#bab10f73f69576c9cbd26dc6e0c9f866dfb7c321</id>
+        <title type="html"><![CDATA[Bluetooth Device Actions 1.0.0]]></title>
+        <id>https://windhawk.net/mods/bluetooth-device-actions#fada07799d2ba3b91966e92080b8ed72ba15d4fb</id>
+        <link href="https://windhawk.net/mods/bluetooth-device-actions"/>
+        <updated>2026-12-09T12:00:50.000Z</updated>
+        <content type="html"><![CDATA[<h1>Bluetooth Device Actions</h1>
+<p>Adds native Connect actions for supported Bluetooth devices, and Disconnect and
+Remove actions for paired devices in Windows 11 Quick Settings, including game
+controllers.</p>
+<p>Click a device to expand its actions, or right-click it to open the context
+menu. Connect is shown only when Windows reports a native connection action;
+Disconnect is shown for connected devices. Both preserve pairing. Remove
+immediately removes the pairing, without a confirmation step.</p>
+<p>The buttons use native Windows controls and localized system labels.</p>
+<p>In Settings &gt; Bluetooth &amp; devices, the mod also exposes Disconnect
+for connected paired non-audio Bluetooth devices. Native actions are unchanged.</p>
+<p><img src="https://raw.githubusercontent.com/juliazero/Bluetooth-Device-Actions/52660b8e79d8f0638a2e57ae3b3ae7c19f8a0900/assets/bluetooth-device-actions-preview.webp" alt="Expanded Bluetooth device actions and context menu (English-translated
+preview)"></p>
+<p><em>English-language preview adapted from a screenshot.</em></p>
+<h2>Compatibility</h2>
+<p>This mod uses symbol-resolved private Windows interfaces with runtime layout
+checks. Tested on Windows 11 x64 build 26300 with Windhawk 1.7.3. Other Windows
+builds may work if the required symbols and layouts are recognized. Some
+Bluetooth devices initiate their own connections; no synthetic SDP or GATT
+connection requests are made. LE disconnect
+uses a private Bluetooth driver request and is enabled when the installed
+bthport.sys matches a recognized request layout. Driver implementations from
+Windows builds 22000, 22621, 26100 and 28000 were checked offline; other
+versions may also work. Unknown layouts are rejected.</p>
+<p>Source and issues:
+<a href="https://github.com/juliazero/Bluetooth-Device-Actions">GitHub</a>.</p>
+]]></content>
+        <author>
+            <name>juliazero</name>
+            <uri>https://github.com/juliazero</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Notepad Pro 1.4.0]]></title>
+        <id>https://windhawk.net/mods/notepad-pro#48d2d4ecaf31894eaf97f5d0f6098c9263c21634</id>
+        <link href="https://windhawk.net/mods/notepad-pro"/>
+        <updated>2026-12-09T11:04:19.000Z</updated>
+        <content type="html"><![CDATA[<ul>
+<li>Added Go, HTML, and Rust syntax highlighting support</li>
+<li>Added HTML preview support (WebView2)</li>
+<li>Added a collapsible Folder Tree sidebar with 2 new context menu items</li>
+</ul>
+]]></content>
+        <author>
+            <name>Armaninyow</name>
+            <uri>https://github.com/armaninyow</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Classic This PC folders 0.3]]></title>
+        <id>https://windhawk.net/mods/this-pc-classic-folders#1d1dfbde3d2d5ff6a81c6b66d393d80c9a080fd8</id>
+        <link href="https://windhawk.net/mods/this-pc-classic-folders"/>
+        <updated>2026-12-09T11:04:13.000Z</updated>
+        <content type="html"><![CDATA[<h1>Classic This PC folders</h1>
+<p>Before:</p>
+<p><img src="https://raw.githubusercontent.com/laodaoOo/windhawk-mods/assets/images/this-pc-before.png" alt="Before"></p>
+<p>After:</p>
+<p><img src="https://raw.githubusercontent.com/laodaoOo/windhawk-mods/assets/images/this-pc-after.png" alt="After"></p>
+<p>On Windows 11, the Desktop, Documents, Downloads, Music, Pictures and Videos
+folders are no longer listed in This PC. They were moved to Home, and This PC
+was reduced to a list of drives. This mod lists the folders in This PC again.</p>
+<h2>How it works</h2>
+<p>For every folder that can appear in This PC, the shell checks two values under
+<code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\MyComputer\NameSpace\{GUID}</code>:</p>
+<ul>
+<li><code>HiddenByDefault</code></li>
+<li><code>HideIfEnabled</code></li>
+</ul>
+<p>The mod hooks <code>ntdll!NtQueryValueKey</code> inside <code>explorer.exe</code> and, only for those
+two values of the six user folder keys, reports <code>HiddenByDefault</code> as 0 and
+<code>HideIfEnabled</code> as missing.</p>
+<p>Nothing is written to the registry or to the file system. The change exists
+only in the memory of the Explorer process.</p>
+<h2>Supported versions</h2>
+<p>Windows 11, 64-bit. The folders are hidden since build 25136, so older builds
+have nothing to restore. Tested on Windows 11 24H2 (build 26100). Windows 10
+is not supported.</p>
+<h2>Restarting Explorer</h2>
+<p>Explorer caches the folder list, so restart it after enabling the mod, and
+again after disabling it. For example, use Task Manager, right-click &quot;Windows
+Explorer&quot; and choose &quot;Restart&quot;.</p>
+<h2>Notes</h2>
+<ul>
+<li>Only Explorer windows are affected. File dialogs of other applications are
+unchanged, because the mod is injected into <code>explorer.exe</code> only.</li>
+<li>The folders are listed in the shell's default order, which is alphabetical
+in most display languages, not the Windows 10 order.</li>
+<li>Only the six folders above are affected. Other namespace entries that are
+hidden through the same values are left alone.</li>
+</ul>
+<h2>Uninstalling</h2>
+<p>Disable or remove the mod in Windhawk, then restart Explorer. Nothing is left
+behind.</p>
+<h2>中文说明</h2>
+<p>Windows 11 把桌面、文档、下载、音乐、图片、视频这六个文件夹从「此电脑」挪到了
+「主页」，「此电脑」里只剩下驱动器。本 Mod 让这六个文件夹重新出现在「此电脑」里。</p>
+<p>实现方式是在 <code>explorer.exe</code> 内 hook <code>ntdll!NtQueryValueKey</code>，只对上述六个文件夹
+对应的两个注册表值做改写，<strong>不写注册表、不改任何文件</strong>。</p>
+<p>启用后需要重启一次资源管理器才能看到效果，停用后同样需要重启一次才会恢复原样。</p>
+]]></content>
+        <author>
+            <name>laodaoOo</name>
+            <uri>https://github.com/laodaoOo</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Translucent Task Manager 1.0]]></title>
+        <id>https://windhawk.net/mods/translucent-taskmgr#ef9295be3b61ace2829344ccf1e9e9e2fd2302ff</id>
+        <link href="https://windhawk.net/mods/translucent-taskmgr"/>
+        <updated>2026-12-09T11:04:07.000Z</updated>
+        <content type="html"><![CDATA[<p>Gives the whole Task Manager window an acrylic backdrop, including the pages drawn with GDI
+(Processes, Performance, App history, Startup apps, Users, Details, Services).</p>
+<p><img src="https://raw.githubusercontent.com/Andreigr0/translucent-taskmgr/main/screenshots/light-processes.png" alt="Processes, light">
+<img src="https://raw.githubusercontent.com/Andreigr0/translucent-taskmgr/main/screenshots/dark-performance.png" alt="Performance, dark"></p>
+<p>Requires Windows 11 22H2 or later, with transparency effects on. Like every acrylic window, it turns
+opaque while inactive.</p>
+<p>Notes:</p>
+<ul>
+<li>If the mod is enabled while Task Manager is open, the window is made one pixel wider for a moment
+to find the page shown. When it is minimized, maximized or snapped, the header of that page
+becomes transparent after the next page switch instead.</li>
+<li>Do not combine it with mods that also restyle Task Manager, such as translucent-windows (it sets
+the backdrop and frame of the same window) or task-manager-modernizer (it repaints the same lists).</li>
+</ul>
+<p>How it works:</p>
+<ul>
+<li>Those pages live in a layered child window (NativeHWNDHost) that Task Manager only fades in. It is
+kept at opacity 1: invisible, but still the composition layer that gets mouse input over the XAML
+islands. Every GDI window inside it (DirectUI grids, list views, Performance charts) is painted into
+a 32-bit buffer instead, its alpha rebuilt (list background -&gt; translucent tint), and copied into
+the main window, whose extended DWM frame keeps per-pixel alpha.</li>
+<li>Text is not drawn by GDI: ExtTextOutW calls are captured as glyph runs (same glyphs and GDI
+positions) and drawn with Direct2D as XAML does, after the alpha is rebuilt. By default the GDI text
+Task Manager creates in Segoe UI 15 px (the rows of Processes, Details and Services) uses Segoe UI
+Variable 17 px, weight 500 (a setting).</li>
+<li>The XAML parts (page backgrounds, header strip, Settings) are made transparent when a page of the
+content Frame is loaded (null backgrounds, so clicks still reach the GDI pages).</li>
+<li>Everything is undone when the mod is disabled, except the row font: fonts Task Manager already
+created keep Segoe UI Variable until it recreates them or restarts. The page backgrounds are put
+back as they were, but until Task Manager is restarted they no longer follow theme changes.</li>
+</ul>
+]]></content>
+        <author>
+            <name>Andrey Gritsay</name>
+            <uri>https://github.com/Andreigr0</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Change More Fonts 1.2.0]]></title>
+        <id>https://windhawk.net/mods/change-more-fonts#7114cd6b6605cc83e8e3d6db11c37670465de3a2</id>
+        <link href="https://windhawk.net/mods/change-more-fonts"/>
+        <updated>2026-12-09T11:04:00.000Z</updated>
+        <content type="html"><![CDATA[<ul>
+<li>Tick apps under <strong>Apps</strong> to use your font in Notepad, Paint, Task Manager, Registry Editor, management consoles, Character Map, and System Information.</li>
+<li>If you added one of these apps to the mod's <strong>Process inclusion list</strong> in 1.1.0, tick it under <strong>Apps</strong> to keep your font there.</li>
+<li>Turn on <strong>Apps &gt; Only change the apps I pick</strong> to leave File Explorer, the taskbar, Start, and Settings alone and use your font only in the apps you pick.</li>
+<li>Turn on <strong>Change title bar text</strong> to use your font in window title bars. It needs <code>dwm.exe</code> in Windhawk's process inclusion list.</li>
+<li>A <strong>Process overrides</strong> row can list several executables separated by commas.</li>
+<li>End a name in <strong>Also replace these fonts</strong>, <strong>Keep these fonts</strong>, or a rule's source with <code>*</code> to match every family that starts with it.</li>
+<li>DirectWrite layout ranges that switch to a replaced family now get the configured font weight.</li>
+<li>Font fallback reuses the system font collection loaded with the settings instead of querying it on every call.</li>
+<li>The mod now also runs in 32-bit apps.</li>
+<li><strong>Text size (%)</strong> scales text that switches to your font. A <strong>Process overrides</strong> row can set its own size for one app.</li>
+<li><strong>Refresh open windows</strong>, on by default, asks open windows to reload their fonts when the mod starts, stops, or its settings change.</li>
+<li>If a font family isn't installed, the log suggests the closest installed name.</li>
+<li>The readme starts with a quick-start table.</li>
+</ul>
+]]></content>
+        <author>
+            <name>xh1le</name>
+            <uri>https://github.com/xh1le</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Siri Plus Launchpad 2.0.1]]></title>
+        <id>https://windhawk.net/mods/siri-plus-launchpad#8026b3a18cd04cca3a455e32562671dc6bb261c5</id>
+        <link href="https://windhawk.net/mods/siri-plus-launchpad"/>
+        <updated>2026-12-08T23:03:04.000Z</updated>
+        <content type="html"><![CDATA[<ul>
+<li>Turning on the Drop shelf in the launcher's own settings now works at once: dragging a file to the top of the screen or shaking it opens the shelf. Before, it only started after the setting was changed in Windhawk.</li>
+<li>Turning on the Phone category in the launcher's settings shows the phone's notifications at once.</li>
+<li>A new icon size set in the launcher's settings reloads the icons sharp at that size, without closing the launcher.</li>
+<li>The What's new card no longer opens again for a fix release.</li>
+</ul>
+]]></content>
+        <author>
+            <name>Thiago Silva</name>
+            <uri>https://github.com/brideinflame-rgb</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Virtual Desktop Indicators 0.7]]></title>
+        <id>https://windhawk.net/mods/virtual-desktop-indicators#d6f26aded07141abf547fedcfaa4184eb088144e</id>
+        <link href="https://windhawk.net/mods/virtual-desktop-indicators"/>
+        <updated>2026-12-08T21:04:01.000Z</updated>
+        <content type="html"><![CDATA[<h1>Virtual Desktop Indicators</h1>
+<p>Displays the current virtual desktop on the Windows 11 taskbar as a badge,
+markers, or both.</p>
+<p>Virtual Desktop Indicators is a maintained continuation of <a href="https://windhawk.net/mods/taskbar-desktop-indicator">Taskbar Desktop Indicator</a>
+by <a href="https://github.com/simon-ami">Simon Benedict</a>.</p>
+<h2>What's new in this fork</h2>
+<ul>
+<li>A badge on Task View, Start, or a custom target that shows the current desktop number, total count, or both.</li>
+<li>Markers beside taskbar buttons, in the system tray, or at either taskbar edge, with support for custom XAML targets.</li>
+<li>Vertical taskbar support. Workspace markers stay in one column, and desktop numbers and names stay upright.</li>
+<li>Registry notifications detect desktop changes by default, including desktop renames and deletions.</li>
+</ul>
+<p>Markers can show one symbol per desktop, the desktop number in Roman or Arabic numerals, or the desktop name. You can customize symbols, colors, sizes, and the badge position. By default, both indicators are hidden when only one desktop exists.</p>
+<h2>Screenshot</h2>
+<p><img src="https://raw.githubusercontent.com/Meteoni/meteoni-assets/main/virtual-desktop-indicators/badge-total.png" alt="Workspace badge"> <br>
+<em>Workspace badge</em></p>
+<p><img src="https://raw.githubusercontent.com/Meteoni/meteoni-assets/main/virtual-desktop-indicators/badge-fraction.png" alt="Fraction mode"> <br>
+<em>Fraction mode</em></p>
+<p><img src="https://raw.githubusercontent.com/Meteoni/meteoni-assets/main/virtual-desktop-indicators/marker-indicator.png" alt="Workspace markers"> <br>
+<em>Workspace markers</em></p>
+<p><img src="https://raw.githubusercontent.com/Meteoni/meteoni-assets/main/virtual-desktop-indicators/roman-number.png" alt="Number mode"> <br>
+<em>Number mode</em></p>
+<h2>Notes</h2>
+<ul>
+<li>Windows 11 only</li>
+<li>Some marker presets can fall back to another position when the target is missing.</li>
+<li>The badge is hidden when its selected control is missing or hidden.</li>
+<li>If the indicator doesn't update when you switch desktops, set Change detection under
+Compatibility to COM notifications or Registry polling.</li>
+</ul>
+<h2>Finding a custom target</h2>
+<ol>
+<li>Open <a href="https://ramensoftware.com/uwpspy">UWPSpy</a>, select the <code>explorer.exe</code> process that owns the taskbar, and start a UWP inspection. With the inspector focused, hover over a taskbar control and press <code>Ctrl+D</code> to locate it in the visual tree.</li>
+<li>Choose the button or container that occupies the taskbar slot. If UWPSpy selects a text or icon inside it, go up to the enclosing control and read its XAML <code>Name</code> and class.</li>
+<li>Set <strong>Placement target</strong> to <strong>Custom</strong> under <strong>Taskbar badge</strong> or <strong>Taskbar markers</strong>. Start with <code>#Name</code>, for example <code>#ControlCenterButton</code> for Quick Settings. If several controls share that name, try the full <code>Class#Name</code>, for example <code>SystemTray.OmniButton#ControlCenterButton</code>. Choose a corner for the badge or <strong>Before</strong> or <strong>After</strong> for markers.</li>
+</ol>
+<p>A custom target must match exactly one visible taskbar element. Markers need room on
+the chosen side, and the badge must fit within the selected control.</p>
+<p>Try setting the target if a Windows update causes the indicator to disappear.</p>
+]]></content>
+        <author>
+            <name>meteoni</name>
+            <uri>https://github.com/Meteoni</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Mawaqit Prayer Clock 0.9.0]]></title>
+        <id>https://windhawk.net/mods/windhawk-mawaqit#7ee15c7e1a0582bd507481991f94389174ef3485</id>
+        <link href="https://windhawk.net/mods/windhawk-mawaqit"/>
+        <updated>2026-12-08T21:03:55.000Z</updated>
+        <content type="html"><![CDATA[<p><strong>What’s new</strong></p>
+<p>Mawaqit Prayer Clock 0.9.0 adds a dedicated Settings window, a three-day prayer schedule, and optional Windows prayer notifications.</p>
+<ul>
+<li>Settings and languages: Open Settings or refresh prayer times from the taskbar clock’s context menu. Configure options by feature, preview changes, and save them locally. English, Arabic, Dutch, French, German, and Turkish are included. Request another language or suggest a translation from Settings.</li>
+<li>Prayer schedule and tracker: Browse yesterday, today, and tomorrow with Gregorian and Hijri dates. Mark prayers as completed locally. The clock can show Now at adhan, followed by a configurable Time passed reminder for an unmarked prayer. The tracker can be turned off.</li>
+<li>Prayer notifications: Enable Windows alerts at prayer times and mute individual prayers from the schedule. Prayer alerts are off by default.</li>
+<li>Appearance and placement: Choose additional pill and schedule icons, customize the popup animation and footer countdown, and use the new After tray icons placement. Taskbar spacing is improved on primary and secondary monitors.</li>
+</ul>
+<p><strong>Upgrade notes</strong></p>
+<p>Version 0.9.0 retains the 0.8.0 settings keys and defaults. The v0.7.1 → v0.8.0 migration warning applies to that earlier settings redesign.</p>
+]]></content>
+        <author>
+            <name>HHeitlager</name>
+            <uri>https://github.com/hheitlager</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Cursor Theme Sync 0.5.1]]></title>
+        <id>https://windhawk.net/mods/cursor-theme-sync#8ddee4de143743b244cfc5545e3d85bc7cb11042</id>
+        <link href="https://windhawk.net/mods/cursor-theme-sync"/>
+        <updated>2026-12-08T21:03:50.000Z</updated>
+        <content type="html"><![CDATA[<h1>Cursor Theme Sync</h1>
+<p>Changes the system cursors with the Windows app theme:</p>
+<ul>
+<li>Dark: the cursors of the cursor scheme named in the &quot;Dark cursor scheme&quot; setting.
+The default is the built-in &quot;Windows Black&quot; scheme.</li>
+<li>Light: the cursor scheme named in the &quot;Light cursor scheme&quot; setting. If that setting is
+empty (the default), the cursor scheme selected in Windows Mouse settings.</li>
+</ul>
+<h2>Choosing your own cursors</h2>
+<p>Any cursor scheme that is installed in Windows can be used, for dark and for light. Install the cursor set the
+usual way (right click on its <code>.inf</code> &gt; Install, or add it in Mouse settings &gt; Pointers),
+then type the scheme name into the &quot;Dark cursor scheme&quot; or &quot;Light cursor
+scheme&quot; setting, for example <code>Windows 11 Fluent Cursors v3 Dark</code>. Installed schemes go by
+the name shown in the &quot;Scheme&quot; list of the Mouse settings (Control Panel &gt; Mouse &gt; Pointers).
+Built-in schemes go by their registry names, not by the names the list shows: type
+<code>Windows Black</code>, not <code>Windows Black (system scheme)</code>, and <code>Windows Aero</code> for the Windows
+default scheme (shown as &quot;Windows Default (system scheme)&quot;). The registry names are the
+value names under <code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Control Panel\Cursors\Schemes</code>;
+a trailing <code> (system scheme)</code> is ignored. The mod reads the file paths of that scheme
+from the registry (<code>HKCU</code> first, then <code>HKLM</code>, under
+<code>...\Control Panel\Cursors\Schemes</code>), so the files do not have to be renamed. You do not
+have to select the scheme in Mouse settings; the mod loads the files itself.</p>
+<p>The mod first reloads the scheme selected in Mouse settings and puts the named scheme on
+top of it. If the scheme is not found, or a cursor file of it is missing, that cursor shows
+the one of the scheme selected in Mouse settings and the reason is written to the mod log.
+The same holds for a scheme entry that is empty (for example the hand cursor of
+&quot;Windows Black&quot;). The pin (location select) and person
+(person select) cursors are changed too.</p>
+<h2>How it works</h2>
+<p>The theme is read from <code>HKCU\...\Themes\Personalize\AppsUseLightTheme</code> and watched
+for changes. The Windows color scheme is not changed and nothing is written to the
+registry. The cursors are replaced in memory only; in light mode, and when the mod is
+disabled, they are reloaded from the registry scheme (<code>SPI_SETCURSORS</code>).</p>
+<p>Something else can replace the cursors after the mod set them. When you sign in, Windows
+loads the registry scheme at about the same moment the mod starts, and no theme change
+follows if the theme did not change. For about four minutes after every pass the mod
+checks that its cursors are still on the system and applies the theme again if they are
+not. The mod notes <code>lastStart</code>, <code>lastRepair</code> and <code>repairCount</code> in its own storage.</p>
+<h2>Notes</h2>
+<ul>
+<li>With an empty &quot;Light cursor scheme&quot;, keep a light scheme (for example &quot;Windows Default&quot;)
+selected in Mouse settings. That scheme is what the mod shows in light mode. If a dark
+scheme is selected there, light mode shows it too.</li>
+<li>Other mods that replace the system cursors (for example mouse-cursor-themes,
+language-cursor or cursor-auto-hide) override each other with this mod when they run
+at the same time.</li>
+</ul>
+]]></content>
+        <author>
+            <name>Anqarium</name>
+            <uri>https://github.com/Anqarium</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Tray Overflow List 0.2.0]]></title>
+        <id>https://windhawk.net/mods/tray-overflow-list#8f5dba0a6d0c95bc59a31690b578b3a2455b162f</id>
+        <link href="https://windhawk.net/mods/tray-overflow-list"/>
+        <updated>2026-12-08T20:01:46.000Z</updated>
+        <content type="html"><![CDATA[<ul>
+<li>Use tooltip or automation text for shared host labels such as <code>Windhawk mod</code> and <code>Windows Explorer</code>, retaining a nonempty fallback.</li>
+<li>Shorten outside-click dismissal while preserving native foreground, menu, and cursor checks.</li>
+<li>Preserve native left-chevron timing using its actual bounds; allow faster right-chevron and other taskbar clicks.</li>
+<li>Restore saved native timer intervals on protected/unknown starts and unloading.</li>
+<li>Respect swapped primary/secondary mouse buttons and keep automation text ahead of tooltip status when the app name is empty.</li>
+<li>Continue layout restoration after a timer interval-set failure, retaining the interval for a cleanup retry.</li>
+</ul>
+]]></content>
+        <author>
+            <name>HeyOkay</name>
+            <uri>https://github.com/HeyOkay</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Zone Snap 0.1.0]]></title>
+        <id>https://windhawk.net/mods/zone-snap#6d1a59c29d90ae9321171fd9710cc426ab54dbf5</id>
+        <link href="https://windhawk.net/mods/zone-snap"/>
+        <updated>2026-12-08T18:02:35.000Z</updated>
+        <content type="html"><![CDATA[<h1>Zone Snap</h1>
+<p><img src="https://raw.githubusercontent.com/Haddy18/windhawk-zone-snap/main/docs/zone-snap.gif" alt="Dragging a window into a zone"></p>
+<p>A small replacement for the part of PowerToys' <strong>FancyZones</strong> that matters:
+windows snap into zones when you drop them there.</p>
+<h2>How it works</h2>
+<p>The mod runs in a process of its own, with no code inside Explorer and no
+hooks: it watches the system's global <code>EVENT_SYSTEM_MOVESIZESTART</code> /
+<code>EVENT_SYSTEM_MOVESIZEEND</code> events (the same ones FancyZones uses), paints a
+translucent overlay of the active layout with its own layered window, and on
+drop moves the window into the zone under the cursor. Windhawk starts one
+small process for it; there is no service, no tray icon and no extra install,
+and turning the mod off ends it.</p>
+<h2>Layouts</h2>
+<p>The <code>Layouts</code> setting is a list separated by <code>;</code> (the first one is the
+default), and every entry is an optional <code>[name]</code> plus a spec:</p>
+<table>
+<thead>
+<tr>
+<th>Spec</th>
+<th>Zones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grid:3x2</code></td>
+<td>3 columns × 2 rows, all equal</td>
+</tr>
+<tr>
+<td><code>cols:50,50</code></td>
+<td>two equal columns, full height</td>
+</tr>
+<tr>
+<td><code>cols:33,34,33</code></td>
+<td>three columns, custom widths (weights, normalized)</td>
+</tr>
+<tr>
+<td><code>cols:2</code></td>
+<td>two equal columns (a single number is a count)</td>
+</tr>
+<tr>
+<td><code>rows:70,30</code></td>
+<td>two rows, custom heights</td>
+</tr>
+<tr>
+<td><code>cols:60,40 rows</code></td>
+<td>not supported, use <code>grid:</code> or one axis</td>
+</tr>
+</tbody>
+</table>
+<p>Zones are numbered left to right, top to bottom; that order is the index the
+hotkeys use.</p>
+<p>Example:</p>
+<pre><code>[2x2] grid:2x2; [Editor] cols:70,30; [Three] cols:33,34,33
+</code></pre>
+<h2>Hotkeys (optional)</h2>
+<p>Registered by the mod's own process, so they work on the focused window of
+any app. The digits are the <strong>numpad</strong> ones, with NumLock on: a global
+<code>Ctrl+Alt+&lt;top-row digit&gt;</code> would take AltGr+digit away from every app on the
+layouts where AltGr arrives as Ctrl+Alt (German, French, Polish, …).</p>
+<ul>
+<li><code>Ctrl+Alt+Numpad 1</code> … <code>9</code>: move the focused window to zone 1…9 of the
+active layout.</li>
+<li><code>Ctrl+Alt+Left</code> / <code>Ctrl+Alt+Right</code>: previous / next layout. The choice is
+remembered.</li>
+</ul>
+<h2>Similar mods</h2>
+<ul>
+<li><strong>Tiling Helper</strong> tiles every window of a monitor with one Master+Stack
+layout, using hotkeys, and retiles them as they come and go. Zone Snap has
+no continuous management: its point is the drag, the overlay of the zones
+while the window moves and the drop deciding where it lands. Its hotkeys are
+a shortcut on top, not the way the mod is used.</li>
+<li><strong>Snap Commander</strong> moves the active window to halves and corners with
+hotkeys. That overlaps with Zone Snap's hotkeys only; it has no layouts and
+no overlay while dragging.</li>
+<li><strong>Slick Window Arrangement</strong> snaps a window to screen edges and to the edges
+of other windows; it has no layouts and no zone overlay.</li>
+<li><strong>MultiWM</strong> manages windows continuously and per virtual desktop; Zone Snap
+only acts on the window you are dropping.</li>
+</ul>
+<h2>Settings</h2>
+<ul>
+<li><strong>Gap</strong> / <strong>Outer gap</strong>: pixels between zones and between zones and the
+monitor's work area.</li>
+<li><strong>Opacity</strong> / <strong>Color</strong> / <strong>Highlight color</strong>: the overlay.</li>
+<li><strong>When to snap</strong>: <code>always</code>, <code>only while Shift is held</code> (a normal drag moves the
+window freely) or <code>except while Shift is held</code>. Shift can be pressed or
+released in the middle of a drag and the zones follow.</li>
+<li><strong>Excluded apps</strong>: comma-separated process names (<code>Taskmgr.exe, devenv.exe</code>).</li>
+</ul>
+<h2>What it does not do (yet)</h2>
+<p>Compared to FancyZones: no visual layout editor (layouts are text), no custom
+canvas, no spanning a window across two zones, no per-monitor layout memory
+(one layout is active at a time, for every monitor), no &quot;restore the original
+size when dragged out&quot;, no zone numbers drawn on the overlay, and a window is
+never snapped while it is being <em>resized</em> (that gesture is ignored).</p>
+<p>A window of an app running as administrator is not moved: the mod has the
+rights of the current user, exactly like FancyZones.</p>
+<p>Windows Snap is left alone: dragging a window to the top edge still maximises
+it, and if that changes the window size mid-drag the mod cancels its overlay.</p>
+]]></content>
+        <author>
+            <name>Haddy18</name>
+            <uri>https://github.com/Haddy18</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Correct Improperly Maximized Windows 1.0]]></title>
+        <id>https://windhawk.net/mods/correct-improperly-maximized-windows#f81b5f0bfd94be08e41c278971d00ba5dd57cae9</id>
+        <link href="https://windhawk.net/mods/correct-improperly-maximized-windows"/>
+        <updated>2026-12-08T18:02:29.000Z</updated>
+        <content type="html"><![CDATA[<h1>Correct Improperly Maximized Windows</h1>
+<p>Listens to display resolution change events and detects and corrects any windows that have been improperly maximized.</p>
+<p>These windows usually manifest when some windows fail to restore their maximized
+size after a display change using an older API, usually older games and such.</p>
+<hr>
+<h3>Notes</h3>
+<ul>
+<li>This mod uses Windhawk in tool mode, it is the only way to catch display change events without interfering with Windhawk itself</li>
+<li>Will not correct windows created by elevated processes unless Windhawk is also elevated</li>
+<li>Only considers windows <strong>smaller</strong> than the desktop to be improperly maximized.</li>
+</ul>
+<h2>Compatibility</h2>
+<ul>
+<li>Only corrects windows on the primary monitor</li>
+<li>Caches resolution and desktop work area <strong>once</strong>, disable and re-enable the mod if changed externally</li>
+</ul>
+]]></content>
+        <author>
+            <name>grable</name>
+            <uri>https://github.com/grable0</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Sharp Taskbar Icons After Remote Desktop or Resolution Change 1.1.1]]></title>
+        <id>https://windhawk.net/mods/rdp-icon-refresh#e0c25135c8292792bb09a812d95fd0f5286202cf</id>
         <link href="https://windhawk.net/mods/rdp-icon-refresh"/>
-        <updated>2026-11-22T21:03:00.000Z</updated>
-        <content type="html"><![CDATA[<h1>Sharp Taskbar Icons After Remote Desktop</h1>
-<p>Connecting with Remote Desktop from a device with a different display scale (for example
-the Microsoft Remote Desktop app on a phone, at 200–300%) switches the session to that
-scale, and Explorer renders the tray icons for it. When you come back to the local screen,
-Explorer doesn't render them again from the programs' icons — it rescales the copies it
-already made, so they stay blurry until the program or Explorer is restarted.</p>
-<p><img src="https://raw.githubusercontent.com/Solomag/windhawk-assets/main/rdp-icon-refresh/before-after.png" alt="Tray icons after a Remote Desktop session, before and after the refresh"></p>
-<p>This mod asks Explorer to render the icons again. For the tray it uses the copy of each
-icon that Explorer itself keeps for the tray button; as a fallback (for icons it can't
-find there), it remembers the icon each program gives the tray, by watching the
-<code>WM_COPYDATA</code> messages that <code>Shell_NotifyIcon</code> sends to the taskbar and Explorer's
-answers to them. When the session returns to the local console, it waits until the
-scale has stayed the same for a few seconds (Explorer may pass through an intermediate
-scale, and turns tray requests down while it rebuilds the taskbar) and then:</p>
-<ul>
-<li>asks Explorer to render every tray icon again (<code>NIM_MODIFY</code> with the icon Explorer
-itself keeps for that tray button, or the program's own icon handle for icons that
-aren't in the tray toolbars — what happens when the program is restarted, but
-without restarting anything). Explorer's copy is used because many programs destroy
-the handle they give the tray right after giving it;</li>
-<li>asks the taskbar to re-read the icon of every top-level window (<code>HSHELL_REDRAW</code>
-through the taskbar's shell hook message). Buttons of pinned programs that aren't
-running are not refreshed.</li>
+        <updated>2026-12-08T17:05:11.000Z</updated>
+        <content type="html"><![CDATA[<ul>
+<li>Added a &quot;See also&quot; section to the description.</li>
 </ul>
-<p>If Explorer turns most tray icons down because it is still busy, or the scale changes
-again, the tray is refreshed again (for about a minute after returning).</p>
-<p>While the remote session is active, the mod checks the taskbar's scale every few
-seconds. If it never differed from the local screen's scale, nothing is done. The
-Windhawk log shows the scales and how many icons were refreshed.</p>
-<p>Icons that existed before the mod was enabled are handled too: their copies are read
-from the tray at refresh time. The exception is an icon a program registered by GUID
-before the mod was loaded: Explorer only accepts it by its GUID, which the mod learns
-when the program registers or updates the icon. Nothing is sent to other programs.</p>
-<p>Made for the Windows 10 taskbar (tested on Windows 10 22H2), and for Windows 11 versions
-whose taskbar still behaves like it; not tested on the newer Windows 11 taskbar. The
-newer Windows 11 (XAML) notification area has no tray toolbars, so there only icons
-registered while the mod was running are refreshed.</p>
 ]]></content>
         <author>
             <name>Solo_mag</name>
@@ -412,100 +631,86 @@ registered while the mod was running are refreshed.</p>
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Taskbar Open Window Underline 3.0]]></title>
-        <id>https://windhawk.net/mods/taskbar-open-window-underline#2214e334e52e6413067f7a482297194134e08ac5</id>
-        <link href="https://windhawk.net/mods/taskbar-open-window-underline"/>
-        <updated>2026-11-22T21:02:55.000Z</updated>
+        <title type="html"><![CDATA[Tray Ghost Icon Cleaner 1.0.1]]></title>
+        <id>https://windhawk.net/mods/tray-ghost-cleaner#942160c488ef54f487194b6b60bebe4e25a986f2</id>
+        <link href="https://windhawk.net/mods/tray-ghost-cleaner"/>
+        <updated>2026-12-08T17:05:06.000Z</updated>
         <content type="html"><![CDATA[<ul>
-<li>The experimental icon underline has been removed. It now lives in its own mod, <a href="https://windhawk.net/mods/taskbar-app-state-indicators">Taskbar App State Indicators</a>, which marks taskbar icons for open, maximized and minimized windows and works with hidden labels. The README points there too. If you only used the icon underline, you can disable this mod after installing Taskbar App State Indicators.</li>
-<li>The Label underline &quot;Enabled&quot; toggle has been removed; it only existed to use the icon underline on its own.</li>
-<li>The settings are no longer split into sections. They are listed in this order: What to underline, Underline style, Buttons with several windows, Count the foreground window as shown, Treat cloaked windows as not shown, Hide the running indicator, Refresh delay.</li>
-<li>Code that only served the icon underline has been cleaned out; the label underline behaves as before.</li>
-<li>Note: the setting keys moved again, so all options return to their defaults after updating and need to be set again.</li>
+<li>Added a &quot;See also&quot; section to the description.</li>
 </ul>
 ]]></content>
         <author>
-            <name>Deen-0x</name>
-            <uri>https://github.com/Deen-0x</uri>
+            <name>Solo_mag</name>
+            <uri>https://github.com/Solomag</uri>
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[ZoneShift - Per-App Timezone Spoofer 1.0.0]]></title>
-        <id>https://windhawk.net/mods/zoneshift#5ffe64b9a51c9ea00a038ef3b7c018694838eff7</id>
-        <link href="https://windhawk.net/mods/zoneshift"/>
-        <updated>2026-11-22T20:01:13.000Z</updated>
-        <content type="html"><![CDATA[<h1>ZoneShift - Per-App Timezone Spoofer</h1>
-<p><strong>ZoneShift</strong> is a lightweight, high-performance Windhawk mod that spoofs the time zone and local time for individual Windows applications without changing the system clock or affecting other running programs.</p>
-<hr>
-<h3>Why Per-App Timezone Spoofing?</h3>
+        <title type="html"><![CDATA[Clean Shortcut Names (No "- Shortcut" & No Extension) 1.3.7]]></title>
+        <id>https://windhawk.net/mods/no-shortcut-suffix#3448b2002c7c7d2bf696a6613a7a64e78c285129</id>
+        <link href="https://windhawk.net/mods/no-shortcut-suffix"/>
+        <updated>2026-12-08T17:05:00.000Z</updated>
+        <content type="html"><![CDATA[<h1>Clean Shortcut Names (No &quot;- Shortcut&quot; &amp; No Extension)</h1>
+<p>When you create a shortcut in File Explorer (via context menu &quot;Create shortcut&quot;, Alt+Drag, Send to Desktop, or Paste shortcut), Windows by default:</p>
 <ol>
-<li>
-<p><strong>Wallpaper Engine &amp; Desktop Customization</strong>:</p>
-<ul>
-<li>Web wallpapers (Chromium/CEF), Scene wallpapers (DirectX/native), and Edge wallpapers can display the local clock of any chosen city (e.g. Tokyo, London, New York) or simulate day/night lighting cycles for a different hemisphere without altering your PC's real clock.</li>
-</ul>
-</li>
-<li>
-<p><strong>International Outreach &amp; Client Work</strong>:</p>
-<ul>
-<li>Localize browser profiles, CRM tools, scheduling calendars, Slack, Discord, or web apps to match client timezones, avoiding timezone math errors while keeping your taskbar clock accurate.</li>
-</ul>
-</li>
-<li>
-<p><strong>Software Testing &amp; QA</strong>:</p>
-<ul>
-<li>Verify application behavior across global regions (e.g., date-boundary logic, DST shifts, calendar schedulers, daily reset intervals) on demand.</li>
-</ul>
-</li>
-<li>
-<p><strong>Privacy &amp; Anti-Fingerprinting</strong>:</p>
-<ul>
-<li>Mask your real physical timezone from web tracking scripts and telemetry engines that cross-check timezone offsets.</li>
-</ul>
-</li>
+<li>Appends a localized suffix such as <code>&quot; - Shortcut&quot;</code> (or <code>&quot; — skrót&quot;</code> in Polish).</li>
+<li>Keeps the original file extension inside the shortcut name when extensions are visible (e.g. <code>mkvtoolnix-gui.exe — skrót.lnk</code> or <code>so2.pdf — skrót.lnk</code>).</li>
 </ol>
-<hr>
-<h3>Important Usage Notes</h3>
+<p>This Windhawk mod intercepts Windows Shell shortcut naming in memory inside <code>explorer.exe</code> and produces clean shortcut names:</p>
 <ul>
-<li>
-<p><strong>Adding Custom Applications</strong>:
-By default, ZoneShift targets Wallpaper Engine processes to keep other apps unaffected out of the box. To target any other application (browsers, chat apps, games, etc.):</p>
-<ol>
-<li>Open the <strong>Windhawk UI</strong>.</li>
-<li>Navigate to <strong>ZoneShift</strong> -&gt; <strong>Details</strong> -&gt; <strong>Advanced</strong> tab.</li>
-<li>Under <strong>Process inclusion list</strong>, add the executable name (e.g., <code>chrome.exe</code>, <code>slack.exe</code>, <code>yourapp.exe</code>).</li>
-<li>Click <strong>Save</strong>.</li>
-</ol>
-</li>
-<li>
-<p><strong>Web Wallpapers and Time Shifting</strong>:
-Chromium/CEF web wallpapers evaluate local time via ICU using the spoofed <code>TimeZoneKeyName</code> and UTC time. To apply an artificial minute offset in web wallpapers, enable <code>Shift UTC Time</code>.</p>
-</li>
-<li>
-<p><strong>UTC Time Shifting in Browsers</strong>:
-Enabling <code>Shift UTC Time</code> shifts <code>GetSystemTime</code>. Note that shifting UTC time by more than a few minutes in web browsers may cause HTTPS security certificate validation failures, expired cookies, or invalid TOTP two-factor authentication codes. Keep this option disabled unless specifically required.</p>
-</li>
-<li>
-<p><strong>Client Games &amp; Anti-Cheat</strong>:
-Many multiplayer games employ anti-cheat systems that inspect or block process hooks. Use caution when injecting mods into protected games, and note that server-authoritative games determine daily resets on the game server.</p>
+<li><strong><code>mkvtoolnix-gui.exe</code></strong> ➔ <strong><code>mkvtoolnix-gui</code></strong></li>
+<li><strong><code>so2.pdf</code></strong> ➔ <strong><code>so2</code></strong></li>
+<li><strong><code>notepad.exe</code></strong> ➔ <strong><code>notepad</code></strong></li>
+<li><strong><code>My Document.docx</code></strong> ➔ <strong><code>My Document</code></strong></li>
+<li><strong><code>Documents</code> (folder)</strong> ➔ <strong><code>Documents</code></strong></li>
+</ul>
+<h3>Features:</h3>
+<ul>
+<li><strong>Pure In-Memory Interception:</strong> Hooks shortcut naming in <code>windows.storage.dll</code> and <code>shell32.dll</code> without modifying the Windows Registry or leaving persistent changes when disabled.</li>
+<li><strong>Works in Native Windows 11 &amp; ExplorerPatcher:</strong> Supports both Windows 11 modern context menus and Windows 10 classic context menus.</li>
+<li><strong>Language Independent:</strong> Replaces the shell's shortcut name template directly via <code>LoadNameTemplate</code>, so it works regardless of Windows display language and never truncates filenames that contain <code>-</code> (like <code>Artist - Song.mp3</code>).</li>
+<li><strong>Extension-Safe:</strong> Respects Windows' &quot;Hide extensions for known file types&quot; setting, skips folders with dots (<code>node.js</code>, <code>v1.2.3</code>), and strips each file extension at most once (<code>arke-0.11.0.exe</code> ➔ <code>arke-0.11.0</code>).</li>
+<li><strong>Collision Safe:</strong> If a shortcut with the clean name already exists (including from a different file extension, e.g. <code>report.pdf</code> and <code>report.docx</code>), Windows automatically numbers it (<code>report (2)</code>).</li>
+<li><strong>Supports File Explorer Shortcut Creation Methods:</strong>
+<ul>
+<li>Right-click ➔ &quot;Create shortcut&quot; (&quot;Utwórz skrót&quot;)</li>
+<li>Right-click ➔ &quot;Send to&quot; ➔ &quot;Desktop (create shortcut)&quot;</li>
+<li>Drag and drop with Alt (or right-drag ➔ &quot;Create shortcuts here&quot;)</li>
+<li>Copy and Paste Shortcut (<code>Ctrl+C</code> ➔ Right-click ➔ &quot;Paste shortcut&quot;)</li>
+</ul>
 </li>
 </ul>
-<hr>
-<h3>How It Works</h3>
-<p>Windows apps query time through multiple Win32, NT, ICU, CRT, and registry APIs. ZoneShift intercepts all critical layers at the process level:</p>
-<ul>
-<li><strong><code>GetDynamicTimeZoneInformation</code> &amp; <code>GetTimeZoneInformation</code></strong>: Modern Win32 APIs used by Chromium, Electron, CEF, Node.js, and ICU to resolve IANA and Windows timezones.</li>
-<li><strong><code>GetLocalTime</code></strong>: Native API called by C++/DirectX apps, desktop widgets, and Wallpaper Engine scene wallpapers.</li>
-<li><strong><code>SystemTimeToTzSpecificLocalTime[Ex]</code> / <code>TzSpecificLocalTimeToSystemTime[Ex]</code></strong>: Local-to-UTC and UTC-to-local conversions with full dynamic Daylight Saving Time (DST) support.</li>
-<li><strong><code>FileTimeToLocalFileTime</code> / <code>LocalFileTimeToFileTime</code></strong>: File and timestamp conversions.</li>
-<li><strong><code>NtQuerySystemInformation</code> (<code>SystemTimeOfDayInformation</code>)</strong>: Low-level NT kernel time-of-day bias.</li>
-<li><strong><code>RegQueryValueExW</code></strong>: Intercepts <code>TimeZoneKeyName</code> and <code>ActiveTimeBias</code> queries.</li>
-<li><strong>Windows ICU Integration</strong>: Automatically converts any IANA identifier (e.g. <code>Europe/Warsaw</code>, <code>America/Mexico_City</code>, <code>Asia/Tokyo</code>) to Windows time zones using <code>icu.dll</code>.</li>
+]]></content>
+        <author>
+            <name>Jäkubix</name>
+            <uri>https://github.com/jakubix30</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[AltTabs - Browser Tab Switcher HUD 1.5.0]]></title>
+        <id>https://windhawk.net/mods/alttabs#f163c4617761407055d43cda0e9df0b56c45e58b</id>
+        <link href="https://windhawk.net/mods/alttabs"/>
+        <updated>2026-12-08T16:02:32.000Z</updated>
+        <content type="html"><![CDATA[<ul>
+<li>New &quot;Hotkey modifier&quot; setting to use Ctrl instead of Alt.</li>
+<li>New &quot;Hotkey keys&quot; setting to pick which keys open the list. Letters, digits and <code>work. The default is still Q and</code>.</li>
+<li>New &quot;Switch on release&quot; setting. When it's on, letting go of the modifier switches to the selected tab, like Alt+Tab. It's off by default, since typing to filter doesn't work with it on.</li>
+<li>Releasing Alt after opening the list no longer highlights the browser's menu button.</li>
 </ul>
-<hr>
-<h3>Source Code &amp; Support</h3>
-<p>Source code, issue tracker, and documentation:
-<a href="https://github.com/Dev-StudioCode/ZoneShift">GitHub Repository</a></p>
+]]></content>
+        <author>
+            <name>Dszae</name>
+            <uri>https://github.com/Dszae</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Virtual Desktop Wallpaper Switch 1.1.0]]></title>
+        <id>https://windhawk.net/mods/virtual-desktop-wallpaper-switch#ed33b147a7e2ce9ec7b0cf05ec45fa71b5e4d881</id>
+        <link href="https://windhawk.net/mods/virtual-desktop-wallpaper-switch"/>
+        <updated>2026-12-08T16:02:26.000Z</updated>
+        <content type="html"><![CDATA[<ul>
+<li>Pre-warm the Windows thumbnail cache (<code>IThumbnailCache</code>) on a dedicated below-normal background thread for adjacent left and right virtual desktops after switches and wallpaper assignments.</li>
+<li>Verify full-quality <code>WTS_INCACHEONLY</code> hits (<code>hr == S_OK &amp;&amp; pBmp &amp;&amp; !(outFlags &amp; WTS_LOWQUALITY)</code>) before calling <code>WTS_EXTRACT</code>, log prewarm outcomes via <code>Wh_Log</code>, and document thumbnail cache persistence in the README.</li>
+</ul>
 ]]></content>
         <author>
             <name>Dev-StudioCode</name>
@@ -513,412 +718,38 @@ Many multiplayer games employ anti-cheat systems that inspect or block process h
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Quick Share Tile 1.0.0]]></title>
-        <id>https://windhawk.net/mods/quick-share-tile#c9c51968a2897244218062c9ab6b6da1dc90c296</id>
-        <link href="https://windhawk.net/mods/quick-share-tile"/>
-        <updated>2026-11-22T19:04:43.000Z</updated>
-        <content type="html"><![CDATA[<h1>Quick Share Tile</h1>
-<p>Replace the Windows 11 <strong>Nearby sharing</strong> Quick Settings tile
-with a <strong>Quick Share</strong> launcher.</p>
-<p>Keep your Quick Settings layout intact while giving the native
-Nearby sharing tile a new purpose.</p>
-<h2>Preview</h2>
-<p><img src="https://raw.githubusercontent.com/ThePsychof/QuickShare-Tile/main/Before%26After.png" alt="Before and after"></p>
-<h2>Features</h2>
+        <title type="html"><![CDATA[Icon Viewer Properties Tab 0.2]]></title>
+        <id>https://windhawk.net/mods/icon-viewer-properties#742152a3d5884b26d5b8ba25a3803c78cb7a197a</id>
+        <link href="https://windhawk.net/mods/icon-viewer-properties"/>
+        <updated>2026-12-08T16:02:20.000Z</updated>
+        <content type="html"><![CDATA[<h1>Icon Viewer Properties Tab</h1>
+<p>Adds an <strong>Icons</strong> tab to the standard Windows file Properties dialog (similar to Bot Productions IconViewer), supporting Windows 10 and Windows 11 natively.</p>
+<p><img src="https://raw.githubusercontent.com/jakubix30/mods-windhawk/main/icon_viewer.png" alt="Icon Viewer Properties Tab"></p>
+<h3>Features</h3>
 <ul>
-<li>Replaces the Nearby sharing tile with Quick Share.</li>
-<li>Changes the tile's name and icon.</li>
-<li>Preserves native tile dimensions, position and styling.</li>
-<li>Launches Quick Share with a single click.</li>
-<li>Automatically restores the original tile when disabled.</li>
+<li>Works with <code>.exe</code>, <code>.dll</code>, <code>.ico</code>, <code>.ocx</code>, <code>.cpl</code>, <code>.scr</code>, <code>.icl</code>, and Windows <code>.mun</code> resource files.</li>
+<li>Lists all embedded icon groups (<code>#1</code>, <code>#2</code>, or named resources) with thumbnails.</li>
+<li>Lists all device images per icon group (e.g., <code>256x256, 32-bit (PNG)</code>, <code>48x48, 32-bit</code>, <code>16x16, 4-bit</code>).</li>
+<li>Renders a live preview with alpha transparency.</li>
+<li><strong>Copy</strong>: Copies the selected icon image to the clipboard.</li>
+<li><strong>Save...</strong>: Saves the selected icon group (<code>.ico</code>), single device image (<code>.ico</code>), or PNG image (<code>.png</code>).</li>
+<li><strong>Export All...</strong>: Extracts all icon groups from the file into a chosen folder as <code>.ico</code> files.</li>
 </ul>
-<h2>Requirements</h2>
-<ul>
-<li>
-<p>Windows 11 x64, build 24H2 or later (Quick Settings hosted by ShellHost.exe).</p>
-</li>
-<li>
-<p>Windhawk.</p>
-</li>
-<li>
-<p><a href="https://www.android.com/better-together/quick-share-app/">Google's Quick Share for Windows</a> installed (not Samsung's app of the same name).</p>
-</li>
-<li>
-<p>Quick Share shortcut located at:</p>
-<p><code>C:\ProgramData\Microsoft\Windows\Start Menu\Quick Share.lnk</code></p>
-</li>
-</ul>
-<h2>Settings</h2>
-<h3>Native tile to replace</h3>
-<p>The accessibility name of the tile to replace.</p>
-<p>Default: <code>Nearby sharing</code></p>
-<p>The name is language-dependent. Change it if your Windows
-installation uses another display language.</p>
-<h3>Log the visual tree</h3>
-<p>Logs the Quick Settings visual tree for troubleshooting.</p>
-<h2>Known Limitations</h2>
-<ul>
-<li>Tested on Windows 11 x64 build 26300.</li>
-<li>Other Windows builds are not guaranteed to work.</li>
-<li>The tile's active appearance still reflects Nearby sharing,
-not Quick Share's actual running state.</li>
-<li>The Quick Share shortcut path is currently hardcoded.</li>
-<li>This mod launches Quick Share; it does not implement
-Quick Share functionality.</li>
-</ul>
-<h2>Credits</h2>
-<p>Parts of the ControlCenter.dll hooking and cleanup logic are based on
-<a href="https://github.com/ramensoftware/windhawk-mods/blob/main/mods/refined-quick-settings-and-sound.wh.cpp">refined-quick-settings-and-sound</a>
-(GPL-3.0-only). This mod is therefore also released under GPL-3.0-only.</p>
-<h2>Uninstallation</h2>
-<p>Disable or remove the mod through Windhawk.</p>
-<p>The original Nearby sharing tile is restored, including
-its label, icon, click behavior and keyboard navigation.</p>
 ]]></content>
         <author>
-            <name>ThePsychof</name>
-            <uri>https://github.com/ThePsychof</uri>
+            <name>Jäkubix</name>
+            <uri>https://github.com/jakubix30</uri>
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[System Tray BreakTimer 0.1.8]]></title>
-        <id>https://windhawk.net/mods/system-tray-breaktimer#9bf6636b4044a0a18d75174ff84f2e478ebb81f7</id>
-        <link href="https://windhawk.net/mods/system-tray-breaktimer"/>
-        <updated>2026-11-22T18:02:36.000Z</updated>
-        <content type="html"><![CDATA[<h1>System Tray BreakTimer</h1>
-<p>Each time you enable the mod, it starts paused. Click <strong>P</strong> in the notification
-area to start. Windows can place new icons in the tray overflow.</p>
-<p><img src="https://raw.githubusercontent.com/haniobaid/windhawk-mods/system-tray-breaktimer-media/system-tray-breaktimer.png" alt="Break window with a circular countdown and examples of the five tray states"></p>
-<p><strong>S</strong> means Standby until the next whole clock minute. A fresh interval started
-at exactly :00 begins immediately. With the default 15-minute interval, starting
-at 1:01:25 shows S until 1:02:00. The tray shows <strong>2</strong> at 1:15:59, then
-<strong>60</strong> in the seconds color at 1:16:00. It counts down to <strong>1</strong> in seconds.
-Set <strong>Start seconds countdown</strong> to any value from 5 to 60 seconds. For example,
-at 10 seconds the tray shows <strong>1</strong> minute until 1:16:50. The break starts at 1:17:00
-and lasts one minute by default. <strong>B</strong> means a break is in progress. Hover over
-the icon for the unit, time remaining and pause reason. Both minutes and
-seconds use bold numerals in your chosen tray colors.</p>
-<p>The borderless break window has a <strong>Skip Break</strong> button and a gauge-colored
-<strong>X</strong> in its upper-right corner. Both end the break silently and start a fresh work interval with the usual
-Standby. The gauge scales to 90% of the shorter usable monitor dimension.
-With multiple windows, one action applies to them all. To skip with the
-keyboard, Alt+Tab to the break window marked <strong>B</strong> and press Enter on <strong>Skip Break</strong>.</p>
-<p><strong>Tray commands</strong></p>
-<p>A single left-click toggles pause. Pausing discards the current interval, and
-unpausing starts a fresh one. Turn on <strong>Require a double-click to pause or
-unpause</strong> if you prefer. Keyboard activation still takes one press. Right-click
-the tray icon to open its menu.</p>
-<p>When the tray shows <strong>P</strong>, the menu contains only <strong>Unpause</strong>.
-During <strong>S / Standby</strong> or
-<strong>B / On break</strong>, the menu contains only <strong>Pause</strong>. During the work countdown,
-including its final seconds, the menu has three commands.</p>
-<ul>
-<li><strong>Skip to next break</strong> starts a break immediately. Its end schedules a fresh
-work interval.</li>
-<li><strong>Reset</strong> ends the current phase and starts a fresh work interval.</li>
-<li><strong>Pause</strong> discards the current countdown, closes any break windows and
-leaves the mod paused indefinitely until you unpause it. When you unpause,
-<strong>S</strong> appears until the next whole minute, then the entire <strong>Break every</strong>
-interval begins. At exactly :00 it starts immediately.</li>
-</ul>
-<p><strong>Sound</strong> — In Settings, <strong>Play wind chimes</strong> is on by default. The default
-audio device plays one short chime for each of these two events.</p>
-<ul>
-<li>The tray countdown reaches zero and a scheduled break begins.</li>
-<li>The gauge reaches 00:00 and the break finishes naturally.</li>
-</ul>
-<p>Choosing <strong>Skip to next break</strong> starts the break silently. It still chimes if
-the gauge reaches zero. <strong>Skip Break</strong>, <strong>X</strong>, <strong>Reset</strong>, <strong>Pause</strong> and <strong>Unpause</strong>
-are silent. Each event plays its cue once across all monitors. Turning sound
-off also stops a cue already playing.</p>
-<p>The bundled wind chime was recorded by <a href="https://freesound.org/people/GnoteSoundz/sounds/169855/">GnoteSoundz</a>
-and is available under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.
-To use your own recording, browse to a local WAV under <strong>Custom sound file (optional)</strong>.
-Choose uncompressed 8- or 16-bit PCM, mono or stereo, at 8–48 kHz, up to
-10 seconds and 2 MiB. An empty field or an unreadable or unsupported file
-uses the bundled chime. On Windhawk 1.x, you can paste a quoted path copied
-from Explorer. If you replace the WAV at the same path, switch sound off and
-back on to load it again.</p>
-<p><strong>Settings</strong> — Open the mod's Details, then Settings. Windhawk 2.0 alpha 8
-shows break durations as minute sliders and includes a file browser. Windhawk 1.x
-uses numeric fields for durations and a text field for the WAV path. If
-<strong>Break every</strong> is below twice <strong>Break for</strong>, the timer uses twice the break
-length. For example, a 25-minute break and a 40-minute interval give 50 minutes of work.
-Changes to durations apply on the next fresh interval or break. Appearance
-changes take effect immediately. Set <strong>Background opacity</strong> under <strong>Tray icon</strong>
-to 0% for a transparent background or to 100% for a solid color. After an
-update, the saved opacity slider value controls the background.
-Windows controls whether the full-screen
-pause banner appears. The timer pauses independently of banner delivery.</p>
-<p><strong>Automatic pauses</strong></p>
-<p>After five idle minutes during work or Standby, the icon shows <strong>P</strong>. The timer
-starts a fresh <strong>Break every</strong> interval when you return. Ordinary idle time
-during a break lets the gauge run to zero.</p>
-<p>Locking or disconnecting the session, suspending the PC, or entering full screen
-with auto-pause enabled also pauses the timer. If a break is in progress, its
-window closes silently. When the last pause reason clears, the icon shows <strong>S</strong>
-until the next whole minute, then starts the full work interval. At exactly
-:00 it starts immediately. For example, unlocking at 2:04:20 starts the default
-15-minute work interval at 2:05, with the next break at 2:20.</p>
-<p>A manual pause lasts until you choose <strong>Unpause</strong>. Choosing <strong>Unpause</strong> also
-overrides a current idle or full-screen pause. An unavailable Windows session
-must reconnect, unlock or wake before a new interval can begin.</p>
-<p>Full-screen auto-pause and its optional banner both default to off. With
-auto-pause off, the break window can appear over a game or presentation and
-may interrupt exclusive full screen. Enable <strong>Auto-pause for full-screen apps</strong>
-to pause the timer while a full-screen app is detected.</p>
-<p>Inspired by <a href="https://github.com/hovancik/stretchly">Stretchly</a>. Functionality inspiration only. No code was reused.</p>
-]]></content>
-        <author>
-            <name>haniobaid</name>
-            <uri>https://github.com/haniobaid</uri>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Snap Groups: Alt+Tab and taskbar 0.5.3]]></title>
-        <id>https://windhawk.net/mods/hide-snapped#dffea8bdfcd848438f5832deabb3431953a98a2f</id>
-        <link href="https://windhawk.net/mods/hide-snapped"/>
-        <updated>2026-11-22T18:02:31.000Z</updated>
-        <content type="html"><![CDATA[<h1>Snap Groups: Alt+Tab and taskbar</h1>
-<p>Keep native Snap Groups in Alt+Tab and give each group a separate taskbar button
-with a grid of its application icons. Individual member buttons can be hidden;
-windows outside groups remain accessible.</p>
-<p><img src="https://raw.githubusercontent.com/coldfeudal/public/main/images/hide-snapped-poster.webp" alt="Snap Groups demonstration"></p>
-<h2>Usage</h2>
-<p>Enable Snap windows and the option to show snapped groups in Alt+Tab under
-Windows Settings &gt; System &gt; Multitasking. Arrange at least two windows into a
-native Snap Group. The mod reads groups maintained by Windows.</p>
-<p>A group button brings all members forward. With the default click setting,
-clicking an active group minimizes it. If a member is already minimized, the
-button restores the group. Closing a group button minimizes the group by default
-and does not close the applications. Group buttons are temporary and cannot be
-pinned; ordinary pinned application launchers remain.</p>
-<p>The taskbar label uses the native localized group title. Hover previews use the
-Windows group visual. Win+Tab is unchanged. Group commands use native Windows
-activation/minimization; animation behavior follows those native commands.</p>
-<h2>Settings</h2>
-<ul>
-<li>Independently enable Alt+Tab filtering, group taskbar buttons and hiding of
-individual member buttons.</li>
-<li>Keep separate buttons for separate groups, including groups of the same apps.</li>
-<li>Display two to four equally sized icons in a two-column grid. Adjust icon size,
-spacing and incomplete-row alignment. The icon limit does not limit membership.</li>
-<li>Order icons by screen rows from top
-to bottom and centers from left to right. A tall window belongs to its first
-row (default), or use Windows' member order. Minimized windows use restored
-positions; only icon order changes.</li>
-<li>Choose restore-only or minimize-if-active behavior, and the close-button action.</li>
-<li>Adjust refresh interval and current-virtual-desktop filtering.</li>
-<li>Enable or disable native hover previews.</li>
-<li>Diagnostic mode keeps individual Alt+Tab cards and disables taskbar integration.</li>
-</ul>
-<h2>Tested configuration and limitations</h2>
-<p>Version 0.5.2 was tested on Windows 11 25H2 (26200.8246, x64), Windhawk 1.7.3:
-Alt+Tab advancement, group activity and no empty buttons after disable/enable;
-group recovery, native previews, Alt+Tab/activity and minimize/restore after
-Explorer restart; group creation on the other monitor. Separate classic/modern
-preview routes were not independently identified. The support-trace toggle and
-heavy-game scenario below were confirmed on 0.4.24, not repeated for 0.5.x.</p>
-<ul>
-<li><strong>Independent taskbar per monitor 1.7.0:</strong> group creation, moving groups
-between monitors and restoring minimized groups; no empty buttons or unload
-stalls in the tested disable/enable scenario.</li>
-<li><strong>Alt+Tab per monitor 1.2.1:</strong> switching during a heavy game and after closing
-it, including disabling both mods without restarting Explorer.</li>
-</ul>
-<p>Taskbar integration calls native DLL methods and COM interfaces; it does not
-parse machine instructions or read private task-list/preview object fields.
-Native task items come from the shell enumerator. Hidden members and pending
-button restores use owned window icons until their own task list is restored.
-Native previews replace the window thumbnail factory for owned group proxies;
-Windows creates and manages the visual itself. Required shell symbols must be
-available. Missing optional preview/selection methods leave those paths native.
-Shell interfaces are undocumented; other Windows versions and DLL revisions
-remain unverified, and updates can require changes to the mod.
-Longer sessions and other monitor/DPI/virtual desktop configurations have limited
-coverage. ARM64 installation is allowed; ARM64 runtime behavior is unverified.</p>
-<p>Report mod problems in https://github.com/ramensoftware/windhawk-mods/issues.
-Include &quot;hide-snapped&quot; in the title and mention @coldfeudal in the report.</p>
-<h2>Diagnostics and removal</h2>
-<p>Windhawk debug logging records phase codes and counts without window/document
-titles. Disable this mod to restore the native taskbar and switcher behavior.
-Enable Record support trace only when collecting diagnostics. Changing this
-setting reloads the mod. Bounded journals are stored in Windhawk's per-mod
-storage directory, in the traces subfolder. A background writer saves queued
-records. Records may be dropped under load. Journals contain numeric identities,
-counts and stack/module information, without window titles or AppID strings.</p>
-<p>The Alt+Tab scoping approach was informed by
-<a href="https://windhawk.net/mods/alt-tab-per-monitor">Alt+Tab per monitor</a>.</p>
-]]></content>
-        <author>
-            <name>coldfeudal</name>
-            <uri>https://github.com/coldfeudal</uri>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Floating Taskbar 2.1.15]]></title>
-        <id>https://windhawk.net/mods/floating-taskbar#cb956cc0a64236fa2498a8ea08c095855b986434</id>
-        <link href="https://windhawk.net/mods/floating-taskbar"/>
-        <updated>2026-11-22T07:04:08.000Z</updated>
+        <title type="html"><![CDATA[Remove Shortcut Arrow Icons 2.1.0]]></title>
+        <id>https://windhawk.net/mods/remove-shortcut-arrows#6092f39d72b8ae5b20f48cbecbd3151b0267c9cd</id>
+        <link href="https://windhawk.net/mods/remove-shortcut-arrows"/>
+        <updated>2026-12-08T16:02:14.000Z</updated>
         <content type="html"><![CDATA[<ul>
-<li>Pass a valid timer handle to <code>CreateTimerQueueTimer</code> during the initial taskbar layout calibration.</li>
-<li>Skip applying the floating taskbar until <code>TaskbarFrame</code> is loaded and has an <code>XamlRoot</code>.</li>
-<li>Harden Explorer restart initialization against invalid timer output and pre-load taskbar application.</li>
-</ul>
-]]></content>
-        <author>
-            <name>chaochenzhudian</name>
-            <uri>https://github.com/chaochenzhudian</uri>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Spotlight Launcher 1.3.0]]></title>
-        <id>https://windhawk.net/mods/spotlight-launcher#b256288a57106c8f21f050e787ee7c4d95ed88d4</id>
-        <link href="https://windhawk.net/mods/spotlight-launcher"/>
-        <updated>2026-11-22T07:04:03.000Z</updated>
-        <content type="html"><![CDATA[<ul>
-<li><strong>Write in your own language.</strong> The bar takes input from the Windows language bar and its input
-method, so Chinese, Japanese, Korean and every other IME work: type the reading, see the
-composition underlined in the search field with the candidate list under the caret, and the
-characters you pick land in the search. Nothing is searched until you accept a candidate, and the
-text goes into the field you are editing - the search, the path bar, a custom entry or the entry
-manager.</li>
-<li><strong>The Windows key as the shortcut.</strong> Pick <strong>Win</strong> under Shortcuts and pressing the Windows key
-opens the bar. The Windows Start menu is kept closed so only one panel appears; the candidate
-list, the result list and the rest of the bar work the same as with any other shortcut.</li>
-<li><strong>Shortcut help follows the setting.</strong> The F1 sheet and the settings page show the Windows key as
-the shortcut when that is what you picked.</li>
-</ul>
-]]></content>
-        <author>
-            <name>David Ravelo</name>
-            <uri>https://github.com/DavidRaveloU</uri>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Windows 11 IME Tray Icon Fix 1.0]]></title>
-        <id>https://windhawk.net/mods/win11-ime-tray-icon-fix#da10276a4b482d9f59064f0f892081f37d4baffe</id>
-        <link href="https://windhawk.net/mods/win11-ime-tray-icon-fix"/>
-        <updated>2026-11-22T07:03:59.000Z</updated>
-        <content type="html"><![CDATA[<h1>Windows 11 IME Tray Icon Fix</h1>
-<h2>Default Stock Layout And The Bug</h2>
-<p><img src="https://raw.githubusercontent.com/yumeyao/windhawk-ime-tray-fix/refs/heads/master/doc/before-fix.gif" alt="Before Fix"></p>
-<pre><code class="language-text">  Screen Left  &lt;-----------------------------------------------------  Screen Right Edge
-  [Chevron ^]  |  [SysPager (Tray Icons)]  |  [IME Indicator]  |  [Clock]  |  [Show Desktop]
-</code></pre>
-<p>The notification area (<code>TrayNotifyWnd</code>) is <strong>anchored to the right edge</strong> of the screen, while child windows are laid out left-to-right. Notice that the <strong>IME Indicator sits right in the middle</strong>, between the third-party tray icons (<code>SysPager</code>) and the clock.</p>
-<p>When <strong>&quot;Let me set a different input method for each app window&quot;</strong> is enabled in a multilingual setup (e.g., English, Chinese, Japanese):</p>
-<ol>
-<li>While typing in an app, the indicator often displays <strong>2 glyphs</strong> (e.g., <code>CH</code> + <code>中</code> or <code>JP</code> + <code>あ</code>), occupying a wider slot.</li>
-<li>When you click a tray icon (such as Steam or WiFi), <code>WM_LBUTTONDOWN</code> immediately shifts focus to <code>explorer.exe</code>.</li>
-<li>The shell defaults to English, shrinking the indicator down to <strong>1 glyph</strong> (<code>ENG</code>).</li>
-<li>Because the clock on the right is pinned to the right edge, the shrunk width forces <strong>everything to the left of the indicator (<code>SysPager</code> and <code>Chevron ^</code>) to slide rightward</strong>.</li>
-<li>When <code>WM_LBUTTONUP</code> fires, the icon you aimed at has moved, and your click lands on whichever neighboring icon slid under your cursor.</li>
-</ol>
-<h2>The Fix</h2>
-<p><img src="https://raw.githubusercontent.com/yumeyao/windhawk-ime-tray-fix/refs/heads/master/doc/after-fix.gif" alt="After Fix"></p>
-<pre><code class="language-text">[IME Indicator]  |  [Chevron ^]  |  [SysPager (Tray Icons)]  |  [Clock]  |  [Show Desktop]
-</code></pre>
-<p>The indicator takes the first slot and everything that used to sit left of it moves right by the indicator's width. Thus, every band is now to the right of the indicator, sits at a fixed distance from the right edge and never moves.</p>
-<h5>Mimicking Docked Language Bar?</h5>
-<p>Yes. But the docked language bar is broken in win10 (unstable, and won't work in remote desktop - even if you enable this option in both sides, and the latest MSPY doesn't support it unless you turn on &quot;Use the old version of MSPY&quot;) and is completely removed in win11.</p>
-<h2>Notes and known limitations</h2>
-<ul>
-<li>This mod is separated from <a href="https://windhawk.net/mods/win10-ime-tray-icon-fix">the Win 10 fix</a> because the UI technology (XAML vs Win32) is completely different. So they share no common code.</li>
-<li>No alternative modes. You can adjust width / hide icon using the official (m417z) mods &quot;Taskbar height and icon size&quot; and &quot;Taskbar tray system icon tweaks&quot;.</li>
-<li>This mod alters the grid columns (indice), which might be changed by other mods too (Styler). The co-existence itself is fine, but recording the correct state (for editing settings / turning on or off  on-the-fly) across multiple mods is techniclaly impossible. It's recommended to use one mod alone, if you need both, create a custom style theme with the icons swapped.</li>
-<li>Source code and reverse engineering credit goes to AI bot (hy4). Heavily guided to follow the framework of the official mods above, with AI-hallucinated overhead (it added a repeating timer) dropped. But not fully revised (don't want to learn XAML 🙂).</li>
-<li><code>SystemTrayFrameGrid</code> can be a <code>Grid</code> or a <code>StackPanel</code>. Verified on Windows 11 24H2 LTSC (<code>Grid</code>) and 26H2 (<code>StackPanel</code>). Other versions should work as the mechanism is identical and the Windhawk should handle the injection properly, remain untested though.</li>
-</ul>
-]]></content>
-        <author>
-            <name>yumeyao</name>
-            <uri>https://github.com/yumeyao</uri>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[SMTC Now Playing Desktop Widgets 1.0.11]]></title>
-        <id>https://windhawk.net/mods/smtc-now-playing-widgets#f9c2d2b7d92dd48c22becca49e1511d7f4134cd9</id>
-        <link href="https://windhawk.net/mods/smtc-now-playing-widgets"/>
-        <updated>2026-11-22T05:00:09.000Z</updated>
-        <content type="html"><![CDATA[<h1>SMTC Now Playing Desktop Widgets</h1>
-<p>Displays up to 5 customizable, multi-monitor Now Playing widgets on your Windows 11 desktop using the native Windows System Media Transport Controls (SMTC) API.</p>
-<p><img src="https://raw.githubusercontent.com/minster586/windhawk-assets/main/img.webp" alt="SMTC Now Playing Desktop Widgets Preview"></p>
-<p>When album art is unavailable, the widgets display an embedded default image.</p>
-<h2>Themes</h2>
-<ul>
-<li><strong>Standard</strong>: Wide horizontal Acrylic card with rounded album art, bold track/artist text, 5 outlined playback controls, and a progress bar with timestamps.</li>
-<li><strong>Album</strong>: Full-bleed dimmed album art square with centered track/artist text, corner timestamps, and a bottom-edge progress bar.</li>
-<li><strong>Cardstock</strong>: Vertical portrait Acrylic card with full-brightness album art, centered track/artist, and progress bar. Automatically shrinks uniformly when playback controls are disabled.</li>
-<li><strong>Simplified</strong>: Sleek single-row horizontal Acrylic bar with compact art, track/artist text, 5 outlined playback controls, and a clean progress bar without timestamps.</li>
-</ul>
-<h2>Usage</h2>
-<ul>
-<li><strong>Move Widgets</strong>: Left-click and drag any widget across any monitor (unless &quot;Lock Position&quot; is enabled for that instance). Coordinates save automatically.</li>
-<li><strong>Display-Only Mode</strong>: Enable &quot;Disable Playback Controls&quot; on any instance to hide all transport buttons and disable progress bar seeking.</li>
-</ul>
-]]></content>
-        <author>
-            <name>minster586</name>
-            <uri>https://github.com/minster586</uri>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Windows Hello Auto OK 0.1.3]]></title>
-        <id>https://windhawk.net/mods/windows-hello-auto-ok#d32f034946b86a639d2ade33e0af860e7bf02286</id>
-        <link href="https://windhawk.net/mods/windows-hello-auto-ok"/>
-        <updated>2026-11-22T05:00:04.000Z</updated>
-        <content type="html"><![CDATA[<h1>Windows Hello Auto OK</h1>
-<p>Confirms the ready OK button in standard Windows Hello biometric dialogs,
-regardless of the requesting application or interface language.</p>
-<p><img src="https://raw.githubusercontent.com/hermanzamula/windhawk-windows-hello-auto-ok/main/docs/preview.gif" alt="Animated preview"></p>
-<p><em>Illustrated demo using an English interface and the display name User.</em></p>
-<p>Detection uses AutomationId, control types, visibility and enabled state.
-It never matches captions, translated messages, account names or websites.
-Visible dialogs owned by the Windows CredentialUIBroker are monitored directly,
-only while the Hello dialog itself is the foreground window. Visible credential input fields prevent
-automatic confirmation.</p>
-<p>This removes Windows Hello's manual confirmation step: a program requesting
-verification can be approved as soon as Windows recognizes you, provided its
-Hello dialog is active. Background dialogs are never confirmed automatically.</p>
-<p>The mod runs inside CredentialUIBroker.exe, with no helper process or UAC launcher.
-It reacts to window events and checks readiness only while its dialog is active.
-No credential values, account names, or biometric data are read.</p>
-<p>This is an experimental release. Its readiness check describes the standard
-Windows Hello UI structure, not an independent biometric-success API. Windows
-still performs authentication. Custom application dialogs and future changes
-to the system UI may require an update.</p>
-]]></content>
-        <author>
-            <name>hermanzamula</name>
-            <uri>https://github.com/hermanzamula</uri>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Edge No Bleed 1.0.0]]></title>
-        <id>https://windhawk.net/mods/edge-no-bleed#94fec81390dbd142801006fee21a3b72bc08271f</id>
-        <link href="https://windhawk.net/mods/edge-no-bleed"/>
-        <updated>2026-11-22T04:03:31.000Z</updated>
-        <content type="html"><![CDATA[<h1>Edge No Bleed</h1>
-<p>Eliminates the persistent 1-2px margin gap where desktop wallpaper bleeds through along screen edges behind maximized windows.</p>
-<h2>The Problem</h2>
-<p>On Windows 10 and 11, users running dark-mode themes, IDEs, terminals, and browsers frequently notice a razor-thin 1-2px strip of desktop wallpaper leaking through along the edges of maximized windows (especially at the bottom or side monitor borders).</p>
-<h3>Why This Happens</h3>
-<ul>
-<li><strong>DWM Frame Padding &amp; Fractional DPI Rounding:</strong> Windows calculates maximized client coordinates by converting logical device-independent units into physical screen pixels. At fractional display scaling factors (such as 125%, 150%, or 175%), rounding calculations frequently leave a 1-2 physical pixel deficit against the work area, exposing bright desktop wallpaper pixels.</li>
-<li><strong>Invisible Margin Bounds:</strong> Normal Win32 maximized frames hang invisible resize margins off-screen, but custom-chrome and modern applications (such as Chromium, Electron, and Windows Terminal) size their own frames and can fall short of physical display boundaries.</li>
-</ul>
-<h2>How It Works</h2>
-<p><code>Edge No Bleed</code> runs as a dedicated tool mod within Windhawk without injecting invasive hooks into third-party processes. It monitors window position and state changes via out-of-context WinEvents on a dedicated message-loop worker thread:</p>
-<ol>
-<li>When a window is maximized, the mod measures its true visible frame bounds using <code>DwmGetWindowAttribute(DWMWA_EXTENDED_FRAME_BOUNDS)</code> against the monitor's work area (<code>MONITORINFO::rcWork</code>).</li>
-<li>If a 1-2px fractional rounding gap is detected, the mod expands the window frame via <code>SetWindowPos</code> by the exact measured discrepancy, sealing the edge flush against the screen.</li>
-<li>If an auto-hide taskbar is active on that edge, the mod detects it via <code>SHAppBarMessage(ABM_GETAUTOHIDEBAREX)</code> and preserves the 1px mouse-hover reveal strip.</li>
-</ol>
-<h2>Comparison With Other Mods</h2>
-<ul>
-<li><strong>Maximized Window Margins:</strong> That mod intentionally adds large margins (10px to 200px, macOS-style) by shrinking the system work area with AppBars. <code>Edge No Bleed</code> does the opposite: it eliminates unwanted 1-2px fractional DPI gaps so maximized windows sit completely flush.</li>
-<li><strong>Classic Maximized Windows Fix:</strong> That mod is exclusively designed for the legacy Classic 3D Theme on Windows 10/11 using region clipping (<code>SetWindowRgn</code>). <code>Edge No Bleed</code> targets standard modern DWM themes and dark-mode setups.</li>
+<li>Fix shortcut icons getting a bottom-left cutout in File Explorer Large icons view</li>
+<li>Fix shortcut arrows still appearing in File Explorer Large and Extra large icon views</li>
+<li>Add option to hide shortcut arrows only on the Desktop while keeping them visible in File Explorer</li>
 </ul>
 ]]></content>
         <author>

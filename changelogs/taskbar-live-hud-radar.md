@@ -1,3 +1,19 @@
+## 1.2.3 ([Nov 29, 2026](https://github.com/ramensoftware/windhawk-mods/blob/2608ba3f04cbe3fa9018db447326d98e23f43852/mods/taskbar-live-hud-radar.wh.cpp))
+
+* Added the **Keep Widget Width Stationary** (`stationaryWidth`) option to lock the widget width to maximum value widths with evenly distributed spacing between metrics.
+* Fixed Windows 11 corner rounding and border artifacts by disabling DWM rounding/border (`DWMWCP_DONOTROUND`, `DWMWA_COLOR_NONE`) and drawing the border inset cleanly via `AddRoundedRectF`.
+
+## 1.2.2 ([Nov 27, 2026](https://github.com/ramensoftware/windhawk-mods/blob/93b59d196aea6422f64386cef985b4dd1d567d7e/mods/taskbar-live-hud-radar.wh.cpp))
+
+* Added widget anchoring setting: dynamic (left of tray), fixed right edge, or fixed left edge.
+* Added border thickness customization (0 to 5 px, setting to 0 disables border).
+* Fixed GPU percentage color in automatic mode when idle (now uses normal text color instead of green).
+* Updated author profile and repository links to @its-lemon.
+
+## 1.2.1 ([Nov 24, 2026](https://github.com/ramensoftware/windhawk-mods/blob/0000eec01a03da511c3f0e849f69495f9b8920fc/mods/taskbar-live-hud-radar.wh.cpp))
+
+* Updated author profile and repository links to @its-lemon.
+
 ## 1.2 ([Nov 16, 2026](https://github.com/ramensoftware/windhawk-mods/blob/fd84d413a1340b4f4f306423e127368d8518757b/mods/taskbar-live-hud-radar.wh.cpp))
 
 * Added GPU utilization (%) via Windows PDH (`\GPU Engine(*)\Utilization Percentage`).

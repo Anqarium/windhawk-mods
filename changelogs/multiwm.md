@@ -1,3 +1,56 @@
+## 1.17.0 ([Nov 30, 2026](https://github.com/ramensoftware/windhawk-mods/blob/7eeec825a6a705f2e9a24f52a4bf6e8fc10d6dea/mods/multiwm.wh.cpp))
+
+**Compatibility note**
+- **Update MultiWM Companion to 0.4.0 together with this version.** The two mods
+  share data in a new format; an older companion gives no placement hints.
+
+**New**
+- **Resize hotkeys work on any window.** Alt+= and Alt+- also grow and shrink
+  windows MultiWM doesn't manage, and Alt+0 gives them the default floating
+  size, centered.
+
+**Changes**
+- **BSP tries every tile before giving up.** A new window that doesn't fit the
+  tile it splits now tries each other tile, nearest the focused tile first (or
+  biggest first), in both directions. If none fits, it goes to Overflow like in
+  the other layouts, following the Overflow settings, instead of floating.
+- When a window floats because no tile can hold it, the toast says whether no
+  tile was wide enough or tall enough.
+- A hotkey pressed while you drag or resize a window ends that drag if the
+  hotkey moves the window's tile, so the change isn't applied twice.
+
+**Fixes and improvements**
+- A window moved to a desktop that uses the Floating layout returns to its
+  floating frame, even when the desktop switch lands after the move (for
+  example, Virtual Desktop Helper's animated move with Follow Moved Window). It
+  used to keep the tile it had on the other desktop.
+- Fewer shell queries while windows appear and desktops switch.
+- Minor bug fixes and improvements.
+
+## 1.16.1 ([Nov 25, 2026](https://github.com/ramensoftware/windhawk-mods/blob/a0a4a5b54e1b5e87f118e46f69058c0b699343cb/mods/multiwm.wh.cpp))
+
+**Functionality note**
+- **The `bsp` layout setting now means the new BSP layout.** Configurations
+  saved before 1.13.29 used `bsp` for Dwindle; those now open in BSP. Choose
+  Dwindle again in the layout settings to keep the old behaviour.
+
+**New**
+- **BSP layout.** New windows split the focused or biggest tile. Drag a window near a tile's edge to split it there, or drop it in the center to swap.
+- **Resize hotkeys.** Alt+= grows the focused window, Alt+- shrinks it and Alt+0 resets it. You can hold a key to repeat, and set the step size.
+- **Drag preview.** While you drag a tiled window, MultiWM shows where it will land. You can change the opacity, outline, corner radius, app icon size and fade time.
+- **Clearer hotkey feedback.** If another program already uses one of MultiWM's shortcuts, a toast names that program. A hotkey that can't do anything now tells you why.
+- **Support for the MultiWM Companion mod.**
+
+**Changes**
+- "Set Master Window" (Alt+M) is now **Layout Action**. It rotates the focused split in BSP and still promotes the focused window in other layouts.
+- "Adaptive Dwindle" settings are now **Adaptive Split** settings and apply to BSP as well. Splits go back to normal when the extra space is no longer needed, unless you've resized a window.
+- If you change the management mode with the hotkey or tray menu, it stays that way until MultiWM restarts or you change the setting.
+- The Floating default size now applies whenever a window floats for the first time, not only in Automatic mode.
+
+**Fixes and improvements**
+- Windows of apps that stop responding are handled better.
+- Minor bug fixes and improvements.
+
 ## 1.13.59 ([Oct 20, 2026](https://github.com/ramensoftware/windhawk-mods/blob/b039ab01c4b034c0adea8c12b213192e8085bec9/mods/multiwm.wh.cpp))
 
 - added contributing section 

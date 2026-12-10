@@ -1,3 +1,13 @@
+## 1.2 ([Dec 3, 2026](https://github.com/ramensoftware/windhawk-mods/blob/61662b4d74706490fec5857c19b424b8fdb7b466/mods/no-click-touchpad-tap-and-hold.wh.cpp))
+
+* Fixed the pointer feeling heavy during a two-finger drag and drifting on after the fingers stopped.
+* Fixed some windows scrolling while you drag. Two-finger scrolling now pauses during a drag and comes back when it ends.
+
+## 1.1 ([Nov 25, 2026](https://github.com/ramensoftware/windhawk-mods/blob/500c9a5ef28ce9c6b9bb00d85e14d8dadaaffebe/mods/no-click-touchpad-tap-and-hold.wh.cpp))
+
+* Added a "Taps to right-click" setting. With two taps, a single tap in the corner does nothing and a quick double tap right-clicks.
+* "Two taps, one tap left-clicks" works the same, but a single corner tap left-clicks about half a second later.
+
 ## 1.0 ([Nov 18, 2026](https://github.com/ramensoftware/windhawk-mods/blob/9ccb1ec4dc9ddd22211cdf381f1b89d4edc1e56e/mods/no-click-touchpad-tap-and-hold.wh.cpp))
 
 Initial release.
