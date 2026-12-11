@@ -31,14 +31,14 @@
     },
     "adaptive-taskbar-color": {
       "details": {
-        "defaultSorting": 30,
+        "defaultSorting": 32,
         "published": 1796909768905,
-        "rating": 10,
-        "ratingBreakdown": [0, 0, 0, 0, 1],
-        "ratingUsers": 1,
+        "rating": 8,
+        "ratingBreakdown": [0, 0, 1, 0, 1],
+        "ratingUsers": 2,
         "trendingSorting": 0,
         "updated": 1796909768905,
-        "users": 3
+        "users": 4
       },
       "metadata": {
         "author": "Eurycake",
@@ -175,14 +175,14 @@
     },
     "app-groups": {
       "details": {
-        "defaultSorting": 0,
+        "defaultSorting": 18,
         "published": 1796909768905,
         "rating": 0,
         "ratingBreakdown": [0, 0, 0, 0, 0],
         "ratingUsers": 0,
         "trendingSorting": 0,
         "updated": 1796909768905,
-        "users": 0
+        "users": 2
       },
       "metadata": {
         "architecture": [
@@ -240,14 +240,14 @@
     },
     "center-all-windows": {
       "details": {
-        "defaultSorting": 18,
+        "defaultSorting": 27,
         "published": 1796909768905,
         "rating": 0,
         "ratingBreakdown": [0, 0, 0, 0, 0],
         "ratingUsers": 0,
         "trendingSorting": 0,
         "updated": 1796909768905,
-        "users": 2
+        "users": 3
       },
       "metadata": {
         "author": "akilluminati47",
@@ -365,14 +365,14 @@
     },
     "command-palette-logo": {
       "details": {
-        "defaultSorting": 36,
+        "defaultSorting": 45,
         "published": 1796909768905,
         "rating": 0,
         "ratingBreakdown": [0, 0, 0, 0, 0],
         "ratingUsers": 0,
         "trendingSorting": 0,
         "updated": 1796909768905,
-        "users": 4
+        "users": 5
       },
       "metadata": {
         "architecture": [
@@ -393,6 +393,35 @@
       "source": {
         "sha256": "5bc4d43b6059262f896ef1f7fd8241c4965fb1d559ac7cb1b359b1f2e4a67815",
         "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/d64b441522b0f92946783548b4bdd9b2dcd56a7d/mods/command-palette-logo.wh.cpp"
+      }
+    },
+    "cursor-click-swap": {
+      "details": {
+        "defaultSorting": 0,
+        "published": 1797000703001,
+        "rating": 0,
+        "ratingBreakdown": [0, 0, 0, 0, 0],
+        "ratingUsers": 0,
+        "trendingSorting": 0,
+        "updated": 1797000703001,
+        "users": 0
+      },
+      "metadata": {
+        "author": "Anqarium",
+        "compilerOptions": "-lgdi32 -luser32",
+        "description": "Swaps the cursors (inverted colors, or the other scheme of a pair) while a mouse button (left, right or middle) is held down",
+        "github": "https://github.com/Anqarium",
+        "include": [
+          "windhawk.exe"
+        ],
+        "license": "MIT",
+        "name": "Cursor Click Swap",
+        "version": "0.4.3"
+      },
+      "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/8570",
+      "source": {
+        "sha256": "75d55d92950ccdaeb477d58c994f47126d455f9b68db694e77a1615877ea442a",
+        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/2ff159ca5da32764d3a922be38f241b5d3dbce98/mods/cursor-click-swap.wh.cpp"
       }
     },
     "desktop-column-anchor": {
@@ -577,14 +606,14 @@
     },
     "dwm-center-titlebar-text": {
       "details": {
-        "defaultSorting": 63,
+        "defaultSorting": 72,
         "published": 1796909768905,
         "rating": 0,
         "ratingBreakdown": [0, 0, 0, 0, 0],
         "ratingUsers": 0,
         "trendingSorting": 0,
         "updated": 1796909768905,
-        "users": 7
+        "users": 8
       },
       "metadata": {
         "architecture": [
@@ -730,14 +759,14 @@
     },
     "enhanced-alt-f4": {
       "details": {
-        "defaultSorting": 27,
+        "defaultSorting": 50,
         "published": 1796909768905,
-        "rating": 0,
-        "ratingBreakdown": [0, 0, 0, 0, 0],
-        "ratingUsers": 0,
+        "rating": 10,
+        "ratingBreakdown": [0, 0, 0, 0, 1],
+        "ratingUsers": 1,
         "trendingSorting": 0,
         "updated": 1796909768905,
-        "users": 3
+        "users": 5
       },
       "metadata": {
         "author": "Ashix",
@@ -759,16 +788,49 @@
         "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/85269d41e711540f09df013fa19339640ce124a6/mods/enhanced-alt-f4.wh.cpp"
       }
     },
+    "ep-taskbar-soft-shadow": {
+      "details": {
+        "defaultSorting": 0,
+        "published": 1797000703001,
+        "rating": 0,
+        "ratingBreakdown": [0, 0, 0, 0, 0],
+        "ratingUsers": 0,
+        "trendingSorting": 0,
+        "updated": 1797000703001,
+        "users": 0
+      },
+      "metadata": {
+        "architecture": [
+          "x86-64"
+        ],
+        "author": "cloverprof",
+        "compilerOptions": "-lgdi32 -luser32 -lcomctl32",
+        "description": "Soft micro-shadow for readable taskbar text & white tray icons on bright wallpapers with ExplorerPatcher's Windows 10 taskbar",
+        "github": "https://github.com/cloverprof",
+        "homepage": "https://github.com/cloverprof/ep-taskbar-soft-shadow",
+        "include": [
+          "explorer.exe"
+        ],
+        "license": "MIT",
+        "name": "ExplorerPatcher Taskbar Soft Shadow",
+        "version": "1.0.0"
+      },
+      "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/8599",
+      "source": {
+        "sha256": "ed873ae920ab24687c3023bf97b1eb7389601a64dc5bc0b4a80cad88761095e3",
+        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/bb215f6fca258d13c1b503f95b979ba0a7f2a655/mods/ep-taskbar-soft-shadow.wh.cpp"
+      }
+    },
     "everything-explorer-search": {
       "details": {
-        "defaultSorting": 108,
+        "defaultSorting": 72,
         "published": 1796909768905,
         "rating": 0,
         "ratingBreakdown": [0, 0, 0, 0, 0],
         "ratingUsers": 0,
         "trendingSorting": 0,
         "updated": 1796909768905,
-        "users": 12
+        "users": 8
       },
       "metadata": {
         "architecture": [
@@ -788,39 +850,6 @@
       "source": {
         "sha256": "42dd985f4c9a99db2c708e9de743ef8b4f49a6464a5d7834d7fb78eb72ba6cd0",
         "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/4814697c153a5cbcad1e45e33e6598a2924555e2/mods/everything-explorer-search.wh.cpp"
-      }
-    },
-    "everything-in-explorer": {
-      "details": {
-        "defaultSorting": 0,
-        "published": 1796909768905,
-        "rating": 0,
-        "ratingBreakdown": [0, 0, 0, 0, 0],
-        "ratingUsers": 0,
-        "trendingSorting": 0,
-        "updated": 1796909768905,
-        "users": 0
-      },
-      "metadata": {
-        "architecture": [
-          "x86-64"
-        ],
-        "author": "gilnett",
-        "compilerOptions": "-lole32 -loleaut32 -lshlwapi -lshell32 -luuid",
-        "description": "Replaces File Explorer search with instant Everything results directly in your folder.",
-        "donateUrl": "https://buymeacoffee.com/gilnett",
-        "github": "https://github.com/gilnett",
-        "include": [
-          "explorer.exe"
-        ],
-        "license": "GPL-3.0",
-        "name": "Everything in File Explorer",
-        "version": "1.0.0"
-      },
-      "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/8295",
-      "source": {
-        "sha256": "95fbbcb009da66855a4e98b2bde6fad9c4446cd3b95f6045ce32af839709ed0a",
-        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/bee72e481141ceb34b5bd969e8d59581df37cebb/mods/everything-in-explorer.wh.cpp"
       }
     },
     "explorer-dim-chrome": {
@@ -1325,14 +1354,14 @@
     },
     "modern-copy-dialog": {
       "details": {
-        "defaultSorting": 70,
+        "defaultSorting": 80,
         "published": 1796909768905,
         "rating": 10,
         "ratingBreakdown": [0, 0, 0, 0, 1],
         "ratingUsers": 1,
         "trendingSorting": 0,
         "updated": 1796909768905,
-        "users": 7
+        "users": 8
       },
       "metadata": {
         "architecture": [
@@ -1357,14 +1386,14 @@
     },
     "modern-pill-run-dialog": {
       "details": {
-        "defaultSorting": 80,
+        "defaultSorting": 110,
         "published": 1796909768905,
         "rating": 10,
         "ratingBreakdown": [0, 0, 0, 0, 1],
         "ratingUsers": 1,
         "trendingSorting": 0,
         "updated": 1796909768905,
-        "users": 8
+        "users": 11
       },
       "metadata": {
         "author": "darkostepbro",
@@ -1386,14 +1415,14 @@
     },
     "monochrome-tray-icons": {
       "details": {
-        "defaultSorting": 0,
+        "defaultSorting": 18,
         "published": 1796909768905,
         "rating": 0,
         "ratingBreakdown": [0, 0, 0, 0, 0],
         "ratingUsers": 0,
         "trendingSorting": 0,
         "updated": 1796909768905,
-        "users": 0
+        "users": 2
       },
       "metadata": {
         "author": "DoubleCrunch",
@@ -1444,14 +1473,14 @@
     },
     "native-context-uninstaller": {
       "details": {
-        "defaultSorting": 0,
+        "defaultSorting": 27,
         "published": 1796909768905,
         "rating": 0,
         "ratingBreakdown": [0, 0, 0, 0, 0],
         "ratingUsers": 0,
         "trendingSorting": 0,
         "updated": 1796909768905,
-        "users": 0
+        "users": 3
       },
       "metadata": {
         "architecture": [
@@ -1538,14 +1567,14 @@
     },
     "og-fonts-cpl": {
       "details": {
-        "defaultSorting": 0,
-        "published": 1796909768905,
-        "rating": 0,
-        "ratingBreakdown": [0, 0, 0, 0, 0],
-        "ratingUsers": 0,
+        "defaultSorting": 10,
+        "published": 1797000703001,
+        "rating": 10,
+        "ratingBreakdown": [0, 0, 0, 0, 1],
+        "ratingUsers": 1,
         "trendingSorting": 0,
-        "updated": 1796909768905,
-        "users": 0
+        "updated": 1797000703001,
+        "users": 1
       },
       "metadata": {
         "architecture": [
@@ -1560,39 +1589,10 @@
         "name": "Old fonts applet",
         "version": "1.0.0"
       },
-      "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/8524",
+      "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/8576",
       "source": {
         "sha256": "1f48bb97c8ae7bcba6d9cbab62d40d0c026b2bbb0b189661a4864b0785b1b4cd",
-        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/95b9d792c5c37f54bb133d2f16e05c872c009ec5/mods/og-fonts-cpl.wh.cpp"
-      }
-    },
-    "overhaulded-desktop-grid": {
-      "details": {
-        "defaultSorting": 0,
-        "published": 1796909768905,
-        "rating": 0,
-        "ratingBreakdown": [0, 0, 0, 0, 0],
-        "ratingUsers": 0,
-        "trendingSorting": 0,
-        "updated": 1796909768905,
-        "users": 0
-      },
-      "metadata": {
-        "author": "IMiloDev",
-        "compilerOptions": "-lcomctl32 -ld2d1 -ld3d11 -ldxgi -ldcomp -lgdi32 -luser32 -luuid -lole32 -lshell32",
-        "description": "Shows a proximity-based drop grid while dragging desktop icons, with icon settling and tilt animations.",
-        "github": "https://github.com/IMiloDev",
-        "homepage": "https://github.com/IMiloDev/Overhaulded-Desktop-Grid",
-        "include": [
-          "explorer.exe"
-        ],
-        "name": "Overhaulded Desktop Grid",
-        "version": "1.0.0"
-      },
-      "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/8483",
-      "source": {
-        "sha256": "101f038ab2cb5b96d16faf8abedf04306a38a5680bd911c18bcf0b1f77acfc0f",
-        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/94df1947bbeaf3abf83b4fe5789043bc3e7d479a/mods/overhaulded-desktop-grid.wh.cpp"
+        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/62065c2743f6d7defecaba7012e15c4114526112/mods/og-fonts-cpl.wh.cpp"
       }
     },
     "pause-on-audio": {
@@ -1622,6 +1622,35 @@
       "source": {
         "sha256": "acc259b95ebe99bccc9e28de1a8438c1c4b51357286116d72f89b569ed49433c",
         "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/2366035f433f15fe53aee2d5c2795cf327f427fc/mods/pause-on-audio.wh.cpp"
+      }
+    },
+    "peek-desktop": {
+      "details": {
+        "defaultSorting": 0,
+        "published": 1797000703001,
+        "rating": 0,
+        "ratingBreakdown": [0, 0, 0, 0, 0],
+        "ratingUsers": 0,
+        "trendingSorting": 0,
+        "updated": 1797000703001,
+        "users": 0
+      },
+      "metadata": {
+        "author": "Daboor",
+        "compilerOptions": "-lcomctl32 -lshell32 -ldwmapi",
+        "description": "Click empty desktop wallpaper to reveal your desktop, macOS Sonoma style. Icon clicks and drags don't trigger peek. A Windhawk port of Scott Hanselman's PeekDesktop.",
+        "github": "https://github.com/Daboor-14",
+        "include": [
+          "explorer.exe"
+        ],
+        "license": "MIT",
+        "name": "Peek Desktop",
+        "version": "1.1"
+      },
+      "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/8569",
+      "source": {
+        "sha256": "d177c822a9fac23831301b8f171ab8e07f1c39bdf83e5561c8e51c74a9d7683f",
+        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/c8ad126cf23a23a1439146ae30bb609dfb2bbd34/mods/peek-desktop.wh.cpp"
       }
     },
     "pinyin-default-chinese-on-switch": {
@@ -1841,14 +1870,14 @@
     },
     "start-shutdown-timers": {
       "details": {
-        "defaultSorting": 18,
+        "defaultSorting": 9,
         "published": 1796909768905,
         "rating": 0,
         "ratingBreakdown": [0, 0, 0, 0, 0],
         "ratingUsers": 0,
         "trendingSorting": 0,
         "updated": 1796909768905,
-        "users": 2
+        "users": 1
       },
       "metadata": {
         "author": "DoubleCrunch",
@@ -2144,6 +2173,40 @@
         "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/a9d4224d78aa87614ea85fa9230408efd52bc7ba/mods/taskbar-system-monitor.wh.cpp"
       }
     },
+    "taskbar-tray-side": {
+      "details": {
+        "defaultSorting": 0,
+        "published": 1797000703001,
+        "rating": 0,
+        "ratingBreakdown": [0, 0, 0, 0, 0],
+        "ratingUsers": 0,
+        "trendingSorting": 0,
+        "updated": 1797000703001,
+        "users": 0
+      },
+      "metadata": {
+        "architecture": [
+          "x86-64"
+        ],
+        "author": "sev",
+        "compilerOptions": "-lcomctl32 -ldwmapi -lole32 -loleaut32 -lruntimeobject -lversion",
+        "description": "Move the whole Windows 11 notification area to the left, with optional mirroring, while keeping centered taskbar apps in place.",
+        "github": "https://github.com/espensev",
+        "include": [
+          "explorer.exe",
+          "ShellExperienceHost.exe",
+          "ShellHost.exe"
+        ],
+        "license": "MIT",
+        "name": "Taskbar Tray Side",
+        "version": "1.3.3"
+      },
+      "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/8257",
+      "source": {
+        "sha256": "86e3b18d82358219002b8ce3ff8123a074efde390336e39f379a87b32c4ed048",
+        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/b8bbf25ea24d121d391a5a44ed837ed28e42df57/mods/taskbar-tray-side.wh.cpp"
+      }
+    },
     "taskbar-weather-open-meteo": {
       "details": {
         "defaultSorting": 50,
@@ -2172,16 +2235,45 @@
         "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/4917547d142719160d00b64524ce095fa4ca260c/mods/taskbar-weather-open-meteo.wh.cpp"
       }
     },
-    "tgisland-dynamic-island": {
+    "taskbar-win10-tray-spacing": {
       "details": {
         "defaultSorting": 0,
+        "published": 1797000703001,
+        "rating": 0,
+        "ratingBreakdown": [0, 0, 0, 0, 0],
+        "ratingUsers": 0,
+        "trendingSorting": 0,
+        "updated": 1797000703001,
+        "users": 0
+      },
+      "metadata": {
+        "author": "Jäkubix",
+        "compilerOptions": "-lcomctl32",
+        "description": "Customize icon spacing and force a compact 2-row grid in the system tray on Windows 10 taskbar (including ExplorerPatcher)",
+        "github": "https://github.com/jakubix30",
+        "include": [
+          "explorer.exe"
+        ],
+        "license": "MIT",
+        "name": "Taskbar Tray Icon Spacing & 2 Rows (Windows 10 / ExplorerPatcher)",
+        "version": "1.23"
+      },
+      "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/8461",
+      "source": {
+        "sha256": "41d534ff96d58d030b9429ceb63e021f5df26965def0388ddace4faa4709d6b8",
+        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/90ad620b951c9daf8375c15e27011bdcd9533bc6/mods/taskbar-win10-tray-spacing.wh.cpp"
+      }
+    },
+    "tgisland-dynamic-island": {
+      "details": {
+        "defaultSorting": 9,
         "published": 1796909768905,
         "rating": 0,
         "ratingBreakdown": [0, 0, 0, 0, 0],
         "ratingUsers": 0,
         "trendingSorting": 0,
         "updated": 1796909768905,
-        "users": 0
+        "users": 1
       },
       "metadata": {
         "author": "Tejash",
@@ -2323,45 +2415,45 @@
         "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/b83c0e4906754b30f2c727a311ebfdfbc02d575f/mods/usagi-taskbar-island.wh.cpp"
       }
     },
-    "voicemeeter-auto-output-select": {
+    "virtual-desktop-wallpaper-sync": {
       "details": {
         "defaultSorting": 0,
-        "published": 1796909768905,
+        "published": 1797000703001,
         "rating": 0,
         "ratingBreakdown": [0, 0, 0, 0, 0],
         "ratingUsers": 0,
         "trendingSorting": 0,
-        "updated": 1796909768905,
+        "updated": 1797000703001,
         "users": 0
       },
       "metadata": {
-        "author": "Dev-StudioCode",
-        "compilerOptions": "-ladvapi32 -lole32 -lshell32 -luser32 -luuid",
-        "description": "Automatically reconnects disconnected Voicemeeter hardware outputs when devices return without restarting the audio engine",
-        "github": "https://github.com/Dev-StudioCode",
-        "homepage": "https://github.com/Dev-StudioCode/Voicemeeter-Auto-Output-Select",
+        "author": "Asteski",
+        "compilerOptions": "-lole32 -lruntimeobject -lshell32 -ladvapi32",
+        "description": "Synchronize wallpaper changes from any virtual desktop across all desktops.",
+        "github": "https://github.com/Asteski",
         "include": [
           "windhawk.exe"
         ],
-        "name": "Voicemeeter Auto Output Select",
+        "license": "MIT",
+        "name": "Virtual Desktop Wallpaper Sync",
         "version": "1.0.0"
       },
-      "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/8174",
+      "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/8502",
       "source": {
-        "sha256": "f512395d3233845aaac4882e78151856cc13e966a04ade8e6087e848155ccec1",
-        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/f212836e4084fb98bfce9bc144fc17518dd16159/mods/voicemeeter-auto-output-select.wh.cpp"
+        "sha256": "f702d8470ab305cbdf1b05b12d5028e1cbbd935ab272858b138bd4d2c372aa98",
+        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/f9bb634a0a69bfcbc2a8ff84c6c5d238a1f0446c/mods/virtual-desktop-wallpaper-sync.wh.cpp"
       }
     },
     "wallpaper-manager": {
       "details": {
-        "defaultSorting": 10,
+        "defaultSorting": 20,
         "published": 1796909768905,
         "rating": 10,
         "ratingBreakdown": [0, 0, 0, 0, 2],
         "ratingUsers": 2,
         "trendingSorting": 0,
         "updated": 1796909768905,
-        "users": 1
+        "users": 2
       },
       "metadata": {
         "architecture": [
@@ -2448,14 +2540,14 @@
     },
     "windows-anytime-upgrade-restorer": {
       "details": {
-        "defaultSorting": 9,
+        "defaultSorting": 0,
         "published": 1796909768905,
         "rating": 0,
         "ratingBreakdown": [0, 0, 0, 0, 0],
         "ratingUsers": 0,
         "trendingSorting": 0,
         "updated": 1796909768905,
-        "users": 1
+        "users": 0
       },
       "metadata": {
         "author": "RandomGuy5747",
@@ -2508,14 +2600,14 @@
     },
     "windowstack": {
       "details": {
-        "defaultSorting": 0,
+        "defaultSorting": 18,
         "published": 1796909768905,
         "rating": 0,
         "ratingBreakdown": [0, 0, 0, 0, 0],
         "ratingUsers": 0,
         "trendingSorting": 0,
         "updated": 1796909768905,
-        "users": 0
+        "users": 2
       },
       "metadata": {
         "author": "rockinggreninja-bot",
@@ -2536,14 +2628,14 @@
     },
     "winmac-dock-task-view-bridge": {
       "details": {
-        "defaultSorting": 0,
+        "defaultSorting": 9,
         "published": 1796909768905,
         "rating": 0,
         "ratingBreakdown": [0, 0, 0, 0, 0],
         "ratingUsers": 0,
         "trendingSorting": 0,
         "updated": 1796909768905,
-        "users": 0
+        "users": 1
       },
       "metadata": {
         "architecture": [
