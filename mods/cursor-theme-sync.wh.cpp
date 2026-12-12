@@ -1,26 +1,25 @@
 // ==WindhawkMod==
 // @id              cursor-theme-sync
 // @name            Cursor Theme Sync
-// @description     Switches the cursor scheme to a dark one, and back to your own, when the Windows app theme changes
-// @version         0.6.0
+// @description     Switches the system cursors to the dark or the original light set when the Windows app theme changes
+// @version         0.7.0
 // @author          Anqarium
 // @github          https://github.com/Anqarium
 // @license         MIT
 // @include         windhawk.exe
-// @compilerOptions -ladvapi32 -luser32 -lshell32
+// @compilerOptions -ladvapi32 -lgdi32 -luser32 -lshell32
 // ==/WindhawkMod==
 
 // ==WindhawkModReadme==
 /*
 # Cursor Theme Sync
 
-Changes the cursor scheme with the Windows app theme:
+Changes the system cursors with the Windows app theme:
 
-- Dark: the cursor scheme named in the "Dark cursor scheme" setting.
+- Dark: the cursors of the cursor scheme named in the "Dark cursor scheme" setting.
   The default is the built-in "Windows Black" scheme.
 - Light: the cursor scheme named in the "Light cursor scheme" setting. If that setting is
-  empty (the default), your own cursor scheme, the one that was selected in Windows Mouse
-  settings before the mod changed it.
+  empty (the default), the cursor scheme selected in Windows Mouse settings.
 
 ## Choosing your own cursors
 
@@ -36,42 +35,54 @@ value names under `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Control Panel\
 a trailing ` (system scheme)` is ignored. The mod reads the file paths of that scheme
 from the registry (`HKCU` first, then `HKLM`, under
 `...\Control Panel\Cursors\Schemes`), so the files do not have to be renamed. You do not
-have to select the scheme in Mouse settings; the mod selects it for you.
+have to select the scheme in Mouse settings; the mod loads the files itself.
 
-If the scheme is not found, the mod writes the reason to its log and brings back your own
-cursor scheme. A scheme entry that is empty (for example the hand cursor of "Windows
-Black") shows the Windows default cursor for that role. The pin (location select) and
-person (person select) cursors are changed too.
+The mod first reloads the scheme selected in Mouse settings and puts the named scheme on
+top of it. If the scheme is not found, or a cursor file of it is missing, that cursor shows
+the one of the scheme selected in Mouse settings and the reason is written to the mod log.
+The same holds for a scheme entry that is empty (for example the hand cursor of
+"Windows Black"). The pin (location select) and person
+(person select) cursors are changed too.
 
 ## How it works
 
 The theme is read from `HKCU\...\Themes\Personalize\AppsUseLightTheme` and watched
-for changes. The Windows color scheme is not changed.
+for changes. The Windows color scheme is not changed and nothing is written to the
+registry. The cursors are replaced in memory only (`SetSystemCursor`); in light mode, and
+when the mod is disabled, they are reloaded from the registry scheme (`SPI_SETCURSORS`).
 
-To change the cursors the mod does what the Mouse settings window does: it writes the
-scheme to `HKCU\Control Panel\Cursors` and asks Windows to reload the cursors
-(`SPI_SETCURSORS`). So the Mouse settings window shows the scheme the mod selected, and
-anything that reloads the cursors later (another mod, a program, Windows at sign-in) loads
-the same scheme and does not undo the mod.
+Anything that reloads the cursors from the registry scheme puts the scheme selected in
+Mouse settings back over the mod's cursors: Windows at sign-in, the Mouse settings window,
+other mods such as cursor-idle-fade when they show the cursor again, or any program. The
+mod applies its cursors again when that happens:
 
-Before the first change the mod saves your own values of the cursor roles, the scheme name
-and `Scheme Source` (the values it writes) from `HKCU\Control Panel\Cursors` in the mod's
-local storage, which Windhawk removes with the mod. Other values of that key, such as the
-pointer size, are never touched. The saved values are put back, and the saved copy is
-deleted, when the theme turns light with an empty "Light cursor scheme" and when the mod is
-disabled or removed. If the key holds something else than what the mod wrote, because you
-picked another scheme in Mouse settings or a Windows theme with its own cursors was applied,
-the mod keeps that choice and does not put the saved values back over it.
+- when the selected scheme in `HKCU\Control Panel\Cursors` changes (Mouse settings, a
+  Windows theme with its own cursors); the mod only reads that key;
+- when a program announces the reload (`WM_SETTINGCHANGE` with `SPI_SETCURSORS`);
+- shortly after the mouse is used (raw mouse input, at most one check every 0.1 s), and
+  once more 0.3 s later if another mod had changed the cursor at that moment;
+- for about four minutes after every pass (sign-in).
+
+A check compares the pixels of one system cursor with the mod's cursor and with the
+cursor of the registry scheme. The mod applies its cursors again only if the system shows
+the registry scheme's cursor; a cursor that another mod changed (for example faded or
+swapped) is left alone. When the mod's cursors are the registry scheme's anyway (light mode
+with an empty "Light cursor scheme"), the mouse is not watched. Animated (`.ani`) cursors
+are not compared.
 
 ## Notes
 
-- With an empty "Light cursor scheme", the scheme that was selected in Mouse settings
-  before the mod changed it is the one the mod brings back in light mode. A scheme you pick
-  in Mouse settings while the mod has the dark scheme selected is kept.
-- If the mod or Windows stops while the theme is dark, the dark scheme stays selected until
-  the mod runs again and the theme is light, or until you pick a scheme in Mouse settings.
-- Other mods that replace the system cursors (for example mouse-cursor-themes or
-  language-cursor) override each other with this mod when they run at the same time.
+- With an empty "Light cursor scheme", keep a light scheme (for example "Windows Default")
+  selected in Mouse settings. That scheme is what the mod shows in light mode. If a dark
+  scheme is selected there, light mode shows it too.
+- After another program reloads the cursors silently, the registry scheme's cursor can show
+  until the mouse moves, and for about 0.1 s after that.
+- Windows doesn't deliver raw mouse input to the mod while a program running as
+  administrator has focus, so a reload in that time is noticed when such a program loses
+  focus and the mouse moves again.
+- Other mods that replace the system cursors (for example mouse-cursor-themes,
+  language-cursor or cursor-auto-hide) override each other with this mod when they run
+  at the same time.
 */
 // ==/WindhawkModReadme==
 
@@ -82,7 +93,7 @@ the mod keeps that choice and does not put the saved values back over it.
   $description: Name of an installed cursor scheme (for example "Windows 11 Fluent Cursors v3 Dark"). Built-in schemes go by their registry names, without "(system scheme)" (for example "Windows Black (large)" or "Windows Aero")
 - lightScheme: ""
   $name: Light cursor scheme
-  $description: Name of an installed cursor scheme for light mode. Built-in schemes go by their registry names, without "(system scheme)" (for example "Windows Aero" for the Windows default). Empty (default) brings back your own scheme, the one that was selected in Mouse settings before the mod changed it
+  $description: Name of an installed cursor scheme for light mode. Built-in schemes go by their registry names, without "(system scheme)" (for example "Windows Aero" for the Windows default). Empty (default) reloads the scheme selected in Mouse settings
 - delayMs: 400
   $name: Delay after a theme change (ms)
   $description: Waits before applying, so the change made by the theme itself does not override the cursors
@@ -91,64 +102,108 @@ the mod keeps that choice and does not put the saved values back over it.
 
 #include <windhawk_utils.h>
 #include <windows.h>
-#include <sddl.h>
 #include <shellapi.h>
 
 #include <algorithm>
-#include <cstdint>
-#include <cstring>
+#include <cstdlib>
+#include <initializer_list>
 #include <mutex>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace {
 
-// The value names of the cursor roles under HKCU\Control Panel\Cursors, in the order of
-// the paths in a cursor scheme value under ...\\Control Panel\\Cursors\\Schemes.
-constexpr PCWSTR kRoleNames[] = {
-    L"Arrow",   L"Help",     L"AppStarting", L"Wait",     L"Crosshair", L"IBeam",
-    L"NWPen",   L"No",       L"SizeNS",      L"SizeWE",   L"SizeNWSE",  L"SizeNESW",
-    L"SizeAll", L"UpArrow",  L"Hand",        L"Pin",      L"Person",
+// System cursor ids are the OCR_* values from winuser.h, written as numbers because
+// windows.h is already included by windhawk_api.h before this file, so OEMRESOURCE
+// cannot be defined here. The order is the order of the paths in a cursor scheme value
+// under ...\\Control Panel\\Cursors\\Schemes: Arrow, Help, AppStarting, Wait, Crosshair,
+// IBeam, NWPen, No, SizeNS, SizeWE, SizeNWSE, SizeNESW, SizeAll, UpArrow, Hand, Pin,
+// Person.
+constexpr DWORD kRoleIds[] = {
+    32512,  // OCR_NORMAL
+    32651,  // OCR_HELP (not in this SDK; IDC_HELP value)
+    32650,  // OCR_APPSTARTING
+    32514,  // OCR_WAIT
+    32515,  // OCR_CROSS
+    32513,  // OCR_IBEAM
+    32631,  // NWPen (not in this SDK; cursor-auto-hide passes the same id)
+    32648,  // OCR_NO
+    32645,  // OCR_SIZENS
+    32644,  // OCR_SIZEWE
+    32642,  // OCR_SIZENWSE
+    32643,  // OCR_SIZENESW
+    32646,  // OCR_SIZEALL
+    32516,  // OCR_UP
+    32649,  // OCR_HAND
+    32671,  // IDC_PIN (Location Select)
+    32672,  // IDC_PERSON (Person Select)
 };
 
 constexpr wchar_t kPersonalizeKey[] = L"Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize";
 constexpr wchar_t kCursorsKey[] = L"Control Panel\\Cursors";
 constexpr wchar_t kUserSchemesKey[] = L"Control Panel\\Cursors\\Schemes";
 constexpr wchar_t kMachineSchemesKey[] = L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Control Panel\\Cursors\\Schemes";
-
-// "Scheme Source" value: 1 for a scheme installed for the user, 2 for a system scheme.
-constexpr DWORD kSourceUser = 1;
-constexpr DWORD kSourceSystem = 2;
+constexpr wchar_t kWindowClass[] = L"CursorThemeSync_" WH_MOD_ID;
 
 struct Settings {
     std::wstring darkScheme = L"Windows Black";
-    std::wstring lightScheme;  // Empty: the user's own scheme.
+    std::wstring lightScheme;  // Empty: the scheme selected in Mouse settings.
     DWORD delayMs = 400;
 };
 
-struct Scheme {
-    std::wstring name;
-    std::vector<std::wstring> paths;  // Not expanded: they are written as REG_EXPAND_SZ.
-    DWORD source = kSourceUser;
+// The pixels of a cursor (color and mask bitmaps as 32-bit rows), used to compare what
+// the mod put on a system cursor with what the system shows later.
+using CursorImage = std::vector<BYTE>;
+
+struct ExpectedCursor {
+    DWORD systemId;
+    CursorImage image;          // The mod's cursor.
+    CursorImage registryImage;  // The registry scheme's cursor, which a reload brings back.
 };
 
-struct SavedValue {
-    std::wstring name;
-    DWORD type = REG_NONE;
-    std::vector<BYTE> data;
+// What a check finds on the system cursor.
+enum class CursorState {
+    Applied,   // The mod's cursor, or nothing that can be checked.
+    Reloaded,  // The registry scheme's cursor: something reloaded the cursors.
+    Other,     // Neither, for example a cursor faded or swapped by another mod.
 };
 
-// Guards g_settings and every change of the cursor registry values.
+// After a pass the mod checks that its cursors are still there, because something else
+// can reload the registry scheme over them: while signing in, Windows loads the registry
+// scheme at about the same moment the mod makes its first pass, since no theme change
+// follows when the theme did not change. The wait before each check doubles.
+constexpr DWORD kVerifyDelaysMs[] = {1000, 2000, 4000, 8000, 16000, 32000, 64000, 128000};
+// Mouse input starts a check after this delay; more input in the meantime is covered by it.
+constexpr DWORD kInputCheckDelayMs = 100;
+// A check that finds another mod's cursor is done once more after this delay. cursor-idle-fade
+// shows the cursor again on the same mouse input, so the first check can come before its
+// reload.
+constexpr DWORD kFollowUpDelayMs = 300;
+
+// After a change of the selected cursor scheme the pass waits this long, so the writer can
+// finish its values and its own reload first.
+constexpr DWORD kSchemeChangeDelayMs = 200;
+
+// Guards g_settings, g_expected, g_applyIncomplete and every cursor change.
 std::mutex g_mutex;
 Settings g_settings;
+// What the last pass put on the system cursors, and whether a cursor could not be set.
+std::vector<ExpectedCursor> g_expected;
+bool g_applyIncomplete = false;
+
 HANDLE g_stopEvent = nullptr;
+HANDLE g_settingsEvent = nullptr;
 HANDLE g_watchThread = nullptr;
+
+// Set by the window procedure, read by the watcher thread (the same thread).
+bool g_mouseUsed = false;
+bool g_reloadAnnounced = false;
 
 // Caller must hold g_mutex.
 void ReadSettings() {
     g_settings.darkScheme = WindhawkUtils::StringSetting::make(L"darkScheme").get();
     g_settings.lightScheme = WindhawkUtils::StringSetting::make(L"lightScheme").get();
-
     g_settings.delayMs = static_cast<DWORD>(std::max(0, Wh_GetIntSetting(L"delayMs")));
 }
 
@@ -163,16 +218,11 @@ bool IsLightTheme() {
     return value != 0;
 }
 
-// Asks Windows to reload the cursors from HKCU\Control Panel\Cursors.
-void ReloadCursors() {
-    SystemParametersInfoW(SPI_SETCURSORS, 0, nullptr, 0);
-}
-
 // Reads the paths of a cursor scheme: the comma separated value named after the scheme,
-// in HKCU first (user installed schemes), then in HKLM (built-in schemes). A trailing
-// " (system scheme)", which Mouse settings adds to built-in schemes, is ignored. Returns
-// false if the scheme is not found.
-bool ReadScheme(std::wstring name, Scheme& scheme) {
+// in HKCU first (user installed schemes), then in HKLM (built-in schemes). Environment
+// variables in each path are expanded. A trailing " (system scheme)", which Mouse
+// settings adds to built-in schemes, is ignored. Returns false if the scheme is not found.
+bool ReadSchemePaths(std::wstring name, std::vector<std::wstring>& paths) {
     constexpr wchar_t kSystemSuffix[] = L" (system scheme)";
     const size_t suffixLength = ARRAYSIZE(kSystemSuffix) - 1;
     if (name.size() > suffixLength && name.compare(name.size() - suffixLength, suffixLength, kSystemSuffix) == 0) {
@@ -182,36 +232,35 @@ bool ReadScheme(std::wstring name, Scheme& scheme) {
     struct Source {
         HKEY root;
         PCWSTR subKey;
-        DWORD source;
     };
-    const Source sources[] = {{HKEY_CURRENT_USER, kUserSchemesKey, kSourceUser},
-                              {HKEY_LOCAL_MACHINE, kMachineSchemesKey, kSourceSystem}};
-
-    constexpr DWORD kFlags = RRF_RT_REG_SZ | RRF_RT_REG_EXPAND_SZ | RRF_NOEXPAND;
+    const Source sources[] = {{HKEY_CURRENT_USER, kUserSchemesKey}, {HKEY_LOCAL_MACHINE, kMachineSchemesKey}};
     for (const Source& source : sources) {
         DWORD bytes = 0;
-        if (RegGetValueW(source.root, source.subKey, name.c_str(), kFlags, nullptr, nullptr, &bytes) !=
-            ERROR_SUCCESS) {
+        if (RegGetValueW(source.root, source.subKey, name.c_str(),
+                         RRF_RT_REG_SZ | RRF_RT_REG_EXPAND_SZ, nullptr, nullptr, &bytes) != ERROR_SUCCESS) {
             continue;
         }
-
         std::wstring data(bytes / sizeof(wchar_t) + 1, L'\0');
-        if (RegGetValueW(source.root, source.subKey, name.c_str(), kFlags, nullptr, data.data(), &bytes) !=
-            ERROR_SUCCESS) {
+        if (RegGetValueW(source.root, source.subKey, name.c_str(),
+                         RRF_RT_REG_SZ | RRF_RT_REG_EXPAND_SZ, nullptr, data.data(), &bytes) != ERROR_SUCCESS) {
             continue;
         }
         data.resize(wcslen(data.c_str()));
 
-        scheme.name = name;
-        scheme.source = source.source;
-        scheme.paths.clear();
+        paths.clear();
         size_t start = 0;
         while (start <= data.size()) {
             size_t comma = data.find(L',', start);
             if (comma == std::wstring::npos) {
                 comma = data.size();
             }
-            scheme.paths.push_back(data.substr(start, comma - start));
+            std::wstring path = data.substr(start, comma - start);
+            wchar_t expanded[MAX_PATH * 2];
+            DWORD length = ExpandEnvironmentStringsW(path.c_str(), expanded, ARRAYSIZE(expanded));
+            if (length > 0 && length <= ARRAYSIZE(expanded)) {
+                path = expanded;
+            }
+            paths.push_back(path);
             start = comma + 1;
         }
         return true;
@@ -219,332 +268,220 @@ bool ReadScheme(std::wstring name, Scheme& scheme) {
     return false;
 }
 
-// Reads every value of a key with its type. Returns false if that fails.
-bool ReadValues(HKEY key, std::vector<SavedValue>& values) {
-    DWORD count = 0;
-    DWORD maxNameLength = 0;
-    DWORD maxDataSize = 0;
-    if (RegQueryInfoKeyW(key, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &count,
-                         &maxNameLength, &maxDataSize, nullptr, nullptr) != ERROR_SUCCESS) {
-        return false;
-    }
-
-    values.clear();
-    std::wstring name(maxNameLength + 1, L'\0');
-    std::vector<BYTE> data(maxDataSize + 1);
-    for (DWORD i = 0; i < count; i++) {
-        DWORD nameLength = static_cast<DWORD>(name.size());
-        DWORD size = static_cast<DWORD>(data.size());
-        SavedValue value;
-        if (RegEnumValueW(key, i, name.data(), &nameLength, nullptr, &value.type, data.data(), &size) !=
-            ERROR_SUCCESS) {
-            return false;
-        }
-        value.name.assign(name.c_str(), nameLength);
-        value.data.assign(data.begin(), data.begin() + size);
-        values.push_back(std::move(value));
-    }
-    return true;
-}
-
-bool SetValue(HKEY key, const std::wstring& name, DWORD type, const BYTE* data, DWORD size) {
-    const LONG error = RegSetValueExW(key, name.c_str(), 0, type, data, size);
-    if (error != ERROR_SUCCESS) {
-        Wh_Log(L"Cannot write the value \"%s\" (error %ld)", name.c_str(), error);
-        return false;
-    }
-    return true;
-}
-
-// The values the mod writes: the cursor roles (the first kRoleCount names), the default
-// value (the scheme name) and "Scheme Source". Only these are saved and restored. The
-// other values of the key (pointer size, touch feedback, ...) belong to the user and are
-// never touched.
-constexpr size_t kRoleCount = ARRAYSIZE(kRoleNames);
-constexpr PCWSTR kManagedNames[] = {
-    L"Arrow",   L"Help",     L"AppStarting", L"Wait",     L"Crosshair", L"IBeam",
-    L"NWPen",   L"No",       L"SizeNS",      L"SizeWE",   L"SizeNWSE",  L"SizeNESW",
-    L"SizeAll", L"UpArrow",  L"Hand",        L"Pin",      L"Person",
-    L"",  // The default value.
-    L"Scheme Source",
-};
-static_assert(ARRAYSIZE(kManagedNames) == kRoleCount + 2, "the roles come first");
-
-// The user's own values are saved in the mod's local storage, which Windhawk removes with
-// the mod. The storage is shared by every user of the machine and each signed-in user
-// runs a tool process of their own, so the names start with the user's SID.
-std::wstring g_userSid;
-
-bool InitUserSid() {
-    HANDLE token = nullptr;
-    if (!OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &token)) {
-        return false;
-    }
-    DWORD size = 0;
-    GetTokenInformation(token, TokenUser, nullptr, 0, &size);
-    std::vector<BYTE> buffer(size);
-    const bool read = size > 0 && GetTokenInformation(token, TokenUser, buffer.data(), size, &size);
-    CloseHandle(token);
-    if (!read) {
-        return false;
-    }
-
-    PWSTR text = nullptr;
-    if (!ConvertSidToStringSidW(reinterpret_cast<TOKEN_USER*>(buffer.data())->User.Sid, &text)) {
-        return false;
-    }
-    g_userSid = text;
-    LocalFree(text);
-    return true;
-}
-
-std::wstring StorageName(PCWSTR name) {
-    return g_userSid + L"." + (*name ? name : L"(default)");
-}
-
-// Saved values are the registry type followed by the data. Type REG_NONE: the user had no
-// such value.
-// Portable Windhawk keeps binary values as hex in an INI file and reads back at most 16383 bytes.
-constexpr size_t kMaxSavedBytes = 16 * 1024 - 1;
-constexpr wchar_t kCompleteName[] = L"$complete";
-constexpr wchar_t kWrittenName[] = L"$written";
-
-const SavedValue* FindValue(const std::vector<SavedValue>& values, PCWSTR name) {
-    for (const SavedValue& value : values) {
-        if (_wcsicmp(value.name.c_str(), name) == 0) {
-            return &value;
-        }
-    }
-    return nullptr;
-}
-
-// The values the mod manages, from HKCU\Control Panel\Cursors.
-bool ReadManagedValues(std::vector<SavedValue>& managed) {
-    HKEY key = nullptr;
-    if (RegOpenKeyExW(HKEY_CURRENT_USER, kCursorsKey, 0, KEY_QUERY_VALUE, &key) != ERROR_SUCCESS) {
-        return false;
-    }
-    std::vector<SavedValue> all;
-    const bool read = ReadValues(key, all);
-    RegCloseKey(key);
-    if (!read) {
-        return false;
-    }
-
-    managed.clear();
-    for (PCWSTR name : kManagedNames) {
-        if (const SavedValue* value = FindValue(all, name)) {
-            managed.push_back(*value);
-        }
-    }
-    return true;
-}
-
-// A short fingerprint of the managed values. The mod stores the one of the values it wrote
-// (kWrittenName); when the key holds something else later, the user or a Windows theme
-// changed it, and the saved copy is no longer the user's current choice.
-std::wstring Signature(const std::vector<SavedValue>& managed) {
-    uint64_t hash = 14695981039346656037ull;
-    auto mix = [&hash](const void* data, size_t size) {
-        const BYTE* bytes = static_cast<const BYTE*>(data);
-        for (size_t i = 0; i < size; i++) {
-            hash ^= bytes[i];
-            hash *= 1099511628211ull;
-        }
-    };
-    for (PCWSTR name : kManagedNames) {
-        const SavedValue* value = FindValue(managed, name);
-        const uint32_t type = value ? value->type : REG_NONE;
-        const uint32_t size = value ? static_cast<uint32_t>(value->data.size()) : 0;
-        mix(&type, sizeof(type));
-        mix(&size, sizeof(size));
-        if (size) {
-            mix(value->data.data(), size);
-        }
-    }
-
-    wchar_t text[17];
-    swprintf_s(text, L"%016llx", static_cast<unsigned long long>(hash));
-    return text;
-}
-
-std::wstring WrittenSignature() {
-    wchar_t text[32] = L"";
-    Wh_GetStringValue(StorageName(kWrittenName).c_str(), text, ARRAYSIZE(text));
-    return text;
-}
-
-bool BackupComplete() {
-    return Wh_GetIntValue(StorageName(kCompleteName).c_str(), 0) == 1;
-}
-
-void ClearBackup() {
-    for (PCWSTR name : kManagedNames) {
-        Wh_DeleteValue(StorageName(name).c_str());
-    }
-    Wh_DeleteValue(StorageName(kCompleteName).c_str());
-    Wh_DeleteValue(StorageName(kWrittenName).c_str());
-}
-
-// Saves the managed values. kCompleteName is set last: a copy without it was cut short
-// before any change of the key, so it is made again. Returns false if saving failed.
-bool SaveBackup(const std::vector<SavedValue>& managed) {
-    ClearBackup();
-    for (PCWSTR name : kManagedNames) {
-        const SavedValue* value = FindValue(managed, name);
-        std::vector<BYTE> blob(sizeof(DWORD) + (value ? value->data.size() : 0));
-        const DWORD type = value ? value->type : REG_NONE;
-        memcpy(blob.data(), &type, sizeof(type));
-        if (value && !value->data.empty()) {
-            memcpy(blob.data() + sizeof(type), value->data.data(), value->data.size());
-        }
-        if (blob.size() > kMaxSavedBytes ||
-            !Wh_SetBinaryValue(StorageName(name).c_str(), blob.data(), blob.size())) {
-            Wh_Log(L"Cannot save the value \"%s\"", name);
-            ClearBackup();
-            return false;
-        }
-    }
-    return Wh_SetIntValue(StorageName(kCompleteName).c_str(), 1) != FALSE;
-}
-
-// Makes sure the user's own values are saved before the mod changes the key. A complete
-// copy is kept while the key still holds what the mod wrote: after a restart in dark mode
-// the current values are the mod's own and must not replace it. If the key holds something
-// else, the user or a Windows theme changed it since, and the current values are saved
-// as the new copy.
-bool EnsureBackup(const std::vector<SavedValue>& current) {
-    if (BackupComplete()) {
-        if (Signature(current) == WrittenSignature()) {
-            return true;
-        }
-        Wh_Log(L"The cursor values were changed since the mod wrote them; saving them as the user's own");
-    }
-    return SaveBackup(current);
-}
-
-// Writes the saved values back to the key. Returns false if one could not be restored.
-bool WriteBackupToRegistry() {
-    HKEY cursors = nullptr;
-    if (RegOpenKeyExW(HKEY_CURRENT_USER, kCursorsKey, 0, KEY_SET_VALUE, &cursors) != ERROR_SUCCESS) {
+// Reads the pixels of a cursor. Returns false if they cannot be read.
+bool ReadCursorImage(HCURSOR cursor, CursorImage& image) {
+    ICONINFO info{};
+    if (!GetIconInfo(cursor, &info)) {
         return false;
     }
 
     bool ok = true;
-    std::vector<BYTE> blob(kMaxSavedBytes);
-    for (PCWSTR name : kManagedNames) {
-        const size_t size = Wh_GetBinaryValue(StorageName(name).c_str(), blob.data(), blob.size());
-        if (size < sizeof(DWORD)) {
+    image.clear();
+    HDC dc = GetDC(nullptr);
+    for (HBITMAP bitmap : {info.hbmColor, info.hbmMask}) {
+        if (!bitmap) {
+            continue;
+        }
+        BITMAP header{};
+        GetObjectW(bitmap, sizeof(header), &header);
+        BITMAPINFO bitmapInfo{};
+        bitmapInfo.bmiHeader.biSize = sizeof(bitmapInfo.bmiHeader);
+        bitmapInfo.bmiHeader.biWidth = header.bmWidth;
+        bitmapInfo.bmiHeader.biHeight = -header.bmHeight;  // Top-down rows.
+        bitmapInfo.bmiHeader.biPlanes = 1;
+        bitmapInfo.bmiHeader.biBitCount = 32;
+        bitmapInfo.bmiHeader.biCompression = BI_RGB;
+        const size_t offset = image.size();
+        image.resize(offset + static_cast<size_t>(header.bmWidth) * header.bmHeight * 4);
+        if (!GetDIBits(dc, bitmap, 0, header.bmHeight, image.data() + offset, &bitmapInfo,
+                       DIB_RGB_COLORS)) {
             ok = false;
+        }
+    }
+    ReleaseDC(nullptr, dc);
+
+    if (info.hbmColor) {
+        DeleteObject(info.hbmColor);
+    }
+    if (info.hbmMask) {
+        DeleteObject(info.hbmMask);
+    }
+    return ok && !image.empty();
+}
+
+// Reads the pixels the system cursor with this id shows now. The system cursor is shared
+// by all processes, so this can be read from the tool process.
+bool ReadSystemCursorImage(DWORD systemId, CursorImage& image) {
+    HCURSOR current = LoadCursorW(nullptr, MAKEINTRESOURCEW(systemId));
+    return current && ReadCursorImage(current, image);
+}
+
+// Same size, and at most 1% of the bytes differ by more than a few levels.
+bool SameImage(const CursorImage& a, const CursorImage& b) {
+    if (a.empty() || a.size() != b.size()) {
+        return false;
+    }
+    size_t different = 0;
+    for (size_t i = 0; i < a.size(); i++) {
+        if (std::abs(static_cast<int>(a[i]) - static_cast<int>(b[i])) > 8) {
+            different++;
+        }
+    }
+    return different * 100 <= a.size();
+}
+
+bool IsAnimated(const std::wstring& path) {
+    return path.size() >= 4 && _wcsicmp(path.c_str() + path.size() - 4, L".ani") == 0;
+}
+
+// Loads each cursor of the scheme and puts it on the system cursor. The scheme selected
+// in Mouse settings is reloaded first, so a cursor whose path is empty or whose file
+// cannot be loaded, and a scheme that is not found, show that scheme and not the cursors
+// of the previous pass. The cursors that were set are added to g_expected, together with
+// the registry scheme's cursor they replace. Returns false if a cursor failed in a way
+// that a later retry can fix. A missing file or scheme is a settings problem and does not
+// count. Caller must hold g_mutex.
+bool ApplyScheme(const std::wstring& schemeName) {
+    SystemParametersInfoW(SPI_SETCURSORS, 0, nullptr, 0);
+
+    std::vector<std::wstring> paths;
+    if (!ReadSchemePaths(schemeName, paths)) {
+        Wh_Log(L"Cursor scheme \"%s\" not found", schemeName.c_str());
+        return true;
+    }
+
+    bool allSet = true;
+    const int size = GetSystemMetrics(SM_CXCURSOR);
+    for (size_t i = 0; i < ARRAYSIZE(kRoleIds) && i < paths.size(); i++) {
+        const std::wstring& path = paths[i];
+        if (path.empty()) {
+            continue;
+        }
+        HCURSOR cursor = static_cast<HCURSOR>(
+            LoadImageW(nullptr, path.c_str(), IMAGE_CURSOR, size, size, LR_LOADFROMFILE));
+        if (!cursor) {
+            const DWORD error = GetLastError();
+            Wh_Log(L"Cannot load %s (error %lu)", path.c_str(), error);
+            if (error != ERROR_FILE_NOT_FOUND && error != ERROR_PATH_NOT_FOUND) {
+                allSet = false;
+            }
             continue;
         }
 
-        DWORD type = REG_NONE;
-        memcpy(&type, blob.data(), sizeof(type));
-        if (type == REG_NONE) {
-            RegDeleteValueW(cursors, name);  // The user had no such value.
-        } else {
-            ok = SetValue(cursors, name, type, blob.data() + sizeof(type),
-                          static_cast<DWORD>(size - sizeof(type))) && ok;
+        // An animated cursor shows another frame at every read, so it cannot be compared.
+        // The pixels are read before SetSystemCursor, which destroys the handle. The system
+        // cursor still shows the registry scheme here, after the reload above.
+        CursorImage image;
+        CursorImage registryImage;
+        const bool comparable = !IsAnimated(path) && ReadCursorImage(cursor, image);
+        if (comparable) {
+            ReadSystemCursorImage(kRoleIds[i], registryImage);
+        }
+
+        // On success SetSystemCursor takes ownership of the handle. On failure we
+        // still own it and must destroy it.
+        if (!SetSystemCursor(cursor, kRoleIds[i])) {
+            Wh_Log(L"SetSystemCursor failed for %s (error %lu)", path.c_str(), GetLastError());
+            DestroyCursor(cursor);
+            allSet = false;
+            continue;
+        }
+        if (comparable) {
+            g_expected.push_back({kRoleIds[i], std::move(image), std::move(registryImage)});
         }
     }
-    RegCloseKey(cursors);
-    return ok;
-}
-
-// Puts the user's own values back, deletes the saved copy and reloads the cursors. If the
-// key no longer holds what the mod wrote, the user or a Windows theme changed it since;
-// those values are kept and the saved copy is dropped (unless force is set, which is for
-// undoing a write that failed halfway). Without a saved copy the cursors are only
-// reloaded: they are the user's own.
-void RestoreOriginal(bool force = false) {
-    if (BackupComplete()) {
-        std::vector<SavedValue> current;
-        if (!ReadManagedValues(current)) {
-            Wh_Log(L"Cannot read the cursor values; the saved copy is kept");
-        } else if (!force && Signature(current) != WrittenSignature()) {
-            Wh_Log(L"The cursor values were changed since the mod wrote them; keeping them");
-            ClearBackup();
-        } else if (WriteBackupToRegistry()) {
-            ClearBackup();
-        } else {
-            Wh_Log(L"Cannot restore the saved cursor values; the saved copy is kept");
-            // The key now holds a mix. Treat it as the mod's own, so the next pass retries the
-            // restore instead of taking the mix for a newer choice of the user.
-            std::vector<SavedValue> mixed;
-            if (ReadManagedValues(mixed)) {
-                Wh_SetStringValue(StorageName(kWrittenName).c_str(), Signature(mixed).c_str());
-            }
-        }
-    }
-    ReloadCursors();
-}
-
-// Selects the scheme the way Mouse settings does: its paths go to the role values, its
-// name and source to the default value and "Scheme Source". A scheme that is not found, or
-// values that cannot be saved or written, leave the user's own cursors. Caller must hold
-// g_mutex.
-void ApplyScheme(const std::wstring& schemeName) {
-    Scheme scheme;
-    if (!ReadScheme(schemeName, scheme)) {
-        Wh_Log(L"Cursor scheme \"%s\" not found", schemeName.c_str());
-        RestoreOriginal();
-        return;
-    }
-
-    std::vector<SavedValue> current;
-    if (!ReadManagedValues(current) || !EnsureBackup(current)) {
-        Wh_Log(L"Cursors not changed: the current values could not be saved");
-        return;
-    }
-
-    HKEY cursors = nullptr;
-    if (RegOpenKeyExW(HKEY_CURRENT_USER, kCursorsKey, 0, KEY_SET_VALUE, &cursors) != ERROR_SUCCESS) {
-        Wh_Log(L"Cannot open the cursor key for writing");
-        return;
-    }
-
-    bool ok = true;
-    for (size_t i = 0; i < kRoleCount; i++) {
-        // A role the scheme does not list is empty, which shows the Windows default cursor.
-        const std::wstring path = i < scheme.paths.size() ? scheme.paths[i] : std::wstring();
-        ok = SetValue(cursors, kRoleNames[i], REG_EXPAND_SZ, reinterpret_cast<const BYTE*>(path.c_str()),
-                      static_cast<DWORD>((path.size() + 1) * sizeof(wchar_t))) && ok;
-    }
-    ok = SetValue(cursors, L"", REG_SZ, reinterpret_cast<const BYTE*>(scheme.name.c_str()),
-                  static_cast<DWORD>((scheme.name.size() + 1) * sizeof(wchar_t))) && ok;
-    ok = SetValue(cursors, L"Scheme Source", REG_DWORD, reinterpret_cast<const BYTE*>(&scheme.source),
-                  sizeof(scheme.source)) && ok;
-    RegCloseKey(cursors);
-
-    // Remember what the key holds now, to tell later whether something else changed it.
-    std::vector<SavedValue> written;
-    ok = ok && ReadManagedValues(written) &&
-         Wh_SetStringValue(StorageName(kWrittenName).c_str(), Signature(written).c_str());
-    if (!ok) {
-        // Do not leave a mix of both schemes.
-        Wh_Log(L"Cannot write the scheme; bringing back the user's own cursors");
-        RestoreOriginal(true);
-        return;
-    }
-
-    ReloadCursors();
+    return allSet;
 }
 
 // Caller must hold g_mutex.
 void ApplyCurrentThemeLocked() {
-    if (!IsLightTheme()) {
-        ApplyScheme(g_settings.darkScheme);
-    } else if (g_settings.lightScheme.empty()) {
-        RestoreOriginal();
+    g_expected.clear();
+    g_applyIncomplete = false;
+
+    if (IsLightTheme()) {
+        if (g_settings.lightScheme.empty()) {
+            // The scheme the user selected in Mouse settings.
+            SystemParametersInfoW(SPI_SETCURSORS, 0, nullptr, 0);
+        } else {
+            g_applyIncomplete = !ApplyScheme(g_settings.lightScheme);
+        }
     } else {
-        ApplyScheme(g_settings.lightScheme);
+        g_applyIncomplete = !ApplyScheme(g_settings.darkScheme);
     }
+
+    // Keep only the cursors the system shows as they were set. One that already looks
+    // different, for example because the system scaled it, could not be checked.
+    g_expected.erase(std::remove_if(g_expected.begin(), g_expected.end(),
+                                    [](const ExpectedCursor& expected) {
+                                        CursorImage actual;
+                                        const bool matches =
+                                            ReadSystemCursorImage(expected.systemId, actual) &&
+                                            SameImage(expected.image, actual);
+                                        if (!matches) {
+                                            Wh_Log(L"Cursor %lu cannot be verified", expected.systemId);
+                                        }
+                                        return !matches;
+                                    }),
+                     g_expected.end());
 }
 
 void ApplyCurrentTheme() {
     std::lock_guard<std::mutex> lock(g_mutex);
     ApplyCurrentThemeLocked();
+}
+
+// The first cursor of the last pass that differs from the registry scheme's cursor, or
+// nullptr if there is none: then a reload changes nothing and there is nothing to check.
+// One cursor is enough, since a reload puts back all of them. Caller must hold g_mutex.
+const ExpectedCursor* CursorToCheck() {
+    for (const ExpectedCursor& expected : g_expected) {
+        if (!expected.registryImage.empty() && !SameImage(expected.image, expected.registryImage)) {
+            return &expected;
+        }
+    }
+    return nullptr;
+}
+
+bool MouseWatchNeeded() {
+    std::lock_guard<std::mutex> lock(g_mutex);
+    return CursorToCheck() != nullptr;
+}
+
+// Caller must hold g_mutex.
+CursorState CheckCursors() {
+    const ExpectedCursor* expected = CursorToCheck();
+    if (!expected) {
+        return CursorState::Applied;
+    }
+    CursorImage actual;
+    if (!ReadSystemCursorImage(expected->systemId, actual)) {
+        return CursorState::Other;
+    }
+    if (SameImage(expected->image, actual)) {
+        return CursorState::Applied;
+    }
+    if (SameImage(expected->registryImage, actual)) {
+        return CursorState::Reloaded;
+    }
+    return CursorState::Other;
+}
+
+// Applies the theme again if the registry scheme was reloaded over the cursors of the
+// last pass, or, with retryIncomplete, if the last pass could not set every cursor.
+// Returns what the check found; Reloaded means the theme was applied again.
+CursorState RepairIfReloaded(bool retryIncomplete) {
+    std::lock_guard<std::mutex> lock(g_mutex);
+    if (retryIncomplete && g_applyIncomplete) {
+        Wh_Log(L"The last pass was incomplete; applying again");
+        ApplyCurrentThemeLocked();
+        return CursorState::Reloaded;
+    }
+    const CursorState state = CheckCursors();
+    if (state == CursorState::Reloaded) {
+        Wh_Log(L"The cursors were reloaded from the registry scheme; applying again");
+        ApplyCurrentThemeLocked();
+    }
+    return state;
 }
 
 DWORD CurrentDelayMs() {
@@ -562,79 +499,288 @@ bool ArmNotification(HKEY key, HANDLE event) {
     return true;
 }
 
-DWORD WINAPI WatchThreadProc(LPVOID) {
-    HKEY key = nullptr;
-    if (RegOpenKeyExW(HKEY_CURRENT_USER, kPersonalizeKey, 0, KEY_NOTIFY | KEY_QUERY_VALUE, &key) !=
+// Opens an HKCU key for change notifications and arms the first one. Returns false, with
+// nothing left open, if the key cannot be watched.
+bool OpenWatchedKey(PCWSTR subKey, HKEY& key, HANDLE& event) {
+    if (RegOpenKeyExW(HKEY_CURRENT_USER, subKey, 0, KEY_NOTIFY | KEY_QUERY_VALUE, &key) !=
         ERROR_SUCCESS) {
-        Wh_Log(L"Cannot open the theme key");
-        ApplyCurrentTheme();  // No watching, but the initial theme is still applied.
-        return 1;
+        Wh_Log(L"Cannot open %s", subKey);
+        key = nullptr;
+        return false;
     }
-
-    HANDLE changed = CreateEventW(nullptr, FALSE, FALSE, nullptr);
-    if (!changed) {
-        Wh_Log(L"CreateEventW failed (error %lu)", GetLastError());
+    event = CreateEventW(nullptr, FALSE, FALSE, nullptr);
+    if (!event || !ArmNotification(key, event)) {
+        Wh_Log(L"Cannot watch %s", subKey);
+        if (event) {
+            CloseHandle(event);
+            event = nullptr;
+        }
         RegCloseKey(key);
-        ApplyCurrentTheme();
-        return 1;
+        key = nullptr;
+        return false;
+    }
+    return true;
+}
+
+// Raw mouse input from all programs (RIDEV_INPUTSINK), only while there is something to
+// check, so in light mode with an empty "Light cursor scheme" the mod does not wake up on
+// mouse input.
+void WatchMouse(HWND window, bool watch, bool& watching) {
+    if (watch == watching) {
+        return;
+    }
+    RAWINPUTDEVICE device{};
+    device.usUsagePage = 0x01;  // Generic desktop controls.
+    device.usUsage = 0x02;      // Mouse.
+    device.dwFlags = watch ? RIDEV_INPUTSINK : RIDEV_REMOVE;
+    device.hwndTarget = watch ? window : nullptr;
+    if (!RegisterRawInputDevices(&device, 1, sizeof(device))) {
+        Wh_Log(L"RegisterRawInputDevices failed (error %lu)", GetLastError());
+        return;
+    }
+    watching = watch;
+}
+
+LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam) {
+    switch (message) {
+        case WM_INPUT:
+            g_mouseUsed = true;
+            break;  // DefWindowProc frees the input data.
+        case WM_SETTINGCHANGE:
+            if (wParam == SPI_SETCURSORS) {
+                g_reloadAnnounced = true;
+            }
+            break;
+    }
+    return DefWindowProcW(window, message, wParam, lParam);
+}
+
+// Earliest of the deadlines that are set (0 means not set), as a wait timeout.
+DWORD TimeoutUntil(ULONGLONG now, std::initializer_list<ULONGLONG> deadlines) {
+    ULONGLONG next = 0;
+    for (ULONGLONG deadline : deadlines) {
+        if (deadline && (!next || deadline < next)) {
+            next = deadline;
+        }
+    }
+    if (!next) {
+        return INFINITE;
+    }
+    return next > now ? static_cast<DWORD>(std::min<ULONGLONG>(next - now, INFINITE - 1)) : 0;
+}
+
+DWORD WINAPI WatchThreadProc(LPVOID) {
+    // A hidden top-level window: a message-only window does not get the WM_SETTINGCHANGE
+    // broadcast. It also receives the raw mouse input.
+    HINSTANCE instance = GetModuleHandleW(nullptr);
+    WNDCLASSW windowClass{};
+    windowClass.lpfnWndProc = WindowProc;
+    windowClass.hInstance = instance;
+    windowClass.lpszClassName = kWindowClass;
+    const bool classRegistered = RegisterClassW(&windowClass) != 0;
+    HWND window = classRegistered
+                      ? CreateWindowExW(WS_EX_TOOLWINDOW, kWindowClass, L"", WS_POPUP, 0, 0, 0, 0,
+                                        nullptr, nullptr, instance, nullptr)
+                      : nullptr;
+    if (!window) {
+        Wh_Log(L"Cannot create the window (error %lu); reloads are noticed only at the checks after a pass",
+               GetLastError());
     }
 
-    // The notification is one-shot. It is always armed BEFORE the theme is read, so
-    // a change that lands while a pass is running leaves the event signaled and
+    // Change notifications are one-shot. Each is always armed BEFORE the value is read,
+    // so a change that lands while a pass is running leaves the event signaled and
     // causes one more pass. Arming after the read would lose that change and leave
     // the cursors on the old theme until the next switch. PowerToys Light Switch
     // writes SystemUsesLightTheme and AppsUseLightTheme one after the other, with
     // broadcasts of up to 5 s in between, so such a late write is common at boot.
-    HANDLE handles[] = {changed, g_stopEvent};
-    bool armed = ArmNotification(key, changed);
+    HKEY themeKey = nullptr;
+    HANDLE themeChanged = nullptr;
+    const bool watchTheme = OpenWatchedKey(kPersonalizeKey, themeKey, themeChanged);
+    if (!watchTheme) {
+        Wh_Log(L"The theme is not watched");
+    }
+    // The selected cursor scheme (only read): when it changes outside a pass, for example
+    // in Mouse settings or by a Windows theme with its own cursors, the registry cursors
+    // the checks compare with are out of date, so the mod applies again on top of them.
+    HKEY cursorsKey = nullptr;
+    HANDLE cursorsChanged = nullptr;
+    const bool watchCursors = OpenWatchedKey(kCursorsKey, cursorsKey, cursorsChanged);
+
+    bool watchingMouse = false;
+    size_t verifyStep = 0;
+    ULONGLONG applyAt = 0;       // Pass after a theme, settings or scheme change.
+    ULONGLONG verifyAt = 0;      // Next check of the schedule after a pass.
+    ULONGLONG inputCheckAt = 0;  // Check after mouse input.
+    ULONGLONG followUpAt = 0;    // Second check after one that found another mod's cursor.
+
+    // A later request moves the pass, so a burst of changes leads to one pass.
+    auto scheduleApply = [&](DWORD delayMs) {
+        applyAt = std::max(applyAt, GetTickCount64() + delayMs);
+    };
+
+    // The checks start again after every pass of a theme, settings or scheme change.
+    auto afterPass = [&](bool restartSchedule) {
+        if (restartSchedule) {
+            verifyStep = 0;
+            verifyAt = GetTickCount64() + kVerifyDelaysMs[0];
+        }
+        inputCheckAt = 0;
+        followUpAt = 0;
+        g_mouseUsed = false;
+        if (window) {
+            WatchMouse(window, MouseWatchNeeded(), watchingMouse);
+        }
+    };
 
     // First pass, after arming: the initial theme and any change during it are covered.
     ApplyCurrentTheme();
+    afterPass(true);
 
-    while (armed) {
-        if (WaitForMultipleObjects(2, handles, FALSE, INFINITE) != WAIT_OBJECT_0) {
-            break;  // Stop requested or wait failed.
-        }
-
-        // Re-arm first, then wait, then read the theme (inside ApplyCurrentTheme).
-        if (!ArmNotification(key, changed)) {
-            break;
-        }
-
-        // Wait so the cursor changes made by the theme itself finish first. A stop
-        // request interrupts the wait.
-        if (WaitForSingleObject(g_stopEvent, CurrentDelayMs()) == WAIT_OBJECT_0) {
-            break;
-        }
-        ApplyCurrentTheme();
+    // The stop event comes first, so it wins over everything else.
+    HANDLE handles[4];
+    DWORD handleCount = 0;
+    handles[handleCount++] = g_stopEvent;
+    handles[handleCount++] = g_settingsEvent;
+    const DWORD themeIndex = handleCount;
+    if (watchTheme) {
+        handles[handleCount++] = themeChanged;
+    }
+    const DWORD cursorsIndex = handleCount;
+    if (watchCursors) {
+        handles[handleCount++] = cursorsChanged;
     }
 
-    CloseHandle(changed);
-    RegCloseKey(key);
+    while (true) {
+        // The window's thread waits only here, where it also handles its messages, so a
+        // broadcast sender (the theme change itself) is never kept waiting.
+        const DWORD timeout =
+            TimeoutUntil(GetTickCount64(), {applyAt, verifyAt, inputCheckAt, followUpAt});
+        const DWORD result = MsgWaitForMultipleObjectsEx(handleCount, handles, timeout, QS_ALLINPUT,
+                                                         MWMO_INPUTAVAILABLE);
+        if (result == WAIT_OBJECT_0) {
+            break;  // Stop requested.
+        }
+        if (result == WAIT_OBJECT_0 + 1) {
+            scheduleApply(0);  // Settings changed.
+        } else if (watchTheme && result == WAIT_OBJECT_0 + themeIndex) {
+            // Re-arm first; the theme is read at the pass. Wait so the cursor changes made
+            // by the theme itself finish first.
+            if (!ArmNotification(themeKey, themeChanged)) {
+                break;
+            }
+            scheduleApply(CurrentDelayMs());
+        } else if (watchCursors && result == WAIT_OBJECT_0 + cursorsIndex) {
+            if (!ArmNotification(cursorsKey, cursorsChanged)) {
+                break;
+            }
+            // Mouse settings writes the values one by one, then reloads the cursors.
+            scheduleApply(kSchemeChangeDelayMs);
+        } else if (result == WAIT_OBJECT_0 + handleCount) {
+            MSG msg;
+            while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE)) {
+                DispatchMessageW(&msg);
+            }
+        } else if (result != WAIT_TIMEOUT) {
+            Wh_Log(L"MsgWaitForMultipleObjectsEx failed (error %lu)", GetLastError());
+            break;
+        }
+
+        if (g_reloadAnnounced) {
+            // A reload was announced, maybe with a newly selected scheme: apply on top of
+            // it, which also takes the new registry cursors.
+            g_reloadAnnounced = false;
+            Wh_Log(L"Cursor reload announced; applying again");
+            scheduleApply(0);
+        }
+
+        const ULONGLONG now = GetTickCount64();
+        if (applyAt) {
+            // A pass is due anyway: no checks until then.
+            if (now >= applyAt) {
+                applyAt = 0;
+                ApplyCurrentTheme();
+                afterPass(true);
+            }
+            continue;
+        }
+        if (g_mouseUsed) {
+            g_mouseUsed = false;
+            if (!inputCheckAt) {
+                inputCheckAt = now + kInputCheckDelayMs;
+            }
+        }
+        if (inputCheckAt && now >= inputCheckAt) {
+            inputCheckAt = 0;
+            const CursorState state = RepairIfReloaded(false);
+            if (state == CursorState::Reloaded) {
+                afterPass(false);
+                continue;
+            }
+            if (state == CursorState::Other && !followUpAt) {
+                followUpAt = now + kFollowUpDelayMs;
+            }
+        }
+        if (followUpAt && now >= followUpAt) {
+            followUpAt = 0;
+            if (RepairIfReloaded(false) == CursorState::Reloaded) {
+                afterPass(false);
+                continue;
+            }
+        }
+        if (verifyAt && now >= verifyAt) {
+            verifyStep++;
+            verifyAt = verifyStep < ARRAYSIZE(kVerifyDelaysMs) ? now + kVerifyDelaysMs[verifyStep] : 0;
+            if (RepairIfReloaded(true) == CursorState::Reloaded) {
+                afterPass(false);
+            }
+        }
+    }
+
+    if (window) {
+        WatchMouse(window, false, watchingMouse);
+        DestroyWindow(window);
+    }
+    if (classRegistered) {
+        UnregisterClassW(kWindowClass, instance);
+    }
+    for (HANDLE event : {themeChanged, cursorsChanged}) {
+        if (event) {
+            CloseHandle(event);
+        }
+    }
+    for (HKEY key : {themeKey, cursorsKey}) {
+        if (key) {
+            RegCloseKey(key);
+        }
+    }
     return 0;
 }
 
 }  // namespace
 
 BOOL WhTool_ModInit() {
-    if (!InitUserSid()) {
-        Wh_Log(L"Cannot read the user's SID (error %lu)", GetLastError());
-        return FALSE;
-    }
-
-    // Values that version 0.5.1 wrote to the mod storage.
-    Wh_DeleteValue(L"lastStart");
-    Wh_DeleteValue(L"lastRepair");
-    Wh_DeleteValue(L"repairCount");
-
     {
         std::lock_guard<std::mutex> lock(g_mutex);
         ReadSettings();
     }
 
+    // 0.5.1 wrote these for diagnosis; they are not used any more.
+    Wh_DeleteValue(L"lastStart");
+    Wh_DeleteValue(L"lastRepair");
+    Wh_DeleteValue(L"repairCount");
+
     g_stopEvent = CreateEventW(nullptr, TRUE, FALSE, nullptr);
-    if (!g_stopEvent) {
+    g_settingsEvent = CreateEventW(nullptr, FALSE, FALSE, nullptr);
+    if (!g_stopEvent || !g_settingsEvent) {
         Wh_Log(L"CreateEventW failed (error %lu)", GetLastError());
+        if (g_stopEvent) {
+            CloseHandle(g_stopEvent);
+            g_stopEvent = nullptr;
+        }
+        if (g_settingsEvent) {
+            CloseHandle(g_settingsEvent);
+            g_settingsEvent = nullptr;
+        }
         return FALSE;
     }
 
@@ -645,6 +791,9 @@ BOOL WhTool_ModInit() {
         Wh_Log(L"CreateThread failed (error %lu)", GetLastError());
         CloseHandle(g_stopEvent);
         g_stopEvent = nullptr;
+        CloseHandle(g_settingsEvent);
+        g_settingsEvent = nullptr;
+        SystemParametersInfoW(SPI_SETCURSORS, 0, nullptr, 0);
         return FALSE;
     }
     return TRUE;
@@ -655,7 +804,10 @@ void WhTool_ModSettingsChanged() {
         std::lock_guard<std::mutex> lock(g_mutex);
         ReadSettings();
     }
-    ApplyCurrentTheme();
+    // The watcher thread applies, since it owns the window that watches the mouse.
+    if (g_settingsEvent) {
+        SetEvent(g_settingsEvent);
+    }
 }
 
 void WhTool_ModUninit() {
@@ -672,10 +824,13 @@ void WhTool_ModUninit() {
         CloseHandle(g_stopEvent);
         g_stopEvent = nullptr;
     }
+    if (g_settingsEvent) {
+        CloseHandle(g_settingsEvent);
+        g_settingsEvent = nullptr;
+    }
 
-    // Bring back the user's own cursor scheme.
-    std::lock_guard<std::mutex> lock(g_mutex);
-    RestoreOriginal();
+    // Reload the cursors from the registry scheme, which is the user's own choice.
+    SystemParametersInfoW(SPI_SETCURSORS, 0, nullptr, 0);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
