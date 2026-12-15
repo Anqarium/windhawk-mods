@@ -145,14 +145,14 @@
     },
     "always-on-top-for-windows": {
       "details": {
-        "defaultSorting": 18,
+        "defaultSorting": 36,
         "published": 1797167291473,
         "rating": 0,
         "ratingBreakdown": [0, 0, 0, 0, 0],
         "ratingUsers": 0,
         "trendingSorting": 0,
         "updated": 1797167291473,
-        "users": 2
+        "users": 4
       },
       "metadata": {
         "author": "Tejash",
@@ -396,14 +396,14 @@
     },
     "claude-code-usage": {
       "details": {
-        "defaultSorting": 9,
+        "defaultSorting": 0,
         "published": 1796909768905,
         "rating": 0,
         "ratingBreakdown": [0, 0, 0, 0, 0],
         "ratingUsers": 0,
         "trendingSorting": 0,
         "updated": 1796909768905,
-        "users": 1
+        "users": 0
       },
       "metadata": {
         "author": "rs4t",
@@ -584,14 +584,14 @@
     },
     "desktop-control-panel": {
       "details": {
-        "defaultSorting": 9,
+        "defaultSorting": 0,
         "published": 1797167291473,
         "rating": 0,
         "ratingBreakdown": [0, 0, 0, 0, 0],
         "ratingUsers": 0,
         "trendingSorting": 0,
-        "updated": 1797167291473,
-        "users": 1
+        "updated": 1797362624702,
+        "users": 0
       },
       "metadata": {
         "author": "Seryoi",
@@ -602,24 +602,24 @@
           "windhawk.exe"
         ],
         "name": "Desktop Control Center",
-        "version": "0.39"
+        "version": "0.47"
       },
       "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/8600",
       "source": {
-        "sha256": "b2eb25232b84c401f9993f32f39318f15fbad5af4759511abf66d132409a100f",
-        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/3589f096a354b993eef3ccec890803247bb330d8/mods/desktop-control-panel.wh.cpp"
+        "sha256": "16b245a471023d08167c7cfed050e88da6f1495aaea915aa43f05abea48fb9ba",
+        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/05af09ee93cdffbf73c800db135571b13e163d76/mods/desktop-control-panel.wh.cpp"
       }
     },
     "desktop-icon-accent-tint": {
       "details": {
-        "defaultSorting": 30,
+        "defaultSorting": 20,
         "published": 1796909768905,
         "rating": 10,
         "ratingBreakdown": [0, 0, 0, 0, 1],
         "ratingUsers": 1,
         "trendingSorting": 0,
         "updated": 1796909768905,
-        "users": 3
+        "users": 2
       },
       "metadata": {
         "author": "emocry",
@@ -640,14 +640,14 @@
     },
     "desktop-shortcut-cleaner": {
       "details": {
-        "defaultSorting": 20,
+        "defaultSorting": 10,
         "published": 1795414058697,
         "rating": 10,
         "ratingBreakdown": [0, 0, 0, 0, 1],
         "ratingUsers": 1,
         "trendingSorting": 0,
         "updated": 1797256130749,
-        "users": 2
+        "users": 1
       },
       "metadata": {
         "architecture": [
@@ -704,14 +704,14 @@
     },
     "desktop-weather-overlay": {
       "details": {
-        "defaultSorting": 9,
+        "defaultSorting": 0,
         "published": 1795025098004,
-        "rating": 0,
-        "ratingBreakdown": [0, 0, 0, 0, 0],
-        "ratingUsers": 0,
+        "rating": 8,
+        "ratingBreakdown": [0, 0, 0, 1, 0],
+        "ratingUsers": 1,
         "trendingSorting": 0,
         "updated": 1795025098004,
-        "users": 1
+        "users": 0
       },
       "metadata": {
         "author": "hiol09",
@@ -761,14 +761,14 @@
     },
     "drag-window-across-desktops": {
       "details": {
-        "defaultSorting": 0,
+        "defaultSorting": 9,
         "published": 1797256130749,
         "rating": 0,
         "ratingBreakdown": [0, 0, 0, 0, 0],
         "ratingUsers": 0,
         "trendingSorting": 0,
         "updated": 1797256130749,
-        "users": 0
+        "users": 1
       },
       "metadata": {
         "author": "Satyamkush901",
@@ -786,38 +786,6 @@
       "source": {
         "sha256": "c82f7a13386ad5b524f22de7da4534ce6bea5e5e757d785931950232b4c29b14",
         "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/377422560e8caf15307cd14891f2d27d58e75417/mods/drag-window-across-desktops.wh.cpp"
-      }
-    },
-    "dwm-center-titlebar-text": {
-      "details": {
-        "defaultSorting": 54,
-        "published": 1796909768905,
-        "rating": 0,
-        "ratingBreakdown": [0, 0, 0, 0, 0],
-        "ratingUsers": 0,
-        "trendingSorting": 0,
-        "updated": 1796909768905,
-        "users": 6
-      },
-      "metadata": {
-        "architecture": [
-          "x86-64"
-        ],
-        "author": "SamZong233",
-        "compilerOptions": "-ldwrite",
-        "description": "Centers the window title text in DWM-drawn title bars, like WinCenterTitle / Windows 8",
-        "github": "https://github.com/SamZong233",
-        "homepage": "https://github.com/SamZong233/windhawk-dwm-center-titlebar-text",
-        "include": [
-          "dwm.exe"
-        ],
-        "name": "Center Titlebar Text (DWM)",
-        "version": "1.0.0"
-      },
-      "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/8224",
-      "source": {
-        "sha256": "b365e922262df9cf9e385946fe267669d38c53b468ef7730bab29dd503ec7d4f",
-        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/a3be034bc75f915b2a5b74453c5dff81bb62a50b/mods/dwm-center-titlebar-text.wh.cpp"
       }
     },
     "dynamic-island-persian": {
@@ -1035,14 +1003,14 @@
     },
     "everything-explorer-search": {
       "details": {
-        "defaultSorting": 54,
+        "defaultSorting": 63,
         "published": 1796909768905,
         "rating": 0,
         "ratingBreakdown": [0, 0, 0, 0, 0],
         "ratingUsers": 0,
         "trendingSorting": 0,
         "updated": 1796909768905,
-        "users": 6
+        "users": 7
       },
       "metadata": {
         "architecture": [
@@ -1164,14 +1132,14 @@
     },
     "file-dialog-explorer-folders": {
       "details": {
-        "defaultSorting": 90,
+        "defaultSorting": 100,
         "published": 1796909768905,
         "rating": 10,
-        "ratingBreakdown": [0, 0, 0, 0, 1],
-        "ratingUsers": 1,
+        "ratingBreakdown": [0, 0, 0, 0, 2],
+        "ratingUsers": 2,
         "trendingSorting": 0,
         "updated": 1796909768905,
-        "users": 9
+        "users": 10
       },
       "metadata": {
         "author": "Mulhamx4",
@@ -1223,14 +1191,14 @@
     },
     "hide-tray-app-icons": {
       "details": {
-        "defaultSorting": 0,
+        "defaultSorting": 9,
         "published": 1797086368651,
         "rating": 0,
         "ratingBreakdown": [0, 0, 0, 0, 0],
         "ratingUsers": 0,
         "trendingSorting": 0,
         "updated": 1797086368651,
-        "users": 0
+        "users": 1
       },
       "metadata": {
         "architecture": [
@@ -1345,34 +1313,6 @@
         "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/064486c1041de1f942b3f62f4f572ca756398435/mods/kde-style-hot-corners.wh.cpp"
       }
     },
-    "langbar-tray-indicator": {
-      "details": {
-        "defaultSorting": 18,
-        "published": 1796909768905,
-        "rating": 0,
-        "ratingBreakdown": [0, 0, 0, 0, 0],
-        "ratingUsers": 0,
-        "trendingSorting": 0,
-        "updated": 1796909768905,
-        "users": 2
-      },
-      "metadata": {
-        "author": "Anixx",
-        "compilerOptions": "-lgdi32 -luser32 -lshell32 -ldwmapi -ladvapi32 -lcomctl32",
-        "description": "Shows the keyboard layout as a tray icon and hides the floating language bar. Left-click on the icon shows the language bar's own language menu.",
-        "github": "https://github.com/Anixx",
-        "include": [
-          "ctfmon.exe"
-        ],
-        "name": "Dock Language Bar to tray",
-        "version": "1.0.0"
-      },
-      "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/8267",
-      "source": {
-        "sha256": "5a1880e1332929bc625f333cb01a51c4b34b8d97d1cc9bc858150967a5cc0500",
-        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/5a8f16a99e8d0c027bf2bf38eec949719fd143ed/mods/langbar-tray-indicator.wh.cpp"
-      }
-    },
     "lockscreen-background": {
       "details": {
         "defaultSorting": 0,
@@ -1440,16 +1380,47 @@
         "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/d01239101bef496561923829960ff23d0064951f/mods/logonui-user-list-tab.wh.cpp"
       }
     },
+    "mac-volume-brightness-pill": {
+      "details": {
+        "defaultSorting": 0,
+        "published": 1797362624702,
+        "rating": 0,
+        "ratingBreakdown": [0, 0, 0, 0, 0],
+        "ratingUsers": 0,
+        "trendingSorting": 0,
+        "updated": 1797362624702,
+        "users": 0
+      },
+      "metadata": {
+        "architecture": [
+          "x86-64"
+        ],
+        "author": "aloodevs28",
+        "compilerOptions": "-lgdiplus -ldwmapi -lole32 -luuid -lgdi32 -luser32 -lshcore",
+        "description": "Interactive macOS-style glass pill for Volume and Brightness at the top of the screen that live-tracks visible top island pills, ignores hidden/click-through pill areas, and suppresses stock Windows sliders.",
+        "github": "https://github.com/aloodevs28",
+        "include": [
+          "explorer.exe"
+        ],
+        "name": "Mac Volume & Brightness Pill",
+        "version": "2.7.0"
+      },
+      "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/8701",
+      "source": {
+        "sha256": "e33b82dd7e0a06f6bdd0cc41115d17c4ceb78c0f411042b7693ee9ce2be4b087",
+        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/54fab430049d3863691d23134740c8c429304c0a/mods/mac-volume-brightness-pill.wh.cpp"
+      }
+    },
     "macos-tahoe-dock": {
       "details": {
-        "defaultSorting": 36,
+        "defaultSorting": 27,
         "published": 1796909768905,
         "rating": 0,
         "ratingBreakdown": [0, 0, 0, 0, 0],
         "ratingUsers": 0,
         "trendingSorting": 0,
         "updated": 1796909768905,
-        "users": 4
+        "users": 3
       },
       "metadata": {
         "author": "Badalemo",
@@ -1658,8 +1629,8 @@
         "defaultSorting": 110,
         "published": 1796909768905,
         "rating": 10,
-        "ratingBreakdown": [0, 0, 0, 0, 1],
-        "ratingUsers": 1,
+        "ratingBreakdown": [0, 0, 0, 0, 2],
+        "ratingUsers": 2,
         "trendingSorting": 0,
         "updated": 1796909768905,
         "users": 11
@@ -1834,6 +1805,75 @@
         "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/b6d2087ab5010faa38bfac7b5c4a540939313b50/mods/notch-dock.wh.cpp"
       }
     },
+    "notify-enhanced": {
+      "details": {
+        "defaultSorting": 0,
+        "published": 1797362624702,
+        "rating": 0,
+        "ratingBreakdown": [0, 0, 0, 0, 0],
+        "ratingUsers": 0,
+        "trendingSorting": 0,
+        "updated": 1797362624702,
+        "users": 0
+      },
+      "metadata": {
+        "architecture": [
+          "x86-64"
+        ],
+        "author": "neel0012-r",
+        "compilerOptions": "-ld2d1 -ldwrite -ld3d11 -ldxgi -ldwmapi -lshell32 -lole32 -loleaut32 -lruntimeobject -lshlwapi -lshcore -luser32 -lgdi32 -lwindowscodecs -luuid",
+        "description": "A Dynamic Island-style notification notch for Windows 11, with fluid animations, glass themes and custom sounds.",
+        "github": "https://github.com/neel0012-r",
+        "homepage": "https://github.com/neel0012-r/NotifyEnhanced",
+        "include": [
+          "explorer.exe",
+          "ShellExperienceHost.exe"
+        ],
+        "license": "GPL-3.0",
+        "name": "Notify Enhanced",
+        "version": "1.0.0"
+      },
+      "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/8710",
+      "source": {
+        "sha256": "9eb125c8f03d880548483e307922485bf8863be859c77de73b743470600e72a2",
+        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/b263f4a120a5f92dbcccc113ac279fc571148761/mods/notify-enhanced.wh.cpp"
+      }
+    },
+    "office-skins": {
+      "details": {
+        "defaultSorting": 0,
+        "published": 1797362624702,
+        "rating": 0,
+        "ratingBreakdown": [0, 0, 0, 0, 0],
+        "ratingUsers": 0,
+        "trendingSorting": 0,
+        "updated": 1797362624702,
+        "users": 0
+      },
+      "metadata": {
+        "architecture": [
+          "amd64"
+        ],
+        "author": "Analytic Endeavors",
+        "compilerOptions": "-lole32 -loleaut32 -lruntimeobject",
+        "description": "Recolors the window of Word, Excel and PowerPoint (title bar, tabs, ribbon, the area around the document, status bar) with a choice of skins, picked on a Skins tab",
+        "github": "https://github.com/ae-reid-havens",
+        "homepage": "https://analyticendeavors.com/",
+        "include": [
+          "winword.exe",
+          "excel.exe",
+          "powerpnt.exe"
+        ],
+        "license": "CC-BY-ND-4.0",
+        "name": "Skins for Office",
+        "version": "1.0.3"
+      },
+      "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/8755",
+      "source": {
+        "sha256": "940af4ae4b5e8e9f3aaa1aec5274930cfd9e20e30e9b3766af075f86d38aedae",
+        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/206080649d761742d05e28c51f89cec1d3c7a4f1/mods/office-skins.wh.cpp"
+      }
+    },
     "og-fonts-cpl": {
       "details": {
         "defaultSorting": 20,
@@ -1864,6 +1904,37 @@
         "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/62065c2743f6d7defecaba7012e15c4114526112/mods/og-fonts-cpl.wh.cpp"
       }
     },
+    "paprika-webview-extensions": {
+      "details": {
+        "defaultSorting": 0,
+        "published": 1797362624702,
+        "rating": 0,
+        "ratingBreakdown": [0, 0, 0, 0, 0],
+        "ratingUsers": 0,
+        "trendingSorting": 0,
+        "updated": 1797362624702,
+        "users": 0
+      },
+      "metadata": {
+        "architecture": [
+          "x86-64"
+        ],
+        "author": "sjain882",
+        "compilerOptions": "-lole32 -lshell32 -lcomctl32",
+        "description": "Loads unpacked, .zip, and .crx browser extensions into Paprika Recipe Manager 4's embedded WebView2 browser using the official AddBrowserExtensionAsync API.",
+        "github": "https://github.com/sjain882",
+        "include": [
+          "Paprika.exe"
+        ],
+        "name": "Paprika 4 Browser Extensions",
+        "version": "1.2.0"
+      },
+      "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/8636",
+      "source": {
+        "sha256": "93b929a3e8850c4a1b72ac029bf2bfbfc5021dd8fe72844e7f996a9e2ff8e351",
+        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/701df4e657f8bd1a3ab33f22a1d41a7bbd468b09/mods/paprika-webview-extensions.wh.cpp"
+      }
+    },
     "pause-on-audio": {
       "details": {
         "defaultSorting": 27,
@@ -1891,6 +1962,36 @@
       "source": {
         "sha256": "acc259b95ebe99bccc9e28de1a8438c1c4b51357286116d72f89b569ed49433c",
         "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/2366035f433f15fe53aee2d5c2795cf327f427fc/mods/pause-on-audio.wh.cpp"
+      }
+    },
+    "ping-diagnostics": {
+      "details": {
+        "defaultSorting": 0,
+        "published": 1797362624702,
+        "rating": 0,
+        "ratingBreakdown": [0, 0, 0, 0, 0],
+        "ratingUsers": 0,
+        "trendingSorting": 0,
+        "updated": 1797362624702,
+        "users": 0
+      },
+      "metadata": {
+        "author": "Parallax373",
+        "compilerOptions": "-DWIN32_LEAN_AND_MEAN -lole32 -loleaut32 -lruntimeobject -lshell32 -luser32 -liphlpapi -lws2_32 -lversion -lgdi32 -lwlanapi -ladvapi32",
+        "description": "A taskbar button with the current ping and a window that shows what causes connection problems: the router, the ISP or an app, plus Wi-Fi networks, ports in use and a problem log",
+        "github": "https://github.com/Parallax373",
+        "include": [
+          "explorer.exe",
+          "windhawk.exe"
+        ],
+        "license": "MIT",
+        "name": "Ping Diagnostics",
+        "version": "1.0"
+      },
+      "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/8751",
+      "source": {
+        "sha256": "002ed111d7c6979b2d8c9de46c2b1cba955261c843adb42bd0bcb9c233cee3d0",
+        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/2c8cd51f6239d7b616d1ae696238169776b351cb/mods/ping-diagnostics.wh.cpp"
       }
     },
     "pinyin-default-chinese-on-switch": {
@@ -1951,6 +2052,36 @@
       "source": {
         "sha256": "551323037ce4d5e781fb08f18fc8a32dd9b958f23551b153f07bbf4d1c52394e",
         "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/cd1e112ba7a15648d502674e86d460a2fe6fbe3b/mods/power-plans-tray.wh.cpp"
+      }
+    },
+    "radio-taskbar": {
+      "details": {
+        "defaultSorting": 9,
+        "published": 1797362624702,
+        "rating": 0,
+        "ratingBreakdown": [0, 0, 0, 0, 0],
+        "ratingUsers": 0,
+        "trendingSorting": 0,
+        "updated": 1797362624702,
+        "users": 1
+      },
+      "metadata": {
+        "author": "Inotox",
+        "compilerOptions": "-lole32 -loleaut32 -luser32 -lshell32 -ldwmapi -lcomctl32 -lruntimeobject",
+        "description": "Transparent radio widget integrated into the Windows 11 taskbar.",
+        "github": "https://github.com/Inotox",
+        "include": [
+          "explorer.exe",
+          "windhawk.exe"
+        ],
+        "license": "GPL-3.0-or-later",
+        "name": "Radio Taskbar",
+        "version": "1.0.2"
+      },
+      "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/8706",
+      "source": {
+        "sha256": "4f0415fd26e77bcfa295bf824bb4e35b9e56ddc21339c436d7759d9a7efa7cb9",
+        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/cb860988896e10f3318a83689aae6634f249c17e/mods/radio-taskbar.wh.cpp"
       }
     },
     "razer-mouse-control": {
@@ -2017,14 +2148,14 @@
     },
     "ryjs-launchpad": {
       "details": {
-        "defaultSorting": 9,
+        "defaultSorting": 0,
         "published": 1796909768905,
         "rating": 0,
         "ratingBreakdown": [0, 0, 0, 0, 0],
         "ratingUsers": 0,
         "trendingSorting": 0,
         "updated": 1796909768905,
-        "users": 1
+        "users": 0
       },
       "metadata": {
         "architecture": [
@@ -2103,37 +2234,6 @@
       "source": {
         "sha256": "5ba3e1fa113cf84ebfee93f9fc039d02875db630e658647c33319f9c194e0827",
         "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/3c34b876bf9a4aae3604a7be62181608dd3bede2/mods/shadowguard-tray.wh.cpp"
-      }
-    },
-    "snipping-tool-recording-fps": {
-      "details": {
-        "defaultSorting": 0,
-        "published": 1797256130749,
-        "rating": 0,
-        "ratingBreakdown": [0, 0, 0, 0, 0],
-        "ratingUsers": 0,
-        "trendingSorting": 0,
-        "updated": 1797256130749,
-        "users": 0
-      },
-      "metadata": {
-        "architecture": [
-          "x86-64"
-        ],
-        "author": "HeyOkay",
-        "compilerOptions": "-lruntimeobject -lole32 -loleaut32 -luser32",
-        "description": "Set Snipping Tool's recording frame rate (60 FPS by default)",
-        "github": "https://github.com/HeyOkay",
-        "include": [
-          "SnippingTool.exe"
-        ],
-        "name": "Snipping Tool Recording Frame Rate",
-        "version": "0.2.0"
-      },
-      "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/8674",
-      "source": {
-        "sha256": "bb9e11443ae8f51d0bb9490b13a3225d1efbb2a198c0085b697826874b3c47a0",
-        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/8c3fc90be0c410145b8d6dab93950911d359ba8e/mods/snipping-tool-recording-fps.wh.cpp"
       }
     },
     "start-orb": {
@@ -2511,6 +2611,40 @@
         "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/a9d4224d78aa87614ea85fa9230408efd52bc7ba/mods/taskbar-system-monitor.wh.cpp"
       }
     },
+    "taskbar-tray-icons-monitor": {
+      "details": {
+        "defaultSorting": 0,
+        "published": 1797362624702,
+        "rating": 0,
+        "ratingBreakdown": [0, 0, 0, 0, 0],
+        "ratingUsers": 0,
+        "trendingSorting": 0,
+        "updated": 1797362624702,
+        "users": 0
+      },
+      "metadata": {
+        "architecture": [
+          "x86-64"
+        ],
+        "author": "DanRotaru",
+        "compilerOptions": "-lcomctl32 -lgdi32 -luser32 -lshlwapi -lole32 -loleaut32 -lruntimeobject",
+        "description": "Shows the tray icons of the apps you choose on the taskbars of all your monitors, optionally with their tooltip as text",
+        "donateUrl": "https://buymeacoffee.com/widget/page/danrotaru",
+        "github": "https://github.com/DanRotaru",
+        "homepage": "https://dan13.me/",
+        "include": [
+          "explorer.exe"
+        ],
+        "license": "MIT",
+        "name": "Taskbar Tray Icons Monitor",
+        "version": "1.0.0"
+      },
+      "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/8752",
+      "source": {
+        "sha256": "61ea1da2b5c0b706920e6ad429ac4d60f9b90f4a0e02469dd26bda85da3fbaf1",
+        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/c4c422b577c7a1334946a4b5760b0759cd840648/mods/taskbar-tray-icons-monitor.wh.cpp"
+      }
+    },
     "taskbar-tray-side": {
       "details": {
         "defaultSorting": 20,
@@ -2547,14 +2681,14 @@
     },
     "taskbar-weather-open-meteo": {
       "details": {
-        "defaultSorting": 40,
+        "defaultSorting": 30,
         "published": 1796909768905,
         "rating": 10,
         "ratingBreakdown": [0, 0, 0, 0, 3],
         "ratingUsers": 3,
         "trendingSorting": 0,
         "updated": 1796909768905,
-        "users": 4
+        "users": 3
       },
       "metadata": {
         "author": "SH4DOWSIX",
@@ -2600,6 +2734,37 @@
       "source": {
         "sha256": "41d534ff96d58d030b9429ceb63e021f5df26965def0388ddace4faa4709d6b8",
         "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/90ad620b951c9daf8375c15e27011bdcd9533bc6/mods/taskbar-win10-tray-spacing.wh.cpp"
+      }
+    },
+    "taskbar-wireless-battery": {
+      "details": {
+        "defaultSorting": 9,
+        "published": 1797362624702,
+        "rating": 0,
+        "ratingBreakdown": [0, 0, 0, 0, 0],
+        "ratingUsers": 0,
+        "trendingSorting": 0,
+        "updated": 1797362624702,
+        "users": 1
+      },
+      "metadata": {
+        "architecture": [
+          "x86-64"
+        ],
+        "author": "simonzk27",
+        "compilerOptions": "-lole32 -loleaut32 -lruntimeobject -lhid -lsetupapi -lshcore -lshlwapi -lversion -lshell32",
+        "description": "Shows the battery level of wireless mice and controllers (Razer, Xbox/XInput) next to the system tray",
+        "github": "https://github.com/simonzk27",
+        "include": [
+          "explorer.exe"
+        ],
+        "name": "Wireless Battery Indicator",
+        "version": "1.0.0"
+      },
+      "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/7898",
+      "source": {
+        "sha256": "b52e56a58a784dea440cba3db2a46b26af93bd32838410d8a37c08b2babc3042",
+        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/684f53bcfc10b7ada8306c77b2fa58734e869055/mods/taskbar-wireless-battery.wh.cpp"
       }
     },
     "tgisland-dynamic-island": {
@@ -2692,37 +2857,37 @@
         "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/3b284d718598ae924d4af8f3af3959f4e5c46d47/mods/titlebar-opacity-button.wh.cpp"
       }
     },
-    "tray-icon-toggle": {
+    "tray-order-lock": {
       "details": {
         "defaultSorting": 0,
-        "published": 1797256130749,
+        "published": 1797362624702,
         "rating": 0,
         "ratingBreakdown": [0, 0, 0, 0, 0],
         "ratingUsers": 0,
         "trendingSorting": 0,
-        "updated": 1797256130749,
+        "updated": 1797362624702,
         "users": 0
       },
       "metadata": {
         "architecture": [
           "x86-64"
         ],
-        "author": "Leandro Ribeiro",
-        "compilerOptions": "-lole32 -loleaut32 -lruntimeobject -lversion -lgdi32 -lgdiplus -ldwmapi -lshlwapi -lshell32 -lcomctl32 -luxtheme -lshcore",
-        "description": "Right-click the empty area of the \"Show hidden icons\" flyout to choose which tray icons it shows",
-        "github": "https://github.com/leandroribeir0",
-        "homepage": "https://leandroribeiro.dev/",
+        "author": "Yusseter",
+        "compilerOptions": "-ladvapi32 -lole32 -lcomctl32",
+        "description": "Preserves Windows 11 notification-area icon ordering while allowing configurable manual reordering.",
+        "github": "https://github.com/Yusseter",
+        "homepage": "https://github.com/Yusseter/tray-order-lock",
         "include": [
           "explorer.exe"
         ],
-        "license": "GPL-3.0-only",
-        "name": "Tray Icon Toggle",
-        "version": "1.0"
+        "license": "MIT",
+        "name": "Tray Order Lock",
+        "version": "0.4.1"
       },
-      "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/8583",
+      "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/8760",
       "source": {
-        "sha256": "e9024bf4f66659928ed48037214a0898ae00f3774f93316d2cb3ade71b46e190",
-        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/a16dca564792f41ebfdce02a609ce53cc069112a/mods/tray-icon-toggle.wh.cpp"
+        "sha256": "1f5311088dc5bff2fe99e7abc6c8918830b9ab97786ba41f75b82449fc8ca014",
+        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/e0c056f8e83a561a7e5ce5718230ca38d94591df/mods/tray-order-lock.wh.cpp"
       }
     },
     "ultimate-minimize-animation": {
@@ -2754,38 +2919,6 @@
         "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/d6c26ce332b2eb14e42ee941a895f082e3207cf2/mods/ultimate-minimize-animation.wh.cpp"
       }
     },
-    "usagi-taskbar-island": {
-      "details": {
-        "defaultSorting": 20,
-        "published": 1796909768905,
-        "rating": 10,
-        "ratingBreakdown": [0, 0, 0, 0, 1],
-        "ratingUsers": 1,
-        "trendingSorting": 0,
-        "updated": 1796909768905,
-        "users": 2
-      },
-      "metadata": {
-        "architecture": [
-          "x86-64"
-        ],
-        "author": "usagi",
-        "compilerOptions": "-DWIN32_LEAN_AND_MEAN -lole32 -loleaut32 -lruntimeobject -luuid -luser32 -lgdi32 -lwindowsapp -lshell32 -lshlwapi -lshcore -ladvapi32 -ldwmapi -lwindowscodecs -lws2_32",
-        "description": "Modular Liquid Glass & Fluent Design taskbar island for Windows 11 with a standalone Studio UI, Audio Visualizer, Popup Player, VK Music Bridge, and WireGuard VPN toggle.",
-        "github": "https://github.com/usagi-dead",
-        "include": [
-          "explorer.exe"
-        ],
-        "license": "MIT",
-        "name": "Usagi Taskbar Island",
-        "version": "2.0.0"
-      },
-      "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/7893",
-      "source": {
-        "sha256": "b20851b7f6ae4de5134ae557a2f454908539b35f94409e2350b1b73270ce5abd",
-        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/b83c0e4906754b30f2c727a311ebfdfbc02d575f/mods/usagi-taskbar-island.wh.cpp"
-      }
-    },
     "virtual-desktop-wallpaper-sync": {
       "details": {
         "defaultSorting": 45,
@@ -2815,16 +2948,49 @@
         "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/f9bb634a0a69bfcbc2a8ff84c6c5d238a1f0446c/mods/virtual-desktop-wallpaper-sync.wh.cpp"
       }
     },
+    "vision-glass-taskbar-player": {
+      "details": {
+        "defaultSorting": 0,
+        "published": 1797362624702,
+        "rating": 0,
+        "ratingBreakdown": [0, 0, 0, 0, 0],
+        "ratingUsers": 0,
+        "trendingSorting": 0,
+        "updated": 1797362624702,
+        "users": 0
+      },
+      "metadata": {
+        "architecture": [
+          "x86-64"
+        ],
+        "author": "Aditya-0x",
+        "compilerOptions": "-lole32 -lruntimeobject -luuid -luser32 -lwindowsapp -lwinhttp",
+        "description": "Frosted glass media player mod embedded inside the Windows 11 taskbar with Search-pill styling, hover-expanding controls, album art, vertical popup card, and synced LRCLIB lyrics.",
+        "github": "https://github.com/Aditya-0x",
+        "homepage": "https://github.com/Aditya-0x/TaskbarMusicPlayer",
+        "include": [
+          "explorer.exe"
+        ],
+        "license": "MIT",
+        "name": "Vision Glass Taskbar Player",
+        "version": "3.2.0"
+      },
+      "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/8750",
+      "source": {
+        "sha256": "1dd9fcfdd4f9973dce8b855e72c85012d8b2eea6189b9b17589e0c6e6616be00",
+        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/3805bb5f95d2f07baf01989cbb426286c69c0caf/mods/vision-glass-taskbar-player.wh.cpp"
+      }
+    },
     "wallpaper-manager": {
       "details": {
-        "defaultSorting": 20,
+        "defaultSorting": 30,
         "published": 1796909768905,
         "rating": 10,
         "ratingBreakdown": [0, 0, 0, 0, 2],
         "ratingUsers": 2,
         "trendingSorting": 0,
         "updated": 1796909768905,
-        "users": 2
+        "users": 3
       },
       "metadata": {
         "architecture": [
@@ -2909,35 +3075,6 @@
         "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/c2226cdb15a3684219163cfcf0dbeeb4c02ab62a/mods/windows-11-lock-screen-styler.wh.cpp"
       }
     },
-    "windows-anytime-upgrade-restorer": {
-      "details": {
-        "defaultSorting": 9,
-        "published": 1796909768905,
-        "rating": 0,
-        "ratingBreakdown": [0, 0, 0, 0, 0],
-        "ratingUsers": 0,
-        "trendingSorting": 0,
-        "updated": 1796909768905,
-        "users": 1
-      },
-      "metadata": {
-        "author": "RandomGuy5747",
-        "compilerOptions": "-lwinhttp -lbcrypt -ladvapi32 -lshell32 -luser32",
-        "description": "Restores the decorational Windows Anytime Upgrade Application. You can launch it from the Control Panel",
-        "github": "https://github.com/RandomGuy5747",
-        "include": [
-          "windhawk.exe",
-          "WindowsAnytimeUpgradeui.exe"
-        ],
-        "name": "Windows Anytime Upgrade Restorer",
-        "version": "1.0"
-      },
-      "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/8113",
-      "source": {
-        "sha256": "830fc48d8e96b92cb1b6a560c0bdba407db32375595952c90981b050acf82d8f",
-        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/4e9458f98c7cb86ddcf47d9bd504e32aad0215b7/mods/windows-anytime-upgrade-restorer.wh.cpp"
-      }
-    },
     "windows-dynamic-islands": {
       "details": {
         "defaultSorting": 0,
@@ -3003,14 +3140,14 @@
     },
     "windowstack": {
       "details": {
-        "defaultSorting": 36,
+        "defaultSorting": 27,
         "published": 1796909768905,
         "rating": 0,
         "ratingBreakdown": [0, 0, 0, 0, 0],
         "ratingUsers": 0,
         "trendingSorting": 0,
         "updated": 1796909768905,
-        "users": 4
+        "users": 3
       },
       "metadata": {
         "author": "rockinggreninja-bot",
@@ -3058,6 +3195,34 @@
       "source": {
         "sha256": "97068b192083335881660be540610707a6c886348e57973f4f1255a5ad875d45",
         "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/0377dcba662164a6b3f65cdf4ff7d9e777377eb4/mods/winmac-dock-task-view-bridge.wh.cpp"
+      }
+    },
+    "winnotch-11": {
+      "details": {
+        "defaultSorting": 0,
+        "published": 1797362624702,
+        "rating": 0,
+        "ratingBreakdown": [0, 0, 0, 0, 0],
+        "ratingUsers": 0,
+        "trendingSorting": 0,
+        "updated": 1797362624702,
+        "users": 0
+      },
+      "metadata": {
+        "author": "takhlong201-code",
+        "compilerOptions": "-lgdiplus -lgdi32 -luser32 -lole32 -loleaut32 -lruntimeobject -lmf -lmfplat -lmfreadwrite -lmfuuid -ldwmapi -lshell32 -lversion -lwinhttp -lshcore -luuid",
+        "description": "A MacBook-style notch for Windows 11 with a media player, calendar, camera mirror, volume mixer, live HUDs and snap layouts",
+        "github": "https://github.com/takhlong201-code",
+        "include": [
+          "windhawk.exe"
+        ],
+        "name": "WinNotch 11",
+        "version": "2.17"
+      },
+      "pullRequest": "https://github.com/ramensoftware/windhawk-mods/pull/8747",
+      "source": {
+        "sha256": "5b3b883ee574a56cdee611207b6eb1dcf8263ba759741aab0b347ff6335db0e5",
+        "url": "https://raw.githubusercontent.com/ramensoftware/windhawk-mods/f1b10f7eca4ae5cc21dfb12ba776f692e5ecf242/mods/winnotch-11.wh.cpp"
       }
     }
   }
